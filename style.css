@@ -952,6 +952,27 @@ body { background-color:#fbfff4; }
  .photo-room-heading { gap:10px; }
  .footer-main { grid-template-columns:1fr; }
 }
-@media (prefers-reduced-motion:reduce) { .garden-motion { display:none; } *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+@media (prefers-reduced-motion:reduce) { .garden-motion { display:none; } *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } } 
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-block;
+  padding-left: 100%;
+  animation: gerakKiri 15s linear infinite;
+}
+
+@keyframes gerakKiri {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
 
 .direction-block:after{background:none!important}
