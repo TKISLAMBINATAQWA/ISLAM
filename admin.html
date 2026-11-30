@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Galeri | TK Islam Bina Taqwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">BT</span><span class="brand-name">TK ISLAM <strong>BINA TAQWA</strong><small>Panel Pengelolaan Galeri</small></span></a>
+    <a class="back-site" href="index.html">← Lihat Website</a>
+  </header>
+  <main class="admin-main">
+    <section class="admin-intro"><span class="section-kicker">AREA KHUSUS PENGELOLA SEKOLAH 🔐</span><h1>Panel Admin Galeri</h1><p>Masuk menggunakan akun admin untuk mengunggah, mengatur, dan menghapus foto galeri sekolah.</p></section>
+    <section class="admin-panel" id="loginPanel">
+      <div class="admin-icon">🔐</div><h2>Login Admin</h2><p class="muted">Halaman ini khusus petugas yang diberi akses oleh sekolah.</p>
+      <form id="loginForm" class="admin-form">
+        <label for="email">Email admin</label><input id="email" type="email" autocomplete="username" required placeholder="admin@sekolah.sch.id">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
+        <button class="button button-primary" type="submit">Masuk ke Panel <span>→</span></button>
+      </form><p id="loginMessage" class="form-message" role="status"></p>
+    </section>
+    <section class="admin-panel admin-dashboard" id="dashboard" hidden>
+      <div class="dashboard-top"><div><span class="section-kicker">SELAMAT DATANG</span><h2>Kelola Galeri Sekolah</h2><p class="muted" id="adminEmail"></p></div><button id="logoutButton" class="button button-soft" type="button">Keluar</button></div>
+      <form id="uploadForm" class="admin-form upload-form">
+        <h3>＋ Unggah Foto Baru</h3>
+        <label for="category">Pilih galeri</label><select id="category" required><option value="activity">Foto Kegiatan Anak</option><option value="moment">Galeri Momen Penting</option></select>
+        <label for="caption">Judul / keterangan foto</label><input id="caption" type="text" maxlength="100" required placeholder="Contoh: Kegiatan mewarnai bersama">
+        <label for="eventDate">Tanggal kegiatan (opsional)</label><input id="eventDate" type="date">
+        <label for="photos">Pilih foto (maksimal 8 foto sekali unggah)</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <small class="muted">Format JPG, PNG, atau WEBP. Maksimal 5 MB per foto. Pastikan sekolah memiliki izin untuk menampilkan foto anak.</small>
+        <button class="button button-primary" type="submit" id="uploadButton">Unggah ke Galeri <span>↑</span></button>
+      </form>
+      <p id="dashboardMessage" class="form-message" role="status"></p>
+      <div class="managed-galleries"><section><h3>🌻 Foto Kegiatan Anak</h3><div id="adminActivity" class="admin-photo-grid"></div></section><section><h3>🎉 Momen Penting</h3><div id="adminMoments" class="admin-photo-grid"></div></section></div>
+    </section>
+    <p class="admin-footnote">Akses admin dilindungi autentikasi Supabase dan kebijakan database. Jangan bagikan akun admin kepada pengunjung.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js"></script>
+</body></html>

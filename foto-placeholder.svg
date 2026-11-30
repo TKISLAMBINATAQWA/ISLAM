@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="Placeholder foto potret 3 kali 4">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5f5d9"/><stop offset="1" stop-color="#fff4c9"/></linearGradient></defs>
+ <rect width="300" height="400" rx="18" fill="url(#g)"/>
+ <circle cx="150" cy="135" r="62" fill="#8fbd8b"/>
+ <path d="M45 365c8-87 48-132 105-132s97 45 105 132" fill="#4c9a63"/>
+ <path d="M105 134c0-28 20-49 45-49s45 21 45 49" fill="none" stroke="#fff" stroke-width="8" opacity=".5"/>
+ <text x="150" y="386" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#24643e">FOTO 3 × 4</text>
+</svg>

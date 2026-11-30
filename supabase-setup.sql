@@ -1,0 +1,67 @@
+-- TK ISLAM BINA TAQWA: setup galeri online
+-- Jalankan di Supabase Dashboard > SQL Editor setelah membuat akun admin.
+-- GANTI UUID_ADMIN_SEKOLAH dengan UUID user admin dari Authentication > Users.
+
+create extension if not exists pgcrypto;
+
+create table if not exists public.gallery_photos (
+  id uuid primary key default gen_random_uuid(),
+  category text not null check (category in ('activity', 'moment')),
+  caption text not null check (char_length(caption) between 1 and 100),
+  event_date date,
+  file_path text not null unique,
+  created_at timestamptz not null default now()
+);
+
+alter table public.gallery_photos enable row level security;
+
+drop policy if exists "Public can view gallery photos" on public.gallery_photos;
+create policy "Public can view gallery photos"
+on public.gallery_photos for select
+to anon, authenticated
+using (true);
+
+drop policy if exists "Only school admin can add gallery photos" on public.gallery_photos;
+create policy "Only school admin can add gallery photos"
+on public.gallery_photos for insert
+to authenticated
+with check (auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid);
+
+drop policy if exists "Only school admin can delete gallery photos" on public.gallery_photos;
+create policy "Only school admin can delete gallery photos"
+on public.gallery_photos for delete
+to authenticated
+using (auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid);
+
+-- Buat bucket bernama school-gallery dengan Public bucket = ON.
+-- Public hanya dapat membaca file; upload dan hapus dibatasi pada UUID admin.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('school-gallery', 'school-gallery', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set
+  public = true,
+  file_size_limit = 5242880,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp'];
+
+drop policy if exists "Public can view school gallery files" on storage.objects;
+create policy "Public can view school gallery files"
+on storage.objects for select
+to anon, authenticated
+using (bucket_id = 'school-gallery');
+
+drop policy if exists "Only school admin can upload gallery files" on storage.objects;
+create policy "Only school admin can upload gallery files"
+on storage.objects for insert
+to authenticated
+with check (
+  bucket_id = 'school-gallery'
+  and auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid
+);
+
+drop policy if exists "Only school admin can delete gallery files" on storage.objects;
+create policy "Only school admin can delete gallery files"
+on storage.objects for delete
+to authenticated
+using (
+  bucket_id = 'school-gallery'
+  and auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid
+);
