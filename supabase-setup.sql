@@ -25,13 +25,13 @@ drop policy if exists "Only school admin can add gallery photos" on public.galle
 create policy "Only school admin can add gallery photos"
 on public.gallery_photos for insert
 to authenticated
-with check (auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid);
+with check (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid);
 
 drop policy if exists "Only school admin can delete gallery photos" on public.gallery_photos;
 create policy "Only school admin can delete gallery photos"
 on public.gallery_photos for delete
 to authenticated
-using (auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid);
+using (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid);
 
 -- Buat bucket bernama school-gallery dengan Public bucket = ON.
 -- Public hanya dapat membaca file; upload dan hapus dibatasi pada UUID admin.
@@ -54,7 +54,7 @@ on storage.objects for insert
 to authenticated
 with check (
   bucket_id = 'school-gallery'
-  and auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid
+  and auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid
 );
 
 drop policy if exists "Only school admin can delete gallery files" on storage.objects;
@@ -63,5 +63,5 @@ on storage.objects for delete
 to authenticated
 using (
   bucket_id = 'school-gallery'
-  and auth.uid() = 'UUID_ADMIN_SEKOLAH'::uuid
+  and auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid
 );
