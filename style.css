@@ -958,21 +958,27 @@ body { background-color:#fbfff4; }
   width: 100%;
   overflow: hidden;
   white-space: nowrap;
+  display: block;
 }
 
-.marquee-content {
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  width: max-content;
+  animation: slideLeft 15s linear infinite;
+}
+
+.marquee-track span {
   display: inline-block;
-  padding-left: 100%;
-  animation: gerakKiri 15s linear infinite;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-@keyframes gerakKiri {
-  from {
-    transform: translateX(0);
+@keyframes slideLeft {
+  0% {
+    transform: translateX(100vw);
   }
-  to {
+  100% {
     transform: translateX(-100%);
   }
 }
-
-.direction-block:after{background:none!important}
