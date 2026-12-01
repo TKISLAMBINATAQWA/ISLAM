@@ -65,3 +65,36 @@ using (
   bucket_id = 'school-gallery'
   and auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid
 );
+
+
+-- STRUKTUR ORGANISASI SEKOLAH
+-- Satu data aktif untuk setiap posisi; admin dapat menambah, mengganti, dan menghapus.
+create table if not exists public.organization_members (
+  id uuid primary key default gen_random_uuid(),
+  role_key text not null unique check (role_key in ('chair','principal','treasurer','secretary','teacher1','teacher2')),
+  role_title text not null,
+  full_name text not null check (char_length(full_name) between 1 and 100),
+  file_path text not null unique,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+alter table public.organization_members enable row level security;
+
+drop policy if exists "Public can view school organization" on public.organization_members;
+create policy "Public can view school organization"
+on public.organization_members for select
+to anon, authenticated
+using (true);
+
+drop policy if exists "Only school admin can add organization" on public.organization_members;
+create policy "Only school admin can add organization"
+on public.organization_members for insert
+to authenticated
+with check (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid);
+
+drop policy if exists "Only school admin can delete organization" on public.organization_members;
+create policy "Only school admin can delete organization"
+on public.organization_members for delete
+to authenticated
+using (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid);
