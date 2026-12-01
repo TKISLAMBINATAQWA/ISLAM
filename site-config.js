@@ -5,7 +5,7 @@
 window.SCHOOL_INFO = {
   address: "JLN. GURU MUSTAMIN NO.01 OTAK BANGKET, Kec. Sikur, Kab. Lombok Timur, Prov. Nusa Tenggara Barat",
   whatsapp: "ISI_NOMOR_WHATSAPP",
-  email: "ISI_EMAIL_SEKOLAH",
+  email: "paudislambinataqwa@gmail.com",
   facebook: "https://facebook.com/ISI_HALAMAN_SEKOLAH",
   instagram: "https://instagram.com/ISI_AKUN_SEKOLAH",
   youtube: "https://youtube.com/@ISI_CHANNEL_SEKOLAH"
