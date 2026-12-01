@@ -35,6 +35,28 @@
       </form>
       <p id="dashboardMessage" class="form-message" role="status"></p>
       <div class="managed-galleries"><section><h3>🌻 Foto Kegiatan Anak</h3><div id="adminActivity" class="admin-photo-grid"></div></section><section><h3>🎉 Momen Penting</h3><div id="adminMoments" class="admin-photo-grid"></div></section></div>
+      <section class="admin-structure-manager">
+        <h3>🏫 Kelola Struktur Organisasi Sekolah</h3>
+        <p class="muted">Pilih jabatan, masukkan nama, lalu unggah foto. Perubahan akan tampil di halaman utama.</p>
+        <form id="orgUploadForm" class="admin-form">
+          <label for="orgRole">Jabatan / posisi</label>
+          <select id="orgRole" required>
+            <option value="chair">Ketua Yayasan</option>
+            <option value="principal">Kepala Sekolah</option>
+            <option value="treasurer">Bendahara</option>
+            <option value="secretary">Sekretaris</option>
+            <option value="teacher1">Guru 1</option>
+            <option value="teacher2">Guru 2</option>
+          </select>
+          <label for="orgName">Nama lengkap</label>
+          <input id="orgName" type="text" maxlength="100" required placeholder="Masukkan nama pengurus / guru">
+          <label for="orgPhoto">Foto (JPG, PNG, WEBP; maksimal 5 MB)</label>
+          <input id="orgPhoto" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <button class="button button-primary" type="submit" id="orgUploadButton">Simpan Struktur Organisasi ↑</button>
+        </form>
+        <p id="orgMessage" class="form-message" role="status"></p>
+        <div id="adminOrganization" class="admin-photo-grid"></div>
+      </section>
     </section>
     <p class="admin-footnote">Akses admin dilindungi autentikasi Supabase dan kebijakan database. Jangan bagikan akun admin kepada pengunjung.</p>
   </main>
