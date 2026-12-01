@@ -19,3 +19,8 @@
 .admin-empty{grid-column:1/-1;background:#f7faf3;border:1px dashed #dce9d6;border-radius:13px;padding:20px;text-align:center;color:#849286;font-size:12px}
 .admin-footnote{text-align:center;font-size:11px;color:#879589;line-height:1.7;margin:22px auto;max-width:620px}
 @media(max-width:650px){.admin-header{padding:0 5%}.admin-main{padding:38px 5% 60px}.admin-panel{padding:21px}.admin-intro h1{font-size:34px}.managed-galleries{grid-template-columns:1fr}.dashboard-top{align-items:flex-start}.admin-photo img{height:150px}}
+
+.admin-structure-manager{margin-top:34px;padding-top:28px;border-top:1px solid #dcebdc}
+.admin-structure-manager h3{color:#247444}
+.admin-structure-manager>.muted{margin:6px 0 18px}
+#adminOrganization{margin-top:18px}
