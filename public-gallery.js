@@ -62,10 +62,59 @@
     return null;
   }
 
+
+  async function loadOrganization() {
+    const chart = document.querySelector('.org-chart');
+    if (!chart) return;
+    const { data, error } = await client.from('organization_members')
+      .select('role_key, role_title, full_name, file_path, sort_order')
+      .order('sort_order', { ascending: true });
+    if (error || !data || data.length === 0) return; // Keep original placeholder layout until admin uploads.
+    const roleOrder = ['chair','principal','treasurer','secretary','teacher1','teacher2'];
+    const byRole = Object.fromEntries(data.map(item => [item.role_key, item]));
+    const labels = {
+      chair: ['PENGURUS YAYASAN','Ketua Yayasan'],
+      principal: ['PIMPINAN SEKOLAH','Kepala Sekolah'],
+      treasurer: ['KEUANGAN','Bendahara'],
+      secretary: ['ADMINISTRASI','Sekretaris'],
+      teacher1: ['TENAGA PENDIDIK','Guru 1'],
+      teacher2: ['TENAGA PENDIDIK','Guru 2']
+    };
+    function person(role) {
+      const item = byRole[role];
+      const [level, title] = labels[role];
+      const article = document.createElement('article');
+      article.className = 'org-person-card' + (role === 'chair' ? ' org-leader-card' : role === 'principal' ? ' org-principal-card' : '');
+      const img = document.createElement('img');
+      img.className = 'org-person-photo';
+      img.src = item ? client.storage.from(bucket).getPublicUrl(item.file_path).data.publicUrl : 'foto-placeholder.svg';
+      img.alt = `Foto ${title}`;
+      img.loading = 'lazy';
+      const info = document.createElement('div');
+      info.className = 'org-person-info';
+      const levelEl = document.createElement('span');
+      levelEl.className = 'org-level'; levelEl.textContent = level;
+      const heading = document.createElement('h3'); heading.textContent = title;
+      const name = document.createElement('p'); name.textContent = item?.full_name || 'Belum diisi';
+      info.append(levelEl, heading, name);
+      article.append(img, info);
+      return article;
+    }
+    chart.replaceChildren();
+    const first = document.createElement('div'); first.className = 'org-level-row org-level-one'; first.append(person('chair'));
+    const line1 = document.createElement('div'); line1.className = 'org-down-line'; line1.setAttribute('aria-hidden','true');
+    const second = document.createElement('div'); second.className = 'org-level-row org-level-two'; second.append(person('principal'));
+    const line2 = document.createElement('div'); line2.className = 'org-down-line org-branch-line'; line2.setAttribute('aria-hidden','true');
+    const team = document.createElement('div'); team.className = 'org-team-grid';
+    ['treasurer','secretary','teacher1','teacher2'].forEach(role => team.append(person(role)));
+    chart.append(first, line1, second, line2, team);
+  }
+
   Promise.all([
     loadGallery('activity', activityEl),
     loadGallery('moment', momentsEl)
-  ]).then(errors => {
+  ]).then(async errors => {
+    await loadOrganization();
     if (status) status.textContent = errors.some(Boolean)
       ? 'Sebagian galeri belum dapat dimuat. Silakan kunjungi kembali.'
       : 'Foto galeri dikelola oleh admin resmi TK Islam Bina Taqwa.';
