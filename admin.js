@@ -1,149 +1,487 @@
+
 (() => {
+  'use strict';
+
+  // TK ISLAM BINA TAQWA
+  // ADMIN GALERI & STRUKTUR ORGANISASI
+
   const url = window.SUPABASE_URL;
   const key = window.SUPABASE_ANON_KEY;
-  const loginPanel = document.getElementById('loginPanel');
-  const dashboard = document.getElementById('dashboard');
-  const loginForm = document.getElementById('loginForm');
-  const loginMessage = document.getElementById('loginMessage');
-  const dashboardMessage = document.getElementById('dashboardMessage');
-  const uploadForm = document.getElementById('uploadForm');
-  const uploadButton = document.getElementById('uploadButton');
   const bucket = 'school-gallery';
-  let client;
+  const ADMIN_UUID = 'a2530714-d232-47b5-9f1e-276018f12953';
+
+  const $ = id => document.getElementById(id);
+
+  const loginPanel = $('loginPanel');
+  const dashboard = $('dashboard');
+  const loginForm = $('loginForm');
+  const loginMessage = $('loginMessage');
+  const dashboardMessage = $('dashboardMessage');
+  const uploadForm = $('uploadForm');
+  const uploadButton = $('uploadButton');
+  const orgForm = $('orgUploadForm');
+  const orgButton = $('orgUploadButton');
+  const orgMessage = $('orgMessage');
+
+  const roles = {
+    chair: 'Ketua Yayasan',
+    principal: 'Kepala Sekolah',
+    treasurer: 'Bendahara',
+    secretary: 'Sekretaris',
+    teacher1: 'Guru 1',
+    teacher2: 'Guru 2'
+  };
+
+  let client = null;
 
   function message(element, text, error = false) {
-    element.textContent = text;
+    if (!element) return;
+    element.textContent = text || '';
     element.classList.toggle('error', error);
   }
-  function setupRequired() {
-    message(loginMessage, 'Admin belum dapat diaktifkan. Hubungkan Project URL dan anon/public key di supabase-config.js terlebih dahulu.', true);
-    loginForm.querySelector('button').disabled = true;
-  }
-  if (!url || !key || url.startsWith('GANTI_') || key.startsWith('GANTI_') || !window.supabase?.createClient) {
-    setupRequired();
-    return;
-  }
-  client = window.supabase.createClient(url, key);
 
-  async function refreshSession() {
-    const { data } = await client.auth.getSession();
-    if (data.session) await showDashboard(data.session.user);
-    else showLogin();
+  function busy(button, state, text) {
+    if (!button) return;
+
+    if (state) {
+      button.dataset.oldText = button.textContent;
+      button.disabled = true;
+      button.textContent = text;
+    } else {
+      button.disabled = false;
+      button.textContent = button.dataset.oldText || button.textContent;
+      delete button.dataset.oldText;
+    }
   }
+
+  function makeId() {
+    return crypto.randomUUID();
+  }
+
+  function validImage(file) {
+    return file &&
+      ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) &&
+      file.size <= 5 * 1024 * 1024;
+  }
+
+  function extension(file) {
+    const ext = file.name.split('.').pop()
+      .toLowerCase().replace(/[^a-z0-9]/g, '');
+
+    return ext || 'jpg';
+  }
+
+  function publicUrl(path) {
+    return client.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  }
+
   function showLogin() {
     loginPanel.hidden = false;
     dashboard.hidden = true;
   }
+
   async function showDashboard(user) {
     loginPanel.hidden = true;
     dashboard.hidden = false;
-    document.getElementById('adminEmail').textContent = user.email || 'Admin sekolah';
-    await loadManagedPhotos();
+
+    $('adminEmail').textContent = user.email || 'Admin sekolah';
+
+    await Promise.all([
+      loadManagedPhotos(),
+      loadOrganization()
+    ]);
   }
 
-  loginForm.addEventListener('submit', async (event) => {
+  if (!url || !key || !window.supabase?.createClient) {
+    message(loginMessage,
+      'Periksa konfigurasi Supabase di supabase-config.js.',
+      true
+    );
+    return;
+  }
+
+  client = window.supabase.createClient(url, key);
+
+  // LOGIN ADMIN
+  loginForm.addEventListener('submit', async event => {
     event.preventDefault();
-    message(loginMessage, 'Sedang memeriksa akun...');
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
-    if (error) return message(loginMessage, 'Login gagal. Periksa email dan password admin.', true);
-    message(loginMessage, '');
-    await showDashboard(data.user);
+
+    busy(loginForm.querySelector('button'), true, 'Memeriksa akun...');
+    message(loginMessage, 'Sedang login...');
+
+    try {
+      const { data, error } = await client.auth.signInWithPassword({
+        email: $('email').value.trim(),
+        password: $('password').value
+      });
+
+      if (error) throw error;
+
+      message(loginMessage, '');
+      await showDashboard(data.user);
+
+    } catch (error) {
+      message(loginMessage, 'Login gagal: ' + error.message, true);
+    } finally {
+      busy(loginForm.querySelector('button'), false);
+    }
   });
 
-  document.getElementById('logoutButton').addEventListener('click', async () => {
-    await client.auth.signOut();
+  // LOGOUT
+  $('logoutButton').addEventListener('click', async () => {
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      message(dashboardMessage, error.message, true);
+      return;
+    }
+
     showLogin();
   });
 
-  uploadForm.addEventListener('submit', async (event) => {
+  // UPLOAD GALERI
+  uploadForm.addEventListener('submit', async event => {
     event.preventDefault();
-    const files = Array.from(document.getElementById('photos').files || []);
-    const category = document.getElementById('category').value;
-    const caption = document.getElementById('caption').value.trim();
-    const eventDate = document.getElementById('eventDate').value || null;
-    if (!files.length) return message(dashboardMessage, 'Pilih minimal satu foto.', true);
-    if (files.length > 8) return message(dashboardMessage, 'Maksimal 8 foto sekali unggah.', true);
-    const invalid = files.find(file => !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024);
-    if (invalid) return message(dashboardMessage, 'Pastikan semua foto JPG, PNG, atau WEBP dan masing-masing maksimal 5 MB.', true);
 
-    uploadButton.disabled = true;
-    message(dashboardMessage, 'Mengunggah foto...');
+    const files = Array.from($('photos').files || []);
+    const category = $('category').value;
+    const caption = $('caption').value.trim();
+    const eventDate = $('eventDate').value || null;
+
+    if (!files.length)
+      return message(dashboardMessage, 'Pilih foto terlebih dahulu.', true);
+
+    if (files.length > 8)
+      return message(dashboardMessage, 'Maksimal 8 foto sekali unggah.', true);
+
+    if (!caption)
+      return message(dashboardMessage, 'Masukkan keterangan foto.', true);
+
+    if (files.some(file => !validImage(file)))
+      return message(dashboardMessage, 'Foto harus JPG, PNG, WEBP dan maksimal 5 MB.', true);
+
+    busy(uploadButton, true, 'Sedang mengunggah...');
+    message(dashboardMessage, 'Mengunggah foto ke galeri...');
+
     let success = 0;
+    const failures = [];
+
     for (const file of files) {
-      const ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-      const filePath = `${crypto.randomUUID()}.${ext}`;
-      const { error: storageError } = await client.storage.from(bucket).upload(filePath, file, {
-        cacheControl: '3600', upsert: false, contentType: file.type
-      });
-      if (storageError) {
-        message(dashboardMessage, `Gagal mengunggah ${file.name}. Periksa konfigurasi Storage dan izin admin.`, true);
-        continue;
+      const path = `${makeId()}.${extension(file)}`;
+
+      try {
+        const { error: uploadError } = await client.storage
+          .from(bucket)
+          .upload(path, file, {
+            cacheControl: '3600',
+            upsert: false,
+            contentType: file.type
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { error: dbError } = await client
+          .from('gallery_photos')
+          .insert({
+            category,
+            caption,
+            event_date: eventDate,
+            file_path: path
+          });
+
+        if (dbError) {
+          await client.storage.from(bucket).remove([path]);
+          throw dbError;
+        }
+
+        success++;
+
+      } catch (error) {
+        failures.push(file.name + ': ' + error.message);
       }
-      const { error: rowError } = await client.from('gallery_photos').insert({
-        category, caption, event_date: eventDate, file_path: filePath
-      });
-      if (rowError) {
-        await client.storage.from(bucket).remove([filePath]);
-        message(dashboardMessage, 'Foto tersimpan gagal dicatat. Periksa kebijakan tabel database.', true);
-        continue;
-      }
-      success += 1;
     }
-    uploadButton.disabled = false;
-    document.getElementById('photos').value = '';
+
+    busy(uploadButton, false);
+    uploadForm.reset();
+
     if (success) {
-      message(dashboardMessage, `${success} foto berhasil ditambahkan ke galeri publik.`);
+      message(dashboardMessage,
+        `${success} foto berhasil diunggah.` +
+        (failures.length ? ' Gagal: ' + failures.join(' | ') : '')
+      );
+
       await loadManagedPhotos();
+    } else {
+      message(dashboardMessage, failures.join(' | ') || 'Upload gagal.', true);
     }
   });
 
+  // UPLOAD STRUKTUR ORGANISASI
+  orgForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const role = $('orgRole').value;
+    const name = $('orgName').value.trim();
+    const file = $('orgPhoto').files[0];
+
+    if (!roles[role])
+      return message(orgMessage, 'Pilih jabatan.', true);
+
+    if (!name || name.length > 100)
+      return message(orgMessage, 'Masukkan nama maksimal 100 karakter.', true);
+
+    if (!file)
+      return message(orgMessage, 'Pilih foto terlebih dahulu.', true);
+
+    if (!validImage(file))
+      return message(orgMessage, 'Foto harus JPG, PNG, WEBP maksimal 5 MB.', true);
+
+    busy(orgButton, true, 'Menyimpan struktur...');
+    message(orgMessage, 'Mengunggah foto dan menyimpan data...');
+
+    let newPath = null;
+
+    try {
+      // Ambil data lama
+      const { data: oldRows, error: findError } = await client
+        .from('organization_members')
+        .select('id, file_path')
+        .eq('role_key', role);
+
+      if (findError) throw findError;
+
+      // Upload foto baru
+      newPath = `organization/${role}-${makeId()}.${extension(file)}`;
+
+      const { error: storageError } = await client.storage
+        .from(bucket)
+        .upload(newPath, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (storageError) throw storageError;
+
+      // Simpan atau perbarui jabatan
+      const { error: saveError } = await client
+        .from('organization_members')
+        .upsert({
+          role_key: role,
+          role_title: roles[role],
+          full_name: name,
+          file_path: newPath
+        }, {
+          onConflict: 'role_key'
+        });
+
+      if (saveError) throw saveError;
+
+      // Hapus foto lama setelah data baru berhasil
+      const oldPaths = (oldRows || [])
+        .map(row => row.file_path)
+        .filter(path => path && path !== newPath);
+
+      if (oldPaths.length) {
+        const { error } = await client.storage
+          .from(bucket)
+          .remove(oldPaths);
+
+        if (error) {
+          message(orgMessage,
+            'Data tersimpan, tetapi foto lama belum terhapus: ' + error.message,
+            true
+          );
+        }
+      }
+
+      newPath = null;
+
+      orgForm.reset();
+
+      message(orgMessage,
+        `${roles[role]} berhasil disimpan dan diperbarui.`
+      );
+
+      await loadOrganization();
+
+    } catch (error) {
+      if (newPath) {
+        await client.storage.from(bucket).remove([newPath]);
+      }
+
+      message(orgMessage,
+        'Gagal menyimpan struktur: ' + error.message,
+        true
+      );
+
+    } finally {
+      busy(orgButton, false);
+    }
+  });
+
+  // TAMPILKAN GALERI DI PANEL ADMIN
   async function loadManagedPhotos() {
-    const { data, error } = await client.from('gallery_photos')
+    const activity = $('adminActivity');
+    const moments = $('adminMoments');
+
+    if (!activity || !moments) return;
+
+    const { data, error } = await client
+      .from('gallery_photos')
       .select('id, category, caption, event_date, file_path')
       .order('created_at', { ascending: false });
-    const activity = document.getElementById('adminActivity');
-    const moments = document.getElementById('adminMoments');
+
+    activity.replaceChildren();
+    moments.replaceChildren();
+
     if (error) {
-      activity.innerHTML = '<div class="admin-empty">Tidak dapat memuat foto. Periksa kebijakan database.</div>';
-      moments.innerHTML = '';
+      activity.textContent = 'Gagal memuat galeri: ' + error.message;
       return;
     }
-    activity.innerHTML = '';
-    moments.innerHTML = '';
+
     (data || []).forEach(item => {
-      const target = item.category === 'activity' ? activity : moments;
-      const url = client.storage.from(bucket).getPublicUrl(item.file_path).data.publicUrl;
+      const target = item.category === 'activity'
+        ? activity : moments;
+
       const card = document.createElement('article');
       card.className = 'admin-photo';
+
       const image = document.createElement('img');
-      image.src = url; image.alt = item.caption || 'Foto galeri';
+      image.src = publicUrl(item.file_path);
+      image.alt = item.caption || 'Foto galeri';
+      image.loading = 'lazy';
+
       const title = document.createElement('b');
-      title.textContent = item.caption || 'Foto tanpa judul';
+      title.textContent = item.caption;
+
       const remove = document.createElement('button');
-      remove.type = 'button'; remove.textContent = 'Hapus foto';
+      remove.type = 'button';
+      remove.textContent = 'Hapus foto';
+
       remove.addEventListener('click', async () => {
-        if (!confirm(`Hapus foto "${item.caption}" dari galeri?`)) return;
+        if (!confirm(`Hapus foto "${item.caption}"?`)) return;
+
         remove.disabled = true;
-        const { error: deleteRowError } = await client.from('gallery_photos').delete().eq('id', item.id);
-        if (deleteRowError) {
-          message(dashboardMessage, 'Foto tidak dapat dihapus. Periksa izin admin.', true);
-          remove.disabled = false; return;
+
+        const { error } = await client
+          .from('gallery_photos')
+          .delete()
+          .eq('id', item.id);
+
+        if (error) {
+          message(dashboardMessage, error.message, true);
+          remove.disabled = false;
+          return;
         }
+
         await client.storage.from(bucket).remove([item.file_path]);
-        message(dashboardMessage, 'Foto berhasil dihapus dari galeri.');
+
+        message(dashboardMessage, 'Foto berhasil dihapus.');
         await loadManagedPhotos();
       });
+
       card.append(image, title, remove);
       target.appendChild(card);
     });
-    if (!activity.children.length) activity.innerHTML = '<div class="admin-empty">Belum ada foto kegiatan.</div>';
-    if (!moments.children.length) moments.innerHTML = '<div class="admin-empty">Belum ada momen penting.</div>';
+
+    if (!activity.children.length)
+      activity.textContent = 'Belum ada foto kegiatan.';
+
+    if (!moments.children.length)
+      moments.textContent = 'Belum ada momen penting.';
   }
 
-  client.auth.onAuthStateChange((_event, session) => {
-    if (!session) showLogin();
+  // TAMPILKAN STRUKTUR ORGANISASI
+  async function loadOrganization() {
+    const target = $('adminOrganization');
+    if (!target) return;
+
+    const { data, error } = await client
+      .from('organization_members')
+      .select('id, role_key, role_title, full_name, file_path, sort_order')
+      .order('sort_order', { ascending: true });
+
+    target.replaceChildren();
+
+    if (error) {
+      target.textContent = 'Gagal memuat struktur: ' + error.message;
+      return;
+    }
+
+    (data || []).forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'admin-photo';
+
+      const image = document.createElement('img');
+      image.src = publicUrl(item.file_path);
+      image.alt = item.role_title;
+      image.loading = 'lazy';
+
+      const title = document.createElement('b');
+      title.textContent = `${item.role_title}: ${item.full_name}`;
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Hapus data';
+
+      remove.addEventListener('click', async () => {
+        if (!confirm(`Hapus ${item.role_title}?`)) return;
+
+        remove.disabled = true;
+
+        const { error } = await client
+          .from('organization_members')
+          .delete()
+          .eq('id', item.id);
+
+        if (error) {
+          message(orgMessage, error.message, true);
+          remove.disabled = false;
+          return;
+        }
+
+        await client.storage.from(bucket).remove([item.file_path]);
+
+        message(orgMessage, `${item.role_title} berhasil dihapus.`);
+        await loadOrganization();
+      });
+
+      card.append(image, title, remove);
+      target.appendChild(card);
+    });
+
+    if (!data?.length)
+      target.textContent = 'Belum ada data struktur organisasi.';
+  }
+
+  // PERIKSA SESI LOGIN
+  async function refreshSession() {
+    const { data, error } = await client.auth.getSession();
+
+    if (error) {
+      message(loginMessage, error.message, true);
+      showLogin();
+      return;
+    }
+
+    if (data.session) {
+      await showDashboard(data.session.user);
+    } else {
+      showLogin();
+    }
+  }
+
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT' || !session) {
+      showLogin();
+    }
   });
-  refreshSession();
+
+  refreshSession().catch(error => {
+    console.error(error);
+    message(loginMessage, 'Gagal membuka admin: ' + error.message, true);
+    showLogin();
+  });
+
 })();
