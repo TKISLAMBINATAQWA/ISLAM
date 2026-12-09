@@ -398,5 +398,373 @@ content="googlede5a537195f5eb90.html"><meta name="description" content="TK Islam
   <script src="supabase-config.js"></script>
   <script src="public-gallery.js"></script>
   <script src="script.js"></script>
+
+
+
+
+  
+<!-- ==========================================
+ TK ISLAM BINA TAQWA
+ FLOATING MUSIC PLAYER - COMPLETE VERSION
+========================================== -->
+
+<style>
+#tkMusicPlayer {
+    position: fixed;
+    top: 100px;
+    left: 10px;
+    z-index: 999999;
+
+    width: 175px;
+    max-width: calc(100vw - 20px);
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 5px;
+
+    background: rgba(255,255,255,0.96);
+    border: 1px solid #a5d69a;
+    border-radius: 4px;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+
+    font-family: Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+
+    will-change: left, top;
+}
+
+#tkMusicPlayer .tk-logo {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    object-fit: contain;
+    background: #f0ffe9;
+
+    border: 1px solid #a5d69a;
+    border-radius: 3px;
+}
+
+#tkMusicPlayer .tk-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#tkMusicPlayer .tk-title {
+    color: #267a32;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+#tkMusicPlayer .tk-subtitle {
+    color: #777;
+    font-size: 7px;
+    margin-top: 2px;
+}
+
+#tkMusicPlayer .tk-controls {
+    display: flex;
+    gap: 3px;
+    margin-top: 3px;
+}
+
+#tkMusicPlayer button {
+    border: none;
+    border-radius: 3px;
+
+    padding: 3px 6px;
+
+    background: #4caf50;
+    color: white;
+
+    font-size: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#tkMusicPlayer button:hover {
+    background: #287d32;
+}
+
+#tkMusicPlayer button:active {
+    transform: scale(0.96);
+}
+
+#tkMusicPlayer .tk-status {
+    color: #388e3c;
+    font-size: 7px;
+    margin-top: 2px;
+}
+
+/* TELEFON */
+@media (max-width: 480px) {
+    #tkMusicPlayer {
+        width: 165px;
+        padding: 4px 5px;
+        gap: 5px;
+    }
+
+    #tkMusicPlayer .tk-logo {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+/* HORMATI TETAPAN KURANGKAN ANIMASI */
+@media (prefers-reduced-motion: reduce) {
+    #tkMusicPlayer {
+        will-change: auto;
+    }
+}
+</style>
+
+<!-- PLAYER MUZIK -->
+<div id="tkMusicPlayer">
+
+    <img
+        class="tk-logo"
+        src="logo.png"
+        alt="Logo TK Islam Bina Taqwa"
+    >
+
+    <div class="tk-info">
+
+        <div class="tk-title">
+            TK ISLAM BINA TAQWA
+        </div>
+
+        <div class="tk-subtitle">
+            Tumbuh Ceria • Berakhlak Mulia
+        </div>
+
+        <div class="tk-controls">
+
+            <button type="button" id="tkPlayBtn">
+                ▶ Play
+            </button>
+
+            <button type="button" id="tkPauseBtn">
+                Ⅱ Pause
+            </button>
+
+        </div>
+
+        <div class="tk-status" id="tkMusicStatus">
+            Muzik sedia dimainkan
+        </div>
+
+    </div>
+
+    <audio id="tkSchoolMusic" preload="metadata" loop>
+        <source
+            src="mp.mp3"
+            type="audio/mpeg"
+        >
+        Browser anda tidak menyokong audio.
+    </audio>
+
+</div>
+
+<script>
+(() => {
+
+    const player = document.getElementById("tkMusicPlayer");
+    const audio = document.getElementById("tkSchoolMusic");
+    const playBtn = document.getElementById("tkPlayBtn");
+    const pauseBtn = document.getElementById("tkPauseBtn");
+    const status = document.getElementById("tkMusicStatus");
+
+    if (!player || !audio || !playBtn || !pauseBtn || !status) return;
+
+    // ELAK SCRIPT BERJALAN BERULANG
+    if (player.dataset.initialized === "true") return;
+    player.dataset.initialized = "true";
+
+    const margin = 10;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let x = margin;
+    let y = 100;
+
+    let targetX = margin;
+    let targetY = 100;
+
+    let moveTimer = null;
+    let animationFrame = null;
+    let pauseUntil = 0;
+
+    // KIRA SAIZ SKRIN
+    function getBounds() {
+
+        return {
+            maxX: Math.max(
+                margin,
+                window.innerWidth - player.offsetWidth - margin
+            ),
+
+            maxY: Math.max(
+                margin,
+                window.innerHeight - player.offsetHeight - margin
+            )
+        };
+
+    }
+
+    // PILIH KEDUDUKAN RAWAK
+    function randomMove() {
+
+        if (document.hidden || reducedMotion) return;
+
+        const bounds = getBounds();
+
+        targetX = margin + Math.random() *
+            Math.max(0, bounds.maxX - margin);
+
+        targetY = margin + Math.random() *
+            Math.max(0, bounds.maxY - margin);
+
+        clearTimeout(moveTimer);
+
+        moveTimer = setTimeout(
+            randomMove,
+            3500 + Math.random() * 4000
+        );
+
+    }
+
+    // ANIMASI PERGERAKAN LANCAR
+    function animate() {
+
+        if (
+            !document.hidden &&
+            !reducedMotion &&
+            Date.now() > pauseUntil
+        ) {
+
+            const dx = targetX - x;
+            const dy = targetY - y;
+
+            x += dx * 0.018;
+            y += dy * 0.018;
+
+            if (Math.abs(dx) < 0.3) x = targetX;
+            if (Math.abs(dy) < 0.3) y = targetY;
+
+            player.style.left = x + "px";
+            player.style.top = y + "px";
+
+        }
+
+        animationFrame = requestAnimationFrame(animate);
+
+    }
+
+    // PASTIKAN TIDAK KELUAR DARIPADA SKRIN
+    function keepInsideScreen() {
+
+        const bounds = getBounds();
+
+        x = Math.max(margin, Math.min(x, bounds.maxX));
+        y = Math.max(margin, Math.min(y, bounds.maxY));
+
+        targetX = Math.max(margin, Math.min(targetX, bounds.maxX));
+        targetY = Math.max(margin, Math.min(targetY, bounds.maxY));
+
+        player.style.left = x + "px";
+        player.style.top = y + "px";
+
+    }
+
+    // BUTANG PLAY
+    playBtn.addEventListener("click", async () => {
+
+        try {
+
+            await audio.play();
+
+            status.textContent = "♪ Muzik sedang dimainkan";
+
+        } catch (error) {
+
+            status.textContent = "Sila tekan Play untuk mula";
+
+        }
+
+    });
+
+    // BUTANG PAUSE
+    pauseBtn.addEventListener("click", () => {
+
+        audio.pause();
+
+        status.textContent = "Muzik dijeda";
+
+    });
+
+    // KEMASKINI STATUS
+    audio.addEventListener("play", () => {
+        status.textContent = "♪ Muzik sedang dimainkan";
+    });
+
+    audio.addEventListener("pause", () => {
+        status.textContent = "Muzik dijeda";
+    });
+
+    audio.addEventListener("error", () => {
+        status.textContent = "Fail muzik tidak dapat dimuatkan";
+    });
+
+    // BERHENTI SEKEJAP APABILA DISENTUH
+    player.addEventListener("pointerdown", () => {
+
+        pauseUntil = Date.now() + 2000;
+
+    });
+
+    // APABILA SAIZ SKRIN BERUBAH
+    window.addEventListener("resize", () => {
+
+        keepInsideScreen();
+        randomMove();
+
+    });
+
+    // APABILA KEMBALI KE WEBSITE
+    document.addEventListener("visibilitychange", () => {
+
+        if (!document.hidden) {
+
+            keepInsideScreen();
+            randomMove();
+
+        }
+
+    });
+
+    // MULAKAN PLAYER
+    keepInsideScreen();
+
+    if (!reducedMotion) {
+        randomMove();
+    }
+
+    if (!animationFrame) {
+        animate();
+    }
+
+})();
+</script>
+
+<!-- END FLOATING MUSIC PLAYER -->
+  
 </body>
 </html>
