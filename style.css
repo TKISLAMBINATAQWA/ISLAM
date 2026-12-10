@@ -53,3 +53,52 @@ html{background:#edf4e9}body{color:var(--ink);background:radial-gradient(ellipse
 .app-bottom-nav{background:rgba(250,253,246,.96);border-color:rgba(203,222,196,.95);box-shadow:0 15px 40px rgba(27,72,41,.17)}.app-nav-item,.app-install-button{color:#73836d}.app-nav-item:hover,.app-nav-item.is-active,.app-install-button:hover{background:#e5f2df;color:#176b3e}.footer{background:linear-gradient(145deg,#143e2a,#1d5b39);color:#eff8ed}.footer-brand,.footer-nav{background:rgba(255,255,255,.075);border-color:rgba(232,246,225,.13)}.footer-nav>b{color:#f3d78b}.footer-nav>a{color:#dcebd8}.footer-nav>a:hover{color:#fff}.footer-nav>a svg{stroke:#b8dba9}.footer-bottom{border-top-color:rgba(232,246,225,.15);color:#c4ddbd}
 .tk-music-card{background:#fbfdf7;border-color:#dce8d7;box-shadow:var(--shadow-sm)}.tk-music-art{background:linear-gradient(145deg,#e3f1dc,#f7efd8);border-color:#dce8d2}.tk-music-note{background:#278653}.tk-music-eyebrow{color:#278653}.tk-music-info .tk-title{color:#214a31}.tk-music-toggle{background:linear-gradient(135deg,#2e9258,#1d7544);box-shadow:0 7px 16px rgba(35,128,72,.2)}.tk-music-toggle:hover{background:#176b3e}
 @media(max-width:760px){.site-header{background:rgba(250,253,246,.97)}.nav-links{background:rgba(251,253,247,.99);border-color:#d8e6d4}.school-app-hub{background:linear-gradient(145deg,#e4efdd,#eaf2e5 60%,#f4f0df)}.contact-section{background:linear-gradient(145deg,#e5f1df,#edf4e5)}}
+
+
+/* FINAL APP CONTROL POLISH — CONSISTENT GARDEN BUTTON SYSTEM */
+.button,.menu-toggle,.app-nav-item,.app-install-button,.org-toggle,.nav-links>a,.social-links>a,.contact-item{
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.button,.menu-toggle,.tk-music-toggle,.app-install-button,.nav-links>a.nav-cta{
+  border-radius:999px;
+  font-weight:900;
+}
+.button:focus-visible,.menu-toggle:focus-visible,.app-nav-item:focus-visible,.app-install-button:focus-visible,.org-toggle:focus-visible,.nav-links>a:focus-visible,.social-links>a:focus-visible,.contact-item:focus-visible{
+  outline:3px solid #edc15e;
+  outline-offset:3px;
+}
+.button:active,.menu-toggle:active,.tk-music-toggle:active,.app-nav-item:active,.app-install-button:active{
+  transform:translateY(1px) scale(.985);
+}
+.button-primary,.tk-music-toggle,.nav-links>a.nav-cta{
+  background:linear-gradient(135deg,#328f56 0%,#1d7043 100%);
+  color:#fff;
+  border:1px solid rgba(19,77,43,.12);
+  box-shadow:0 8px 18px rgba(30,104,59,.2),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.button-primary:hover,.tk-music-toggle:hover,.nav-links>a.nav-cta:hover{
+  background:linear-gradient(135deg,#267b49,#155b36);
+  box-shadow:0 11px 24px rgba(30,104,59,.25);
+}
+.button-soft{
+  background:linear-gradient(135deg,#f5faef,#e7f1df);
+  border:1px solid #cbdcc4;
+  color:#245438;
+}
+.button-enroll{
+  background:linear-gradient(135deg,#f6dfa0,#edc15e);
+  border:1px solid #dfbd70;
+  color:#59451e;
+}
+.org-toggle{
+  border-color:#cddfc6;
+  background:linear-gradient(110deg,#f8fbf2,#eaf4e4);
+}
+.org-toggle:hover,.social-links>a:hover,.contact-item:hover{
+  border-color:#b7d2ad;
+  box-shadow:0 10px 24px rgba(35,91,49,.11);
+}
+@media(prefers-reduced-motion:reduce){
+  .button,.menu-toggle,.tk-music-toggle,.app-nav-item,.app-install-button,.org-toggle,.nav-links>a,.social-links>a,.contact-item{transition:none}
+}
