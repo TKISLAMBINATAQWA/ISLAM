@@ -61,3 +61,8 @@ KONTAK DAN MEDIA SOSIAL:
 - Tautan sosial harus URL lengkap dengan https://.
 - Jika masih berisi teks ISI_, tautan akan ditandai belum diatur dan tidak akan mengarah ke akun palsu.
 - Jangan lupa unggah site-config.js dan social-contact.js bersama file website lainnya.
+
+
+PEMBARUAN KEBIJAKAN ORGANISASI:
+Jika tabel organization_members sudah pernah dibuat, jalankan blok SQL paling akhir pada
+supabase-setup.sql untuk mengizinkan admin memperbarui jabatan yang sudah ada (upsert).
