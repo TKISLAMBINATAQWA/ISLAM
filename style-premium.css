@@ -281,3 +281,24 @@ a.contact-item:hover{
  .enroll-illustration .school-icon-svg{max-width:66px;max-height:66px}
  .program-emoji .school-icon-svg{width:25px;height:25px}
 }
+
+
+/* Final enrollment artwork + CTA contrast correction */
+.enroll-illustration{width:clamp(104px,13vw,150px)!important;height:clamp(104px,13vw,150px)!important;transform:rotate(5deg)!important;margin-right:clamp(8px,3vw,30px)!important}
+.enroll-illustration .backpack-illustration{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;filter:drop-shadow(0 9px 8px rgba(95,58,37,.18))!important}
+.enroll-content a.button,.enroll-content a.button-primary{
+ position:relative!important;isolation:isolate!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;gap:14px!important;
+ min-height:54px!important;padding:15px 25px!important;
+ border:2px solid rgba(255,255,255,.94)!important;border-radius:19px!important;
+ background:#19794b!important;background-image:linear-gradient(135deg,#27945b 0%,#12643e 100%)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:900!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.12)!important;
+ box-shadow:0 5px 0 #105735,0 12px 24px rgba(25,105,62,.20)!important;
+}
+.enroll-content a.button:before,.enroll-content a.button:after{content:none!important;display:none!important}
+.enroll-content a.button span,.enroll-content a.button-primary span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:700px){
+ .enroll-illustration{width:94px!important;height:94px!important;right:12px!important;bottom:35px!important;margin:0!important}
+ .enroll-content a.button,.enroll-content a.button-primary{min-height:48px!important;padding:12px 20px!important;border-radius:16px!important}
+}
