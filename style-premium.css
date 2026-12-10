@@ -1915,3 +1915,32 @@ main#main-content{padding:10px 10px 28px!important}
 .social-section{border-radius:17px!important;padding:15px!important}.footer{margin-top:16px!important;border-radius:22px 22px 0 0!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* MASCOT DESIGN SYSTEM — character-led educational app UI */
+.direction-label{display:flex!important;align-items:center!important;gap:12px!important}
+.direction-icon.mascot-icon{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 76px!important;width:76px!important;height:76px!important;overflow:visible!important;border:0!important;border-radius:20px!important;background:linear-gradient(145deg,#effaf2,#e3f4e9)!important;box-shadow:inset 0 1px 0 #fff,0 5px 15px rgba(32,105,65,.07)!important}
+.direction-icon.mascot-icon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 3px 3px rgba(28,78,48,.10))!important}
+.value-card{position:relative!important;overflow:hidden!important;padding-top:14px!important}
+.value-icon.mascot-value{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:116px!important;margin:0 auto 8px!important;border-radius:16px!important;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(233,247,238,.74))!important}
+.value-icon.mascot-value img{display:block!important;width:142px!important;height:116px!important;object-fit:contain!important;filter:drop-shadow(0 4px 5px rgba(32,82,52,.10))!important}
+.program-card .program-emoji.mascot-program{display:flex!important;align-items:center!important;justify-content:center!important;width:82px!important;height:82px!important;flex:0 0 82px!important;padding:3px!important;border-radius:20px!important;background:linear-gradient(145deg,#f0faf3,#e5f4e9)!important;overflow:visible!important}
+.program-card .program-emoji.mascot-program img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 3px 4px rgba(25,75,47,.10))!important}
+.enroll-illustration.mascot-enroll{display:flex!important;align-items:center!important;justify-content:center!important;min-width:190px!important;min-height:180px!important}
+.enroll-illustration.mascot-enroll img{display:block!important;width:min(100%,230px)!important;height:auto!important;max-height:210px!important;object-fit:contain!important;filter:drop-shadow(0 8px 10px rgba(19,70,43,.13))!important}
+.contact-icon:has(img),.contact-item>span:has(>img){display:flex!important;align-items:center!important;justify-content:center!important;width:58px!important;height:58px!important;flex:0 0 58px!important;overflow:hidden!important;border-radius:16px!important;background:linear-gradient(145deg,#eef9f2,#e0f1e7)!important;border:1px solid #d8ebdf!important}
+.contact-icon img,.contact-item>span>img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;padding:2px!important}
+.contact-item>span:has(>img) img{width:58px!important;height:58px!important}
+@media(max-width:700px){
+ .direction-icon.mascot-icon{flex-basis:62px!important;width:62px!important;height:62px!important;border-radius:16px!important}
+ .value-icon.mascot-value{height:92px!important}
+ .value-icon.mascot-value img{width:118px!important;height:92px!important}
+ .program-card .program-emoji.mascot-program{width:68px!important;height:68px!important;flex-basis:68px!important;border-radius:16px!important}
+ .enroll-illustration.mascot-enroll{min-width:110px!important;min-height:125px!important}
+ .enroll-illustration.mascot-enroll img{max-height:145px!important}
+ .contact-icon:has(img),.contact-item>span:has(>img){width:50px!important;height:50px!important;flex-basis:50px!important;border-radius:14px!important}
+ .contact-item>span:has(>img) img{width:50px!important;height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .direction-icon.mascot-icon img,.value-icon.mascot-value img,.program-emoji.mascot-program img,.enroll-illustration.mascot-enroll img{filter:none!important}
+}
