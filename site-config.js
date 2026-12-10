@@ -4,7 +4,7 @@
 // Contoh format: 6281234567890 (ganti dengan nomor resmi sekolah).
 window.SCHOOL_INFO = {
   address: "JLN. GURU MUSTAMIN NO.01 OTAK BANGKET, Kec. Sikur, Kab. Lombok Timur, Prov. Nusa Tenggara Barat",
-  whatsapp: "ISI_NOMOR_WHATSAPP",
+  whatsapp: "081918224034",
   email: "paudislambinataqwa@gmail.com",
   facebook: "https://www.facebook.com/FatmaJurae/",
   instagram: "https://www.instagram.com/tkislambinataqwa/",
