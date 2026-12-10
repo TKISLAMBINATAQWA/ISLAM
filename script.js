@@ -17,6 +17,37 @@ document.querySelectorAll('.nav-links a').forEach((link) => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Jam dan tanggal sekolah: menggunakan zona waktu Lombok (WITA / Asia/Makassar).
+(() => {
+  const dateElement = document.getElementById('schoolClockDate');
+  const timeElement = document.getElementById('schoolClockTime');
+  if (!dateElement || !timeElement) return;
+
+  const dateFormatter = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Makassar',
+    weekday: 'long',
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  });
+  const timeFormatter = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Makassar',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+
+  const updateSchoolClock = () => {
+    const now = new Date();
+    dateElement.textContent = dateFormatter.format(now);
+    timeElement.textContent = timeFormatter.format(now);
+  };
+
+  updateSchoolClock();
+  window.setInterval(updateSchoolClock, 1000);
+})();
+
 // Reveal elemen ketika masuk ke layar.
 const revealTargets = document.querySelectorAll(
   '.value-card, .program-card, .activity, .contact-item, .enroll-card'
