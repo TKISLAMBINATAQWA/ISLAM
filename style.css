@@ -1246,3 +1246,98 @@ img {
   .fall-leaf, .fall-petal { animation: none !important; display: none !important; }
   .garden-motion:before, .garden-motion:after { animation: none !important; }
 }
+
+
+/* HERO BARU: banner sambutan asli sekolah, tampil utuh tanpa crop */
+.hero-welcome-banner {
+  display: block;
+  width: min(100%, 1500px);
+  min-height: 0;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #bceefa;
+  border-radius: 0 0 34px 34px;
+  box-shadow: 0 16px 38px rgba(34, 105, 57, .13);
+}
+.hero-welcome-banner::before,
+.hero-welcome-banner .hero-shade,
+.hero-welcome-banner .hero-copy,
+.hero-welcome-banner .hero-caption,
+.hero-welcome-banner .hero-bottom-wave {
+  display: none !important;
+}
+.hero-welcome-banner .hero-background {
+  display: block;
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+}
+.hero-banner-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 18px 24px;
+  background: linear-gradient(180deg, #f8fff2 0%, #edf8e8 100%);
+  border-top: 1px solid rgba(57, 128, 69, .12);
+}
+.hero-banner-actions .button {
+  min-height: 46px;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  box-shadow: 0 7px 18px rgba(37, 91, 48, .12);
+}
+.hero-banner-actions .button-primary {
+  background: #19834d;
+  color: #fff;
+}
+.hero-banner-actions .button-soft {
+  background: #fff;
+  color: #286343;
+  border: 1px solid #dcebd7;
+}
+.hero-banner-actions .button-enroll {
+  background: #f7c94b;
+  color: #38572c;
+  border: 1px solid #f0bd32;
+}
+.hero-banner-actions .button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 22px rgba(37, 91, 48, .17);
+}
+@media (max-width: 600px) {
+  .hero-welcome-banner {
+    width: 100%;
+    border-radius: 0 0 20px 20px;
+  }
+  .hero-banner-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 14px 12px 17px;
+  }
+  .hero-banner-actions .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 11px 8px;
+    gap: 7px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+  }
+  .hero-banner-actions .button-enroll {
+    grid-column: 1 / -1;
+  }
+}
