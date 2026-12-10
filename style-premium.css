@@ -150,7 +150,7 @@ section{scroll-margin-top:94px}
 .direction-label{
   display:inline-flex;align-items:center;gap:9px;padding:7px 10px;
   border:1px solid #bfd4c2!important;border-radius:12px;
-  background:#cbd ecc!important;background:#cbd ecc;
+  background:#cbdcca;
   color:#285c3a!important;font-size:10px;font-weight:900;letter-spacing:.65px;
 }
 .direction-icon.mascot-icon{width:43px;height:43px;display:grid;place-items:center;flex:0 0 43px;border-radius:13px;background:#c5dcc9!important;border:1px solid #b4cfb9!important}
