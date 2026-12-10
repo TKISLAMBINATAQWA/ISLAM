@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 205" role="img" aria-labelledby="t d"><title id="t">Maskot galeri kenangan</title><desc id="d">Anak TK berseragam hijau tersenyum sambil memegang kamera.</desc>
+<ellipse cx="145" cy="188" rx="105" ry="10" fill="#dce8f0"/>
+<path d="M78 178c-4-31 7-54 32-62 25-7 48 7 52 34l4 28H78z" fill="#398f58"/>
+<path d="M95 112c-8-28 4-54 29-59 28-5 48 14 46 41l-5 22-70-4z" fill="#5a3d2c"/>
+<circle cx="130" cy="89" r="37" fill="#d99570"/>
+<path d="M94 83c3-29 19-45 41-45 22 0 37 15 39 36-15-2-26-10-33-21-9 13-25 22-47 24z" fill="#5a3d2c"/>
+<circle cx="117" cy="94" r="3" fill="#49352d"/><circle cx="145" cy="94" r="3" fill="#49352d"/>
+<path d="M122 108c6 6 13 6 19 0" fill="none" stroke="#a9574f" stroke-width="3" stroke-linecap="round"/>
+<path d="M98 130l-21 29M155 130l23 24" stroke="#d99570" stroke-width="13" stroke-linecap="round"/>
+<path d="M166 135h70a8 8 0 0 1 8 8v42a8 8 0 0 1-8 8h-70a8 8 0 0 1-8-8v-42a8 8 0 0 1 8-8z" fill="#eaf3fb" stroke="#6688a9" stroke-width="3"/>
+<path d="m179 135 7-10h27l7 10" fill="#eaf3fb" stroke="#6688a9" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="201" cy="164" r="18" fill="#fff" stroke="#6688a9" stroke-width="3"/><circle cx="201" cy="164" r="9" fill="#83b9d7"/>
+<path d="M233 145h4" stroke="#6688a9" stroke-width="3" stroke-linecap="round"/>
+<path d="M43 55c8-13 22-17 34-8-5 14-18 21-34 8zM219 45c12-10 26-5 30 8-13 8-25 4-30-8z" fill="#8fc987"/>
+<circle cx="58" cy="29" r="5" fill="#f2c65f"/><circle cx="237" cy="25" r="4" fill="#f2c65f"/>
+</svg>
