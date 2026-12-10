@@ -2886,3 +2886,54 @@ p,li{color:var(--bt-muted)}
  .enroll-section{margin:16px 9px!important}
  .enroll-card{border-radius:22px!important}
 }
+
+/* BINA TAQWA — SOFT GREEN SURFACES & CONTENT ALIGNMENT */
+:root{--bt-bg:#eaf2eb;--bt-surface:#e2eee4;--bt-surface-2:#eaf3eb;--bt-surface-3:#d8e9dc;--bt-ink:#193f2b;--bt-muted:#536d5b;--bt-line:#c5d9c9}
+body{background:linear-gradient(180deg,#e4eee6 0%,#edf4ee 45%,#e3eee5 100%)!important}
+.section-wrap{width:min(1120px,calc(100% - 44px))!important;margin-inline:auto!important}
+.section-heading{max-width:780px;margin-inline:auto!important}
+.section-heading h2{max-width:760px;line-height:1.16!important;letter-spacing:-.025em!important}
+.section-heading p{max-width:680px;line-height:1.72!important}
+section{scroll-margin-top:92px}
+.tk-music-section,.welcome,.program-section,.enroll-section,.contact-section{margin-block:26px!important}
+.welcome{background:linear-gradient(145deg,#eaf3eb,#dfece2)!important;border-color:#c8dbcc!important}
+.tk-music-card{background:linear-gradient(145deg,#e2eee4,#d7e8da)!important;border-color:#bfd5c4!important}
+.school-direction{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important;margin-top:24px!important}
+.school-direction .direction-block{min-width:0!important;height:100%!important;padding:clamp(17px,2vw,24px)!important;background:linear-gradient(150deg,#e2eee4,#edf5ee)!important;border:1px solid #c6d9ca!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(20,65,37,.07)!important}
+.school-direction .vision-block{background:linear-gradient(145deg,#e0eee2,#eaf3eb)!important}
+.school-direction .mission-block{background:linear-gradient(145deg,#e4eee8,#edf4ef)!important}
+.school-direction .goals-block{background:linear-gradient(145deg,#e7efdf,#eff4e8)!important}
+.direction-label{color:#245d39!important;background:#d3e6d7!important;border:1px solid #bfd8c5!important;border-radius:14px!important;padding:7px 10px!important;font-weight:800!important}
+.direction-block h3{line-height:1.55!important;margin-top:14px!important}
+.direction-block p,.direction-block li{line-height:1.7!important}
+.direction-icon.mascot-icon{background:#d2e6d6!important;border-color:#bad4c0!important}
+.value-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin-top:20px!important}
+.value-card{background:linear-gradient(145deg,#e1eee3,#eaf3eb)!important;border:1px solid #c7d9cb!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(20,65,37,.06)!important;padding:20px!important}
+.value-card h3{line-height:1.3!important}
+.value-icon.mascot-value{background:#d1e5d5!important;border-color:#bad4c0!important}
+.school-app-hub{background:linear-gradient(145deg,#103b2b,#174d35 58%,#216540)!important;border-color:rgba(222,245,228,.22)!important}
+.school-app-hub .organization-section,.school-app-hub .daily-section,.school-app-hub .gallery-section{padding:18px!important}
+.school-app-hub .organization-section+.daily-section,.school-app-hub .daily-section+.gallery-section{border-top:1px solid rgba(220,244,225,.2)!important;margin-top:12px!important;padding-top:24px!important}
+.app-category-heading{background:linear-gradient(120deg,#d9eadc,#e8f1e9 62%,#d1e5d5)!important;border:1px solid #bad4c0!important}
+.org-disclosure,.daily-disclosure,.moments-disclosure{background:linear-gradient(145deg,#e3eee5,#d8e9dc)!important;border:1px solid #bcd4c2!important}
+.org-disclosure summary:hover,.daily-disclosure summary:hover,.moments-disclosure summary:hover{background:#d2e5d6!important}
+.org-disclosure-panel{background:transparent!important}
+.org-person-card,.photo-room,.gallery-card{background:linear-gradient(145deg,#e7f0e8,#dceade)!important;border:1px solid #c1d7c6!important}
+.org-person-info h3{color:#193f2b!important}.org-person-info p{color:#536d5b!important}
+.program-section{background:linear-gradient(145deg,#dceade,#e9f2ea 55%,#d7e8da)!important;border-color:#c3d9c8!important}
+.program-card{background:linear-gradient(145deg,#e8f1e9,#dceade)!important;border:1px solid #c2d8c7!important}
+.program-card h3{color:#193f2b!important}.program-card p{color:#536d5b!important}
+.program-card .program-emoji.mascot-program{background:#d1e5d5!important;border-color:#b9d3bf!important}
+.contact-item{background:linear-gradient(145deg,#e5efe6,#d9e9dc)!important;border-color:#bfd6c4!important}
+.contact-item b{color:#193f2b!important}.contact-item p{color:#536d5b!important}
+.contact-icon{background:#cfe3d3!important;border-color:#b7d1bd!important}
+.social-section{background:rgba(215,234,219,.13)!important;border-color:rgba(222,244,226,.25)!important}
+.social-links>a{background:linear-gradient(145deg,#e7f0e8,#d9e9dc)!important;border-color:#bfd6c4!important}
+.social-links>a b{color:#193f2b!important}.social-links>a small{color:#536d5b!important}
+.hero-banner-actions{background:rgba(225,239,227,.96)!important;border-color:#bfd6c4!important}
+.hero-banner-actions .button-soft,.hero-banner-actions .button-enroll{background:#d4e7d8!important;color:#19452d!important;border-color:#bcd5c2!important}
+.app-bottom-nav{background:rgba(226,239,228,.97)!important;border-color:#bcd4c2!important}
+.app-bottom-nav a{color:#476451!important}.app-bottom-nav a.active{background:#cfe4d3!important;color:#164b2e!important}
+.footer{background:linear-gradient(120deg,#0b3022,#123f2d 55%,#216541)!important}
+@media(max-width:850px){.section-wrap{width:min(100% - 30px,720px)!important}.school-direction,.value-grid{grid-template-columns:1fr!important;gap:12px!important}.school-direction .direction-block{height:auto!important}.school-app-hub .organization-section,.school-app-hub .daily-section,.school-app-hub .gallery-section{padding:10px!important}}
+@media(max-width:600px){.tk-music-section,.welcome,.program-section,.contact-section{margin:14px 9px!important;border-radius:20px!important}.welcome,.contact-section{padding:19px 15px!important}.section-wrap{width:calc(100% - 28px)!important}.school-app-hub{margin:14px 7px!important;padding:9px!important}.school-app-hub .app-category-heading{min-height:124px!important;padding:15px 126px 14px 15px!important}.org-disclosure,.daily-disclosure,.moments-disclosure{border-radius:17px!important}.program-section>.section-wrap{padding:20px 13px!important}}
