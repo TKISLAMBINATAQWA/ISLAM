@@ -56,6 +56,12 @@
       return error;
     }
     if (!data || data.length === 0) {
+      showMessage(
+        target,
+        category === 'activity' ? '🌱' : '🎉',
+        category === 'activity' ? 'Belum ada foto kegiatan' : 'Belum ada momen penting',
+        'Foto dokumentasi sekolah akan ditampilkan di bagian ini.'
+      );
       return null;
     }
     data.forEach(item => target.appendChild(makeCard(item)));
