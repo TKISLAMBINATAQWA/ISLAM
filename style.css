@@ -1572,3 +1572,31 @@ a.contact-item:hover{transform:translateY(-3px);border-color:#b9d7ad;box-shadow:
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* BANNER-LED GARDEN THEME — unify every section with the hero illustration */
+:root{--garden-ink:#28533a;--garden-green:#4f9852;--garden-soft:#eff7e8;--garden-cream:#fffdf4;--garden-line:#dcebd2}
+body{background:#f8fbf2;color:var(--garden-ink)}
+.welcome,.organization-section,.program-section,.daily-section,.gallery-section,.enroll-section,.contact-section{
+ background-color:var(--garden-cream)!important;
+ background-image:linear-gradient(180deg,rgba(255,253,244,.97),rgba(242,249,235,.94)),url('grass-border.svg')!important;
+ background-repeat:no-repeat,no-repeat!important;background-position:center,center bottom!important;
+ background-size:cover,100% 76px!important;padding-bottom:clamp(92px,10vw,118px)!important;
+}
+.organization-section,.daily-section{background-color:#f2f8ec!important}
+.program-section,.gallery-section{background-color:#fffdf3!important}
+.enroll-section,.contact-section{background-color:#f1f8eb!important}
+.welcome{margin-top:0!important;margin-bottom:0!important;border-radius:0!important;box-shadow:none!important}
+.organization-section,.program-section,.daily-section,.gallery-section,.enroll-section,.contact-section{border-top:1px solid rgba(113,159,91,.10)}
+.section-heading h2,.daily-copy h2,.enroll-content h2{color:#285b3b}
+.section-kicker,.direction-label{background:#f3f8e9;border-color:#dcebd2;color:#4f8951}
+.direction-block,.value-card,.program-card,.photo-room,.gallery-card,.contact-item,.enroll-card{border-color:#dfebd7!important;box-shadow:0 9px 26px rgba(49,91,49,.075)!important}
+.value-card h3,.program-card h3,.photo-room-heading h3,.contact-item b{color:#285b3b}
+.hero-banner-actions{background:linear-gradient(180deg,#f4faed,#edf6e5)!important}
+.hero-flower-garden{height:90px;background:#edf6e5!important;border:0}
+.hero-flower-garden img{object-fit:cover;object-position:center bottom}
+.enroll-card{background:linear-gradient(130deg,#fffef8,#f4faed)!important}
+.footer{background:linear-gradient(110deg,#245c3b,#397d49)!important;border-top:5px solid #9cc875}
+@media(max-width:700px){
+ .welcome,.organization-section,.program-section,.daily-section,.gallery-section,.enroll-section,.contact-section{background-size:cover,100% 58px!important;padding-bottom:78px!important}
+ .hero-flower-garden{height:68px}
+}
