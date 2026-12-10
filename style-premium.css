@@ -366,3 +366,36 @@ a.contact-item:hover{
  .org-disclosure-panel{animation:orgPanelReveal .28s ease both}
  @keyframes orgPanelReveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 }
+
+
+/* STORY SECTIONS — matching expandable cards for activity and memories */
+.story-disclosure{width:100%;border:1px solid #dcebd8;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#fffef9 0%,#f1f8eb 100%);box-shadow:0 14px 38px rgba(39,91,55,.085)}
+.story-disclosure-toggle{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:180px;padding:clamp(24px,5vw,42px);cursor:pointer;list-style:none}
+.story-disclosure-toggle::-webkit-details-marker{display:none}.story-disclosure-toggle::marker{content:""}
+.story-disclosure-toggle:focus-visible{outline:3px solid #83bd78;outline-offset:-5px}
+.story-disclosure-kicker{display:inline-flex;align-items:center;padding:7px 13px;border:1px solid #dcebd4;border-radius:999px;background:#f5faef;color:#54845a;font-size:10px;font-weight:900;letter-spacing:1.35px}
+.story-disclosure-title{max-width:760px;color:#245b3b;font-size:clamp(25px,4.2vw,42px);font-weight:900;line-height:1.18;letter-spacing:-.7px}
+.story-disclosure-title>span{color:#398b58}
+.story-disclosure-hint{display:inline-flex;align-items:center;gap:10px;margin-top:7px;color:#62806b;font-size:12px;font-weight:800}
+.story-disclosure-arrow{display:grid;place-items:center;width:30px;height:30px;border:1px solid #d6e8d0;border-radius:50%;background:#fff;color:#368451;font-size:20px;line-height:1;transition:transform .25s ease}
+.story-disclosure[open] .story-disclosure-arrow{transform:rotate(180deg)}
+.story-disclosure[open] .story-disclosure-toggle{background:linear-gradient(120deg,#f6fbf1,#fffdf6)}
+.story-disclosure-panel{padding:0 clamp(18px,4vw,38px) 30px;border-top:1px solid #e5eee0}
+.story-disclosure-panel .daily-copy{max-width:760px;margin:22px 0}
+.story-disclosure-description{margin:20px 0;color:#718276;font-size:14px;line-height:1.8}
+.daily-disclosure .gallery-grid{margin-top:20px}
+.moments-disclosure .moments-room{margin-top:8px}
+.story-disclosure .gallery-tip{margin-top:16px}
+@media(max-width:600px){
+ .story-disclosure{border-radius:20px}
+ .story-disclosure-toggle{min-height:150px;gap:9px;padding:23px 19px}
+ .story-disclosure-kicker{font-size:9px;letter-spacing:1px}
+ .story-disclosure-title{font-size:27px;line-height:1.2}
+ .story-disclosure-hint{font-size:11px}
+ .story-disclosure-panel{padding:0 13px 20px}
+ .story-disclosure-description{font-size:12px;line-height:1.7}
+}
+@media(prefers-reduced-motion:no-preference){
+ .story-disclosure-panel{animation:storyReveal .28s ease both}
+ @keyframes storyReveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+}
