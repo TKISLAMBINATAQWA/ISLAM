@@ -2678,3 +2678,211 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* =========================================================
+   BINA TAQWA — FINAL CONTRAST & VISUAL HARMONY PASS
+   Clear heading hierarchy, consistent surfaces, readable text.
+   ========================================================= */
+:root{
+ --bt-forest:#123f2d;
+ --bt-forest-2:#1b5b3b;
+ --bt-leaf:#348653;
+ --bt-mint:#eaf4ec;
+ --bt-paper:#fbfdfb;
+ --bt-ink:#214632;
+ --bt-muted:#617768;
+ --bt-line:#d5e5d8;
+ --bt-gold:#d9b45f;
+}
+body{color:var(--bt-ink)!important;background:#f3f8f3!important}
+#main-content{color:var(--bt-ink)!important}
+h1,h2,h3,h4,h5,h6{
+ color:var(--bt-forest)!important;
+ background:none!important;
+ -webkit-text-fill-color:currentColor!important;
+ text-shadow:none!important;
+}
+p,li{color:var(--bt-muted)}
+/* Header: deep green shell, bright readable brand and navigation. */
+.top-strip{background:#0b3022!important;color:#e8f4eb!important}
+.top-strip .live-clock,.top-strip .clock-date,.top-strip .clock-time,
+.top-strip .top-note{color:#e8f4eb!important}
+.site-header{
+ background:linear-gradient(110deg,#0d3828,#174d35 62%,#226b45)!important;
+ border-bottom:1px solid rgba(255,255,255,.15)!important;
+}
+.site-header .brand-name,.site-header .brand-name-top,
+.site-header .brand-name strong,.site-header .brand-name small,
+.site-header .nav-links a{color:#f5fff7!important;-webkit-text-fill-color:#f5fff7!important}
+.site-header .brand-name small{opacity:.82}
+.site-header .nav-links a.active:not(.nav-cta),
+.site-header .nav-links a:not(.nav-cta):hover{background:rgba(255,255,255,.13)!important;color:#fff!important}
+.site-header .nav-cta{background:#79b987!important;color:#103c29!important;border:1px solid #b9dfc0!important}
+.site-header .menu-toggle{background:rgba(255,255,255,.13)!important;color:#fff!important}
+/* Section canvas: alternate soft green and clean white, never muddy. */
+.welcome,.tk-music-section,.program-section,.contact-section{
+ overflow:hidden;
+}
+.welcome{
+ background:linear-gradient(145deg,#fff 0%,#f0f7f1 100%)!important;
+ border:1px solid var(--bt-line)!important;
+ box-shadow:0 18px 42px rgba(18,63,45,.09)!important;
+}
+.welcome .section-heading h2,
+.welcome .section-heading h2 span{color:var(--bt-forest)!important;-webkit-text-fill-color:var(--bt-forest)!important}
+.welcome .section-heading h2 span{color:var(--bt-leaf)!important;-webkit-text-fill-color:var(--bt-leaf)!important}
+.section-kicker{
+ color:#34764b!important;background:#e8f3e9!important;
+ border:1px solid #d3e6d6!important;
+}
+.section-heading h2,.daily-copy h2,.enroll-content h2{
+ color:var(--bt-forest)!important;
+ -webkit-text-fill-color:var(--bt-forest)!important;
+}
+.section-heading h2 span,.daily-copy h2 span{
+ color:var(--bt-leaf)!important;
+ -webkit-text-fill-color:var(--bt-leaf)!important;
+ background:none!important;
+}
+.section-heading p,.daily-copy p{color:#617768!important}
+/* Vision, mission and goals: legible labels and calm card colors. */
+.direction-block{
+ background:#fff!important;border:1px solid var(--bt-line)!important;
+ box-shadow:0 9px 24px rgba(18,63,45,.07)!important;
+}
+.direction-block.vision-block{background:linear-gradient(140deg,#eaf5ec,#fff)!important}
+.direction-block.mission-block{background:linear-gradient(140deg,#edf5f2,#fff)!important}
+.direction-block.goals-block{background:linear-gradient(140deg,#f3f6e9,#fff)!important}
+.direction-label{
+ display:inline-flex;align-items:center;gap:10px;
+ color:#1e603b!important;background:#e1f0e4!important;
+ border:1px solid #cde3d2!important;
+}
+.direction-block h3{color:#214b33!important;-webkit-text-fill-color:#214b33!important}
+.direction-block p,.direction-block li{color:#526b5a!important}
+.direction-icon.mascot-icon{background:#f7fbf7!important;border:1px solid #d7e8da!important}
+.value-card{background:#fff!important;border:1px solid var(--bt-line)!important}
+.value-card h3,.program-card h3{color:#1d5034!important;-webkit-text-fill-color:#1d5034!important}
+.value-card p,.program-card p{color:#637769!important}
+.value-icon.mascot-value{background:#eaf4ec!important;border:1px solid #d4e6d8!important}
+/* One forest-green app hub, with bright cards and dark readable headings. */
+.school-app-hub{
+ background:linear-gradient(145deg,#103b2b,#174d35 58%,#216540)!important;
+ border:1px solid rgba(255,255,255,.16)!important;
+ box-shadow:0 22px 48px rgba(8,42,24,.18)!important;
+}
+.organization-section,.daily-section,.gallery-section{background:transparent!important}
+.app-category-heading{
+ background:linear-gradient(120deg,#e7f3e9,#fbfdfb 58%,#dceee0)!important;
+ border:1px solid #c9dfce!important;
+ box-shadow:0 12px 28px rgba(5,35,19,.14)!important;
+}
+.app-category-heading h2,.app-category-heading h2 span,
+.app-category-heading h3,.app-category-heading p{
+ color:#174b32!important;-webkit-text-fill-color:#174b32!important;
+}
+.app-category-heading h2 span{color:#348653!important;-webkit-text-fill-color:#348653!important}
+.app-category-heading .section-kicker{
+ color:#286b43!important;background:#e4f1e6!important;
+}
+.org-disclosure,.daily-disclosure,.moments-disclosure{
+ background:linear-gradient(145deg,#fff,#edf6ef)!important;
+ border:1px solid #c9dfce!important;
+ color:#214b33!important;
+ box-shadow:0 12px 26px rgba(4,31,17,.14)!important;
+}
+.org-disclosure summary,.org-disclosure summary strong,
+.org-disclosure summary small,.org-disclosure-panel,
+.org-disclosure-panel p,.org-disclosure-panel h3{
+ color:#214b33!important;-webkit-text-fill-color:#214b33!important;
+}
+.org-disclosure summary small,.org-disclosure-panel p{color:#65796a!important;-webkit-text-fill-color:#65796a!important}
+.org-person-card,.photo-room,.gallery-card{
+ background:#fff!important;border:1px solid #d6e6d9!important;
+}
+.org-person-info h3{color:#174b32!important}
+.org-person-info p{color:#617768!important}
+/* Programs: strong title contrast on a pale green canvas. */
+.program-section{
+ background:linear-gradient(145deg,#e5f1e7,#f7faf6 55%,#e8f3e9)!important;
+ border:1px solid #d3e5d7!important;
+}
+.program-section .section-heading h2,
+.program-section .section-heading h2 span{
+ color:#174b32!important;-webkit-text-fill-color:#174b32!important;
+}
+.program-section .section-heading h2 span{color:#348653!important;-webkit-text-fill-color:#348653!important}
+.program-section .section-heading p{color:#617768!important}
+.program-card{background:#fff!important;border:1px solid #d5e5d8!important}
+.program-card .program-emoji.mascot-program{background:#eaf4ec!important}
+/* Admissions: keep white text only where the dark-green background needs it. */
+.enroll-card{
+ background:linear-gradient(115deg,#103b2a,#174d35 58%,#267448)!important;
+ border:1px solid rgba(255,255,255,.2)!important;
+}
+.enroll-card .section-kicker{background:rgba(255,255,255,.13)!important;color:#e8f5eb!important;border-color:rgba(255,255,255,.2)!important}
+.enroll-card .enroll-content h2,.enroll-card .enroll-content h2 span,
+.enroll-card .enroll-content p{
+ color:#f7fff8!important;-webkit-text-fill-color:#f7fff8!important;
+}
+.enroll-card .button-primary{background:#8ac596!important;color:#103b2a!important;border:1px solid #c4e5ca!important}
+/* Contact: white text for the green title area; bright cards for the details. */
+.contact-section{
+ background:linear-gradient(145deg,#103b2a,#174d35 60%,#226a43)!important;
+ border:1px solid rgba(255,255,255,.17)!important;
+}
+.contact-section .section-heading h2,
+.contact-section .section-heading h2 span,
+.contact-section .section-heading p{
+ color:#f5fff7!important;-webkit-text-fill-color:#f5fff7!important;
+}
+.contact-section .section-kicker{
+ color:#e4f4e7!important;background:rgba(255,255,255,.12)!important;
+ border-color:rgba(255,255,255,.2)!important;
+}
+.contact-item{
+ background:#fff!important;border:1px solid #d5e6d9!important;
+ color:#214b33!important;
+}
+.contact-item b{color:#174b32!important}
+.contact-item p{color:#637769!important}
+.contact-icon{background:#eaf4ec!important;border:1px solid #d4e6d8!important}
+.social-section{
+ background:#e8f3e9!important;border:1px solid #c9dfce!important;
+}
+.social-section h3,.social-section p{
+ color:#174b32!important;-webkit-text-fill-color:#174b32!important;
+}
+.social-links>a{background:#fff!important;border:1px solid #d5e5d8!important;color:#174b32!important}
+.social-links>a b{color:#174b32!important}
+.social-links>a small{color:#65796a!important}
+/* Footer: white typography is intentional and high contrast on forest green. */
+.footer{
+ background:linear-gradient(115deg,#0b3022,#123f2d 55%,#216541)!important;
+ color:#f4fff6!important;
+}
+.footer,.footer p,.footer a,.footer h2,.footer h3,
+.footer b,.footer small,.footer span{
+ color:#f4fff6!important;-webkit-text-fill-color:#f4fff6!important;
+}
+.footer-nav a:hover{color:#c8edcf!important;-webkit-text-fill-color:#c8edcf!important}
+.footer-bottom{border-top:1px solid rgba(240,255,243,.18)!important}
+.app-bottom-nav{
+ background:rgba(251,253,251,.97)!important;
+ border:1px solid #cbded0!important;
+}
+.app-bottom-nav a{color:#526e5a!important}
+.app-bottom-nav a.active{background:#e2f0e5!important;color:#175b38!important}
+@media(max-width:700px){
+ body{background:#edf5ee!important}
+ .welcome,.tk-music-section,.program-section,.contact-section{
+  border-radius:20px!important;margin:14px 9px!important;
+ }
+ .welcome,.contact-section{padding:20px 16px!important}
+ .school-app-hub{margin:14px 8px!important;padding:12px!important;border-radius:22px!important}
+ .app-category-heading{padding:16px!important;min-height:132px!important}
+ .program-section>.section-wrap{padding:24px 16px!important}
+ .enroll-section{margin:16px 9px!important}
+ .enroll-card{border-radius:22px!important}
+}
