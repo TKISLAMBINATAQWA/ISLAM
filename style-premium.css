@@ -1327,3 +1327,86 @@ body{background:linear-gradient(180deg,#f8fcf5 0%,#fffdf8 55%,#f6fbf3 100%)}
   .photo-room-icon{width:46px!important;height:46px!important;flex-basis:46px!important}
   .photo-room-icon svg{width:30px!important;height:30px!important}
 }
+
+/* Unified app-style category headers: identical hierarchy, spacing and mascot placement */
+.app-category-heading{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:166px!important;
+  margin:0 auto 20px!important;
+  padding:24px clamp(22px,3vw,34px)!important;
+  padding-right:clamp(175px,25vw,270px)!important;
+  overflow:hidden!important;
+  border:1px solid #e1ebe1!important;
+  border-radius:25px!important;
+  background:linear-gradient(112deg,#ffffff 0%,#f5faf3 100%)!important;
+  box-shadow:0 10px 28px rgba(35,82,49,.065)!important;
+  text-align:left!important;
+}
+.organization-category-heading{background:linear-gradient(112deg,#fff 0%,#f1f8ed 100%)!important}
+.activity-category-heading{background:linear-gradient(112deg,#fff 0%,#f1f8f6 100%)!important}
+.gallery-category-heading{background:linear-gradient(112deg,#fff 0%,#f2f6fb 100%)!important}
+.app-category-heading .section-kicker{
+  position:relative!important;z-index:2!important;
+  display:inline-flex!important;align-items:center!important;
+  width:max-content!important;max-width:100%!important;
+  margin:0 0 10px!important;padding:7px 11px!important;
+  border:1px solid #dcebdc!important;border-radius:999px!important;
+  background:#f5faf3!important;color:#477b52!important;
+  font-size:10px!important;font-weight:850!important;letter-spacing:1.05px!important;
+}
+.activity-category-heading .section-kicker{background:#eff8f5!important;color:#397b67!important;border-color:#dceee7!important}
+.gallery-category-heading .section-kicker{background:#f0f5fb!important;color:#55769b!important;border-color:#dfe9f4!important}
+.app-category-heading h2{
+  position:relative!important;z-index:2!important;
+  max-width:690px!important;margin:0!important;
+  color:#214b32!important;font-size:clamp(24px,3.2vw,36px)!important;
+  font-weight:850!important;line-height:1.2!important;letter-spacing:-.7px!important;
+}
+.app-category-heading h2 span{
+  color:#388653!important;background:none!important;
+  -webkit-text-fill-color:#388653!important;
+}
+.app-category-heading p{
+  position:relative!important;z-index:2!important;
+  max-width:590px!important;margin:9px 0 0!important;
+  color:#687b6d!important;font-size:12px!important;line-height:1.7!important;
+}
+.app-category-heading .category-mascot{
+  position:absolute!important;z-index:1!important;
+  right:clamp(12px,2.4vw,27px)!important;bottom:0!important;
+  display:block!important;width:clamp(145px,21vw,225px)!important;
+  height:150px!important;max-height:90%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  filter:drop-shadow(0 7px 12px rgba(39,77,52,.10))!important;
+}
+.app-category-heading .organization-mascot{width:clamp(150px,22vw,235px)!important}
+.app-category-heading .activity-mascot{width:clamp(145px,21vw,220px)!important}
+.app-category-heading .gallery-mascot{width:clamp(145px,21vw,220px)!important}
+.organization-section .section-heading.app-category-heading{min-height:166px!important;padding-right:clamp(175px,25vw,270px)!important}
+.story-section-heading.app-category-heading{max-width:none!important;text-align:left!important}
+.daily-section .daily-layout{display:block!important}
+@media(max-width:600px){
+  .app-category-heading{
+    min-height:132px!important;margin-bottom:14px!important;
+    padding:17px 14px!important;padding-right:116px!important;
+    border-radius:20px!important;
+  }
+  .app-category-heading .section-kicker{font-size:8px!important;letter-spacing:.7px!important;margin-bottom:8px!important;padding:6px 8px!important}
+  .app-category-heading h2{font-size:clamp(19px,5.5vw,24px)!important;line-height:1.18!important;letter-spacing:-.45px!important}
+  .app-category-heading p{max-width:100%!important;margin-top:7px!important;font-size:10px!important;line-height:1.5!important}
+  .app-category-heading .category-mascot{
+    right:2px!important;bottom:0!important;width:116px!important;
+    height:112px!important;max-height:88%!important;
+  }
+  .app-category-heading .organization-mascot{width:120px!important}
+  .organization-section .section-heading.app-category-heading{
+    min-height:132px!important;padding-right:116px!important;
+  }
+}
