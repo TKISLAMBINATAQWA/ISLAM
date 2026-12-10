@@ -458,3 +458,33 @@ html{scroll-padding-top:100px;scroll-padding-bottom:96px}
 @media(min-width:701px){.app-bottom-nav{display:none!important}}
 @media(display-mode:standalone){.top-strip{padding-top:max(7px,env(safe-area-inset-top,0px))}}
 @media(prefers-reduced-motion:reduce){.app-nav-item,.app-install-button{transition:none!important}}
+
+
+/* PREMIUM APP POLISH — consistent controls, tactile feedback and refined surfaces */
+:root{--app-forest:#176b43;--app-line:#dce9d8;--app-shadow-hover:0 15px 34px rgba(27,78,46,.15)}
+:where(button,.button,.nav-cta,.menu-toggle,.app-install-button){
+  -webkit-tap-highlight-color:transparent;font-family:inherit;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease,filter .18s ease;
+}
+:where(.button,.nav-cta,.menu-toggle,.app-install-button){position:relative;isolation:isolate;font-weight:850;letter-spacing:.01em}
+:where(.button,.nav-cta,.menu-toggle,.app-install-button):active{transform:translateY(2px) scale(.985)!important;box-shadow:0 2px 0 rgba(20,83,52,.18),0 5px 12px rgba(24,78,46,.10)!important}
+:where(.button,.nav-cta,.menu-toggle,.app-install-button):focus-visible{outline:3px solid #e8c75d!important;outline-offset:4px!important}
+.nav-cta{min-height:44px;padding:12px 19px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:14px!important;background:linear-gradient(135deg,#32965d,#176b43)!important;box-shadow:0 4px 0 #125b39,0 9px 20px rgba(30,112,65,.16)!important}
+.nav-cta:hover{filter:brightness(1.055);transform:translateY(-2px);box-shadow:0 6px 0 #125b39,0 13px 24px rgba(30,112,65,.2)!important}
+.menu-toggle{min-width:44px;min-height:44px;display:inline-grid;place-items:center;border:1px solid #d6e8d0!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#edf7e9)!important;color:#245d3d!important;box-shadow:0 3px 0 #d9e9d3,0 7px 16px rgba(39,91,55,.07)!important}
+.hero-banner-actions .button{min-height:49px;padding:13px 21px;border-radius:16px!important;box-shadow:0 4px 0 rgba(20,83,52,.15),0 10px 22px rgba(31,91,51,.12)}
+.hero-banner-actions .button:hover,.enroll-content a.button:hover{transform:translateY(-2px);filter:brightness(1.035)}
+:where(.value-card,.program-card,.gallery-card,.photo-room,.contact-item,.social-links a,.org-disclosure,.story-disclosure){transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+:where(.value-card,.program-card,.gallery-card,.photo-room,.contact-item,.social-links a):focus-within{border-color:#b9d8b2!important;box-shadow:var(--app-shadow-hover)!important}
+.nav-links a:not(.nav-cta){min-height:42px;display:inline-flex;align-items:center;border-radius:12px;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav-links a:not(.nav-cta):active{transform:scale(.98)}
+.app-bottom-nav{border-color:rgba(207,227,201,.95)!important;background:rgba(255,255,252,.97)!important;box-shadow:0 16px 38px rgba(20,67,39,.19),0 3px 10px rgba(20,67,39,.07)!important}
+.app-nav-item{position:relative;overflow:hidden;transition:color .2s ease,background .2s ease,transform .18s ease!important}
+.app-nav-item:active{transform:scale(.94)}
+.app-nav-item.is-active{box-shadow:inset 0 0 0 1px rgba(68,139,79,.10),0 3px 9px rgba(42,112,61,.06)}
+.app-nav-item.is-active:before{content:"";position:absolute;top:4px;left:50%;width:17px;height:3px;border-radius:9px;background:#4d9b60;transform:translateX(-50%)}
+.app-install-button{border:1px solid #d8e9d2!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.org-disclosure-toggle,.story-disclosure-toggle{-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .18s ease}
+.org-disclosure-toggle:active,.story-disclosure-toggle:active{transform:scale(.995)}
+@media(max-width:700px){.hero-banner-actions{gap:10px}.hero-banner-actions .button{min-height:46px;padding:12px 16px;border-radius:15px!important}.app-bottom-nav{min-height:74px;padding:7px 6px}.app-nav-item,.app-install-button{min-height:56px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){:where(button,.button,.nav-cta,.menu-toggle,.app-install-button,.app-nav-item,.value-card,.program-card,.gallery-card,.photo-room,.contact-item,.social-links a,.org-disclosure-toggle,.story-disclosure-toggle){transition:none!important}}
