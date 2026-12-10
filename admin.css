@@ -65,3 +65,22 @@
 .admin-form button:focus-visible,.dashboard-top button:focus-visible,.back-site:focus-visible,.admin-photo button:focus-visible{outline:3px solid #edc15e;outline-offset:3px}
 .admin-form button:active,.dashboard-top button:active,.back-site:active,.admin-photo button:active{transform:translateY(1px) scale(.985)}
 @media(prefers-reduced-motion:reduce){.admin-form button,.dashboard-top button,.back-site,.admin-photo button{transition:none}}
+
+
+/* BINA TAQWA // EMERALD CYBER ADMIN */
+:root{color-scheme:dark}
+html,body{background:#071710!important;color:#e7f8ec!important}
+body{background:radial-gradient(ellipse at 15% 0%,rgba(57,242,139,.12),transparent 30rem),linear-gradient(180deg,#071710,#06130d)!important}
+.admin-header{background:rgba(7,23,15,.94)!important;border-bottom:1px solid rgba(57,242,139,.22)!important;color:#effff3!important}
+.admin-header h1,.admin-header h2,.admin-header p{color:#effff3!important}
+.admin-panel,.admin-card,.dashboard-panel,.managed-galleries>section,.admin-structure-manager{background:linear-gradient(145deg,#112f1e,#0a2115)!important;border:1px solid rgba(57,242,139,.2)!important;color:#e7f8ec!important;box-shadow:0 18px 48px rgba(0,0,0,.3)!important}
+.admin-form label,.admin-footnote,.admin-panel p,.admin-empty{color:#a8c7b1!important}
+.admin-form input,.admin-form select,.admin-form textarea{background:#071a10!important;color:#effff3!important;border:1px solid rgba(57,242,139,.25)!important}
+.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus{border-color:#39f28b!important;box-shadow:0 0 0 4px rgba(57,242,139,.12)!important}
+.admin-form button,.dashboard-top button,.back-site{background:linear-gradient(135deg,#55ffa0,#16c978)!important;color:#04150b!important;border:1px solid rgba(140,255,190,.45)!important;border-radius:14px!important;box-shadow:0 0 22px rgba(57,242,139,.15)!important}
+.admin-photo{background:#10281a!important;border:1px solid rgba(57,242,139,.18)!important;color:#e7f8ec!important}
+.admin-photo b{color:#effff3!important}.admin-photo button{background:#49241e!important;color:#ffd2c6!important;border:1px solid rgba(255,120,90,.25)!important}
+.admin-empty{background:#0b2115!important;border:1px dashed rgba(57,242,139,.3)!important}
+.admin-icon{background:#173c27!important;border:1px solid rgba(57,242,139,.25)!important}
+.form-message{color:#65ffa7!important}.form-message.error{color:#ff9d8d!important}
+@media(max-width:650px){.admin-header{background:rgba(7,23,15,.97)!important}}
