@@ -98,3 +98,12 @@ create policy "Only school admin can delete organization"
 on public.organization_members for delete
 to authenticated
 using (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid);
+
+
+-- Izinkan admin memperbarui data jabatan yang sudah ada (dibutuhkan oleh upsert di admin.js).
+drop policy if exists "Only school admin can update organization" on public.organization_members;
+create policy "Only school admin can update organization"
+on public.organization_members for update
+to authenticated
+using (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid)
+with check (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid);
