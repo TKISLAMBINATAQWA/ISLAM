@@ -67,3 +67,148 @@ body{padding-bottom:84px}
 }
 @media(max-width:390px){.top-note{max-width:54%;line-height:1.3}.clock-date{display:none}.section-heading h1,.section-heading h2{font-size:27px}.app-category-heading{padding-right:105px}.category-mascot{width:100px}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.org-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* RESPONSIVE APP POLISH — consistent mobile, tablet and desktop */
+:root{--content:1180px}
+html{scroll-padding-top:96px}
+body{padding-bottom:0}
+.section-wrap{width:min(var(--content),calc(100% - 48px))}
+.top-strip{padding-inline:max(24px,calc((100% - var(--content))/2))}
+.site-header .section-wrap{width:min(var(--content),calc(100% - 48px))}
+.hero-photo.hero-welcome-banner{width:min(var(--content),calc(100% - 48px));margin:0 auto;padding:24px 0 10px}
+.hero-photo .hero-background{width:100%;height:auto;max-height:none;object-fit:contain}
+.hero-banner-actions{padding:16px 0 0;gap:12px}
+.school-app-hub{width:min(var(--content),calc(100% - 48px));margin:26px auto 56px;padding:clamp(16px,2.4vw,28px);border-radius:28px}
+.org-team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.org-person-card{min-width:0}
+.org-person-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gallery-grid,.program-grid{align-items:stretch}
+.gallery-grid>*{min-width:0}
+.program-card{min-width:0}
+.contact-item,.footer-brand,.footer-nav{min-width:0}
+.app-bottom-nav{display:none}
+@media(max-width:1100px){
+ .site-header .section-wrap{gap:14px}
+ .menu-toggle{display:grid;place-items:center;flex:0 0 44px}
+ .nav-links{position:absolute;top:calc(100% + 8px);right:24px;left:24px;display:none;flex-direction:column;align-items:stretch;gap:4px;padding:12px;border:1px solid var(--line-strong);border-radius:18px;background:rgba(8,27,17,.98);box-shadow:0 18px 38px rgba(0,0,0,.48)}
+ .nav-links.open{display:flex}
+ .nav-links>a{padding:12px 14px;font-size:13px}
+ .nav-links>a.nav-cta{margin:4px 0 0;text-align:center}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:82px}
+ .section-wrap,.site-header .section-wrap{width:calc(100% - 32px)}
+ .top-strip{min-height:32px;padding:6px 16px;gap:8px;font-size:9px}
+ .top-strip>span:first-child{max-width:58%;line-height:1.35}
+ .top-note{display:none}
+ .live-clock{margin-left:auto;gap:6px;white-space:nowrap}
+ .clock-date{font-size:9px}
+ .clock-time{font-size:11px}
+ .site-header .section-wrap{min-height:68px;gap:10px}
+ .brand{gap:9px}
+ .brand-mark{width:44px;height:44px;flex-basis:44px;padding:4px;border-radius:13px}
+ .brand-name{font-size:11px}
+ .brand-name small{font-size:8px;letter-spacing:.025em}
+ .menu-toggle{width:42px;height:42px;flex-basis:42px}
+ .nav-links{left:16px;right:16px}
+ .hero-photo.hero-welcome-banner{width:calc(100% - 28px);padding:14px 0 4px}
+ .hero-photo .hero-background{border-radius:16px}
+ .hero-banner-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px 0 0}
+ .hero-banner-actions .button{width:100%;min-width:0;min-height:44px;padding:10px 8px;font-size:10px;white-space:normal;text-align:center}
+ .hero-banner-actions .button-enroll{grid-column:1/-1}
+ .welcome{padding:38px 0 30px}
+ .section-heading{margin-bottom:20px}
+ .section-heading h1,.section-heading h2,.story-section-heading h2{font-size:clamp(26px,7vw,32px);line-height:1.15}
+ .section-heading p{font-size:13px;line-height:1.7}
+ .school-direction,.value-grid,.program-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .direction-block{padding:19px;border-radius:18px}
+ .direction-block h3{font-size:21px;line-height:1.25}
+ .direction-block p,.direction-block li{font-size:13px;line-height:1.7}
+ .value-card{padding:17px}
+ .tk-music-section{padding:8px 16px 24px}
+ .tk-music-card{align-items:center;gap:11px;padding:13px;border-radius:17px}
+ .tk-music-art{width:46px;height:46px;flex-basis:46px;border-radius:13px}
+ .tk-music-info .tk-title{font-size:13px;line-height:1.3}
+ .tk-subtitle,.tk-status{font-size:10px;line-height:1.4}
+ .tk-music-toggle{min-width:44px;min-height:44px;padding:10px;border-radius:12px}
+ .tk-toggle-label{display:none}
+ .school-app-hub{width:calc(100% - 20px);margin:18px auto 38px;padding:12px;border-radius:21px}
+ .organization-section,.daily-section,.gallery-section{margin-bottom:25px}
+ .app-category-heading{min-height:118px;padding:16px 105px 16px 16px;border-radius:16px}
+ .app-category-heading .section-kicker{font-size:8px;letter-spacing:.1em}
+ .app-category-heading h2{font-size:clamp(20px,5.5vw,25px);line-height:1.12}
+ .app-category-heading p{font-size:10px;line-height:1.45}
+ .category-mascot{right:5px;width:100px;height:100px}
+ .org-disclosure{margin-top:11px;border-radius:15px}
+ .org-disclosure-toggle{min-height:62px;gap:9px;padding:10px}
+ .org-toggle-icon{width:36px;height:36px;flex-basis:36px}
+ .org-toggle-copy strong{font-size:12px}
+ .org-toggle-copy small{font-size:9px;line-height:1.35}
+ .org-disclosure-panel{padding:11px}
+ .org-chart{width:100%}
+ .org-level-row{gap:10px}
+ .org-person-card{width:min(100%,220px);padding:9px;border-radius:13px}
+ .org-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .org-team-grid .org-person-card{width:auto}
+ .org-person-photo{border-radius:9px}
+ .org-person-info h3{font-size:11px;line-height:1.3}
+ .org-person-info p{font-size:10px;overflow-wrap:anywhere}
+ .org-level{font-size:8px;letter-spacing:.07em}
+ .org-down-line,.org-branch-line{height:17px}
+ .photo-room{padding:12px;border-radius:15px}
+ .photo-room-heading h3{font-size:14px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .gallery-grid img{border-radius:10px}
+ .program-section{padding:34px 0}
+ .program-card{border-radius:16px}
+ .program-card>div:last-child{padding:15px}
+ .program-card h3{font-size:18px}
+ .enroll-section{padding:22px 0 38px}
+ .enroll-card{gap:10px;padding:19px;border-radius:19px}
+ .enroll-content h2{font-size:clamp(22px,6vw,29px)}
+ .enroll-content p{font-size:12px;line-height:1.6}
+ .enroll-illustration{width:82px;max-height:105px}
+ .contact-section{padding:15px;border-radius:17px}
+ .contact-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .contact-item{padding:11px;border-radius:13px}
+ .contact-item span{overflow-wrap:anywhere}
+ .social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .social-links>a{min-width:0;padding:9px;font-size:10px}
+ .footer{margin-top:30px;padding:23px 16px calc(92px + env(safe-area-inset-bottom))}
+ .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .footer-brand{grid-column:1/-1;padding:13px}
+ .footer-brand img{width:48px;height:48px}
+ .footer-nav{padding:13px;gap:9px}
+ .footer-nav>a{font-size:10px}
+ .footer-bottom{font-size:9px;line-height:1.5}
+ .app-bottom-nav{display:flex;left:50%;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 20px);padding:6px;gap:3px;border-radius:16px}
+ .app-nav-item{min-height:48px;padding:6px 2px;font-size:8px;gap:3px}
+ .app-nav-item svg{width:18px;height:18px}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+ .top-strip>span:first-child{max-width:62%;font-size:8px}
+ .clock-date{display:none}
+ .brand-name small{font-size:7px}
+ .hero-banner-actions{gap:7px}
+ .hero-banner-actions .button{font-size:9px}
+ .app-category-heading{padding-right:92px}
+ .category-mascot{width:88px;height:90px}
+ .footer-main{grid-template-columns:minmax(0,1fr)}
+ .footer-brand{grid-column:auto}
+ .social-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .section-wrap{width:calc(100% - 48px)}
+ .school-app-hub{width:calc(100% - 48px);padding:20px}
+ .school-direction{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .goals-block{grid-column:1/-1}
+ .value-grid,.program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .org-team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-brand{grid-column:1/-1}
+ .app-bottom-nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
