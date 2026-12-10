@@ -427,3 +427,12 @@ a.contact-item:hover{
     margin-top: 0 !important;
   }
 }
+
+/* Desktop: activity disclosure uses the same full card width as the other two */
+.daily-section .section-wrap.daily-layout {
+  display: block !important;
+}
+.daily-section .daily-disclosure {
+  width: min(100%, 980px) !important;
+  margin-inline: auto !important;
+}
