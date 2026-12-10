@@ -15,7 +15,7 @@
   --sage-0:#f0f5ee;
   --sage-1:#e6efe4;
   --sage-2:#d9e8d8;
-  --sage-3:#cbd ecc;
+  --sage-3:#cbdecc;
   --ink:#183d2c;
   --muted:#607768;
   --line:rgba(32,83,49,.15);
@@ -110,7 +110,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d5
 .hero-banner-actions{
   position:relative;z-index:2;width:100%;padding:15px 18px;
   display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
-  background:linear-gradient(180deg,#d9e9d7,#cbd ecc);
+  background:linear-gradient(180deg,#d9e9d7,#cbdecc);
   border-top:1px solid rgba(40,92,54,.12)
 }
 .button{
@@ -620,4 +620,44 @@ body{padding-bottom:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
+}
+
+
+/* SCHOOL POEM PLAYER — compact app media control */
+.tk-music-section{
+  width:min(920px,calc(100% - 48px));margin:18px auto 0;
+}
+.tk-music-card{
+  min-height:102px;padding:15px 18px;display:flex;align-items:center;gap:15px;
+  border-radius:21px;background:linear-gradient(120deg,#d9e9d8,#c9dfcc);
+  border:1px solid rgba(38,91,53,.15);box-shadow:0 10px 24px rgba(20,65,39,.08);
+}
+.tk-music-art{
+  position:relative;width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;
+  border-radius:17px;background:#bcd8bf;border:1px solid rgba(43,96,56,.15);
+}
+.tk-music-art img{width:44px;height:44px;object-fit:contain}
+.tk-music-note{position:absolute;right:-5px;bottom:-5px;width:23px;height:23px;display:grid;place-items:center;border-radius:9px;background:#1d603b;color:#eff8ed;font-size:13px;font-weight:900}
+.tk-music-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.tk-music-eyebrow{color:#4b8055;font-size:8px;font-weight:1000;letter-spacing:1.4px}
+.tk-music-info .tk-title{color:#19472e;font-size:13px;font-weight:1000}
+.tk-music-info .tk-subtitle{color:#57725d;font-size:9px;font-weight:800}
+.tk-music-info .tk-status{color:#718372;font-size:9px;line-height:1.4}
+.tk-music-toggle{
+  min-width:92px;min-height:44px;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:13px;background:linear-gradient(135deg,#174d35,#2d7448);
+  color:#f3f9f0;font-size:11px;font-weight:1000;cursor:pointer;box-shadow:0 7px 16px rgba(17,70,42,.16);
+}
+.tk-music-toggle svg{width:17px;height:17px}
+.tk-pause-icon{display:none}
+.tk-music-toggle[aria-pressed="true"] .tk-play-icon{display:none}
+.tk-music-toggle[aria-pressed="true"] .tk-pause-icon{display:block}
+@media(max-width:600px){
+  .tk-music-section{width:calc(100% - 24px);margin-top:11px}
+  .tk-music-card{min-height:86px;padding:11px;gap:10px;border-radius:16px}
+  .tk-music-art{width:46px;height:46px;flex-basis:46px;border-radius:13px}
+  .tk-music-art img{width:36px;height:36px}
+  .tk-music-info .tk-title{font-size:10px}
+  .tk-music-info .tk-subtitle,.tk-music-info .tk-status{font-size:8px}
+  .tk-music-toggle{min-width:68px;min-height:39px;padding:7px 9px;font-size:9px}
 }
