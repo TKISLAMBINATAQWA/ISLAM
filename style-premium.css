@@ -1987,3 +1987,128 @@ main#main-content{padding:10px 10px 28px!important}
  .welcome .school-direction .direction-icon.mascot-icon{flex-basis:76px!important;width:76px!important;height:76px!important;border-radius:20px!important}
  .welcome .school-direction .direction-block h3{font-size:14px!important}
 }
+
+
+/* BINA TAQWA — UNIFIED PREMIUM GREEN APP THEME
+   Visual-only layer: preserves existing markup, imagery, links and app logic. */
+:root{
+  --bt-forest:#174d35;
+  --bt-deep:#103d2c;
+  --bt-green:#278653;
+  --bt-leaf:#45a66a;
+  --bt-mint:#e7f4e9;
+  --bt-pale:#f3faf5;
+  --bt-cream:#fbfdf9;
+  --bt-gold:#e9b95b;
+  --bt-ink:#234b35;
+  --bt-muted:#667d6d;
+  --bt-line:#dcebe0;
+  --bt-shadow:0 12px 32px rgba(23,77,53,.075);
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--bt-ink)!important;
+  background:linear-gradient(180deg,#f5faf6 0%,#fbfdfb 48%,#f2f8f3 100%)!important;
+}
+.site-header{
+  background:rgba(250,254,251,.94)!important;
+  border-bottom:1px solid var(--bt-line)!important;
+  box-shadow:0 8px 28px rgba(23,77,53,.07)!important;
+}
+.brand-name strong,.brand-name-top{color:var(--bt-forest)!important}
+.nav-links>a:not(.nav-cta){color:#426650!important}
+.nav-links>a.active:not(.nav-cta),.nav-links>a:not(.nav-cta):hover{
+  color:var(--bt-forest)!important;background:#e6f4e9!important;
+}
+.nav-links .nav-cta,.button-primary,.button:not(.button-secondary){
+  background:linear-gradient(135deg,#32965c,#176b43)!important;
+  color:#fff!important;border-color:rgba(255,255,255,.65)!important;
+  box-shadow:0 5px 14px rgba(30,112,65,.17)!important;
+}
+main#main-content{background:transparent!important}
+.hero-welcome-banner{box-shadow:0 18px 44px rgba(23,77,53,.13)!important}
+.hero-banner-actions{
+  background:rgba(247,252,248,.94)!important;
+  border-color:#dcebe0!important;
+}
+.tk-music-card,.welcome,.program-section>.section-wrap,.contact-section{
+  background:linear-gradient(145deg,#fff 0%,#f5fbf6 100%)!important;
+  border-color:var(--bt-line)!important;
+  box-shadow:var(--bt-shadow)!important;
+}
+.section-heading h2,.daily-copy h2,.enroll-content h2,
+.welcome .section-heading h2{color:var(--bt-forest)!important}
+.section-kicker,.direction-label{
+  color:#26764a!important;background:#eaf6ed!important;
+  border-color:#d7ebdd!important;
+}
+.school-direction .direction-block,.value-card,.program-card,
+.org-disclosure,.daily-disclosure,.moments-disclosure,
+.contact-item,.social-links>a,.enroll-card{
+  border-color:var(--bt-line)!important;
+  box-shadow:0 8px 23px rgba(23,77,53,.055)!important;
+}
+.school-direction .vision-block{background:linear-gradient(145deg,#f0f9f1,#e5f3e8)!important}
+.school-direction .mission-block{background:linear-gradient(145deg,#f2f8f5,#e8f3ed)!important}
+.school-direction .goals-block{background:linear-gradient(145deg,#f8fbef,#f0f5e4)!important}
+.value-card,.program-card,.contact-item,.org-disclosure,
+.daily-disclosure,.moments-disclosure,.social-links>a{
+  background:#fff!important;
+}
+.school-app-hub{
+  background:linear-gradient(145deg,#edf7ef 0%,#f8fcf8 55%,#eaf5ed 100%)!important;
+  border-color:#d6e8db!important;
+  box-shadow:0 16px 38px rgba(23,77,53,.08)!important;
+}
+.school-app-hub .organization-section+.daily-section,
+.school-app-hub .daily-section+.gallery-section{border-color:#d5e7da!important}
+.app-category-heading{
+  border-color:#d8eadd!important;
+  background:linear-gradient(125deg,#e7f4e9 0%,#f8fcf8 68%,#dcefe1 100%)!important;
+  box-shadow:0 10px 26px rgba(23,77,53,.07)!important;
+}
+.organization-category-heading{background:linear-gradient(125deg,#e4f3e7,#f8fcf8 70%,#d8eddf)!important}
+.activity-category-heading{background:linear-gradient(125deg,#e9f5eb,#f9fcf9 70%,#e1f1e5)!important}
+.gallery-category-heading{background:linear-gradient(125deg,#e3f2e7,#f8fcf8 70%,#d5ebdc)!important}
+.app-category-heading .category-kicker,.app-category-heading .section-kicker{color:#28764a!important}
+.app-category-heading h2,.app-category-heading h3{color:var(--bt-forest)!important}
+.program-section>.section-wrap{background:linear-gradient(145deg,#fff,#f4faf5)!important}
+.program-card .program-emoji,.direction-icon.mascot-icon,
+.value-icon.mascot-value{
+  background:linear-gradient(145deg,#eef8f0,#e0f0e5)!important;
+  border-color:#d9ebde!important;
+}
+.enroll-card{background:linear-gradient(125deg,#fff 0%,#f0f8f1 100%)!important}
+.enroll-content .button,.enroll-content .button-primary{
+  background:linear-gradient(135deg,#32965c,#176b43)!important;
+  box-shadow:0 5px 0 #145b39,0 12px 24px rgba(30,112,65,.19)!important;
+}
+.contact-section{background:linear-gradient(145deg,#fff,#f1f8f3)!important}
+.contact-item b,.contact-item strong{color:var(--bt-forest)!important}
+.social-section{background:linear-gradient(135deg,#edf7ef,#fff)!important;border-color:var(--bt-line)!important}
+.footer{
+  background:linear-gradient(120deg,#103d2c 0%,#174d35 48%,#267449 100%)!important;
+  border-top:4px solid #8fc99a!important;
+}
+.footer,.footer p,.footer a,.footer h2,.footer h3{color:#f3fff5!important}
+.footer a:hover{color:#c8f0d2!important}
+.app-bottom-nav{
+  border:1px solid rgba(208,232,215,.95)!important;
+  background:rgba(250,254,251,.96)!important;
+  box-shadow:0 12px 32px rgba(16,61,44,.16)!important;
+}
+.app-bottom-nav a.active{color:#176b43!important;background:#e7f4e9!important}
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid rgba(69,166,106,.65)!important;outline-offset:3px!important;
+}
+@media(max-width:700px){
+  body{background:linear-gradient(180deg,#f4faf5,#fbfdfb 45%,#f1f8f2)!important}
+  .welcome,.program-section>.section-wrap,.contact-section{
+    background:linear-gradient(145deg,#fff,#f6fbf7)!important;
+  }
+  .app-category-heading{
+    background:linear-gradient(125deg,#e8f5eb,#f9fcf9 72%,#deefe3)!important;
+  }
+  .footer{border-radius:22px 22px 0 0!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
