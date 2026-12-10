@@ -1654,3 +1654,99 @@ body{background:#f8fbf2;color:var(--garden-ink)}
   .footer:after{height:30px!important;background-size:auto 30px!important}
   .hero-photo:before{height:46px!important;background-size:auto 46px!important}
 }
+
+
+/* =========================================================
+   CYBER GARDEN GREEN — COLOR PALETTE ONLY
+   Layout, spacing, sizing, typography and interactions remain unchanged.
+   ========================================================= */
+:root{
+  --garden-ink:#e8fff4;
+  --garden-green:#39f59a;
+  --garden-soft:#10392d;
+  --garden-cream:#071b17;
+  --garden-line:rgba(82,255,177,.22);
+  --forest:#39f59a;
+  --leaf:#27df91;
+  --leaf-pale:#10392d;
+  --text-main:#e8fff4;
+  --text-muted:#a3c5b6;
+  --line:rgba(82,255,177,.2);
+  --soft-shadow:0 12px 32px rgba(0,0,0,.28);
+  --ink:#e8fff4;
+  --muted:#a3c5b6;
+}
+html{color-scheme:dark}
+body{background:#071b17!important;color:#e8fff4!important}
+.top-strip{background:linear-gradient(90deg,#09251e,#10392d 52%,#09251e)!important;color:#a9fbd0!important;border-bottom:1px solid rgba(57,245,154,.2)}
+.live-clock,.clock-time,.clock-zone{color:#62ffc0!important}
+.clock-zone{background:#123e30!important}
+.site-header{background:rgba(7,27,23,.96)!important;border-color:rgba(57,245,154,.2)!important;box-shadow:0 8px 28px rgba(0,0,0,.32)!important}
+.brand-mark{background:#10392d!important;color:#6bffb6!important;border-color:rgba(57,245,154,.32)!important}
+.brand-name,.brand-name strong{color:#e8fff4!important}
+.brand-name small{color:#91b8a6!important}
+.nav-links{color:#b6d8c8!important}
+.nav-links>a:hover,.nav-links .active{color:#48ffa7!important}
+.nav-cta,.button-primary,.upload-button{background:linear-gradient(135deg,#39f59a,#00c982)!important;color:#05251a!important;box-shadow:0 8px 22px rgba(0,255,145,.2)!important}
+.nav-cta:hover,.button-primary:hover,.upload-button:hover{background:linear-gradient(135deg,#75ffc0,#16e69a)!important;box-shadow:0 10px 26px rgba(0,255,145,.3)!important}
+.menu-toggle{background:#10392d!important;color:#61ffb4!important;border:1px solid rgba(57,245,154,.25)!important}
+.hero-photo{background:#061a15!important}
+.hero-shade{background:linear-gradient(90deg,rgba(3,19,15,.94),rgba(5,38,27,.78) 48%,rgba(4,42,29,.3))!important}
+.hero-photo .eyebrow{background:rgba(8,42,31,.92)!important;color:#65ffb5!important;border-color:rgba(75,255,175,.38)!important}
+.hero-photo h1{color:#f0fff7!important;text-shadow:0 3px 20px rgba(0,0,0,.45)!important}
+.hero-photo h1 span{color:#54ffae!important}
+.hero-photo .hero-lead{color:#d0f4e2!important}
+.hero-photo .button-primary{background:linear-gradient(135deg,#5bffb0,#00d58a)!important;color:#04251a!important}
+.hero-photo .button-soft{background:rgba(7,35,27,.9)!important;color:#dffff0!important;border-color:rgba(90,255,180,.38)!important}
+.hero-photo .hero-trust,.hero-photo .hero-trust small{color:#e2fff0!important}
+.hero-caption{background:rgba(7,35,27,.92)!important;color:#75ffc0!important;border:1px solid rgba(57,245,154,.28)!important}
+.hero-banner-actions{background:linear-gradient(180deg,#0b2b22,#0e382b)!important;border-color:rgba(57,245,154,.16)!important}
+.hero-banner-actions .button-soft,.button-soft{background:#123b2e!important;color:#d9ffeb!important;border:1px solid rgba(84,255,176,.24)!important}
+.hero-flower-garden{background:linear-gradient(180deg,#0b2b22,#071b17)!important;border-color:rgba(57,245,154,.18)!important}
+.section-wrap,.welcome,.organization-section,.daily-section,.contact-section{color:#e8fff4!important}
+.welcome,.organization-section,.daily-section,.contact-section{background-color:#081f19!important}
+.program-section,.gallery-section{background-color:#0b2820!important}
+.enroll-section{background:linear-gradient(145deg,#0b2b22,#071b17)!important}
+.section-heading h2,.daily-copy h2,.enroll-content h2,.direction-block h3,.value-card h3,.program-card h3,.photo-room-heading h3,.contact-item b,.social-section h3{color:#e8fff4!important}
+.section-heading h2 span,.daily-copy h2 span,.enroll-content h2 span{color:#48ffa7!important}
+.section-heading p,.daily-copy p,.enroll-content p,.direction-block p,.letter-list li,.value-card p,.program-card p,.gallery-tip,.photo-room-heading p,.contact-item p,.social-section>p{color:#a6cbbb!important}
+.section-kicker,.eyebrow{background:#10392d!important;color:#62ffb5!important;border-color:rgba(57,245,154,.25)!important}
+.direction-block,.value-card,.program-card,.photo-room,.gallery-card,.contact-item,.enroll-card,.social-section{
+  background:#0d3026!important;
+  border-color:rgba(74,255,172,.2)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.24)!important;
+}
+.direction-label{background:#164735!important;color:#79ffc0!important}
+.vision-block,.mission-block,.goals-block{background:#0d3026!important;border-color:rgba(74,255,172,.2)!important}
+.vision-block .direction-label,.mission-block .direction-label,.goals-block .direction-label{background:#164735!important;color:#7dffc2!important}
+.letter-list li::marker{color:#45f6a0!important}
+.value-icon,.program-emoji,.photo-room-icon,.contact-item>span,.social-icon{background:#164735!important;color:#74ffc0!important}
+.card-peach,.card-mint,.card-lilac,.yellow,.pink,.blue,.green{background:#10392d!important;border-color:rgba(74,255,172,.18)!important}
+.program-section:before,.doodle-star,.hero-sparkle{color:#56ffad!important}
+.program-number{color:rgba(120,255,190,.2)!important}
+.activity,.activity-large,.activity-yellow,.activity-green{background:#10392d!important;color:#e8fff4!important}
+.activity small{color:#a6cbbb!important}
+.enroll-card{background:linear-gradient(130deg,#10392d,#0b281f)!important}
+.enroll-content h2,.enroll-content p{color:#e8fff4!important}
+.text-link{color:#54ffad!important}
+.gallery-empty{background:#0b281f!important;border-color:rgba(74,255,172,.32)!important;color:#e8fff4!important}
+.gallery-empty p,.gallery-toolbar small{color:#a6cbbb!important}
+.gallery-card figcaption{color:#d9ffeb!important}
+.upload-green{background:linear-gradient(135deg,#f2c75c,#d99a30)!important;color:#2b2107!important}
+.social-section{background:linear-gradient(135deg,#0d3026,#09231c)!important}
+.social-links a{background:#123b2e!important;color:#e8fff4!important;border-color:rgba(74,255,172,.2)!important}
+.social-links small{color:#a6cbbb!important}
+.contact-action{color:#e8fff4!important}
+.footer{background:linear-gradient(110deg,#041710,#0b3828)!important;color:#e8fff4!important;border-top:4px solid #39f59a!important}
+.footer p,.footer-brand small{color:#a6cbbb!important}
+.back-top{background:#39f59a!important;color:#05251a!important}
+.site-header a:focus-visible,.button:focus-visible,.upload-button:focus-visible,button:focus-visible{outline-color:#53ffae!important}
+.nav-links.open{background:#09251e!important;border-color:rgba(57,245,154,.25)!important}
+.hero-photo:before,.footer:after{filter:hue-rotate(75deg) saturate(1.3) brightness(.72)}
+.hero-flower-garden img,.enroll-garden-svg{filter:hue-rotate(75deg) saturate(1.25) brightness(.68)}
+/* Preserve legibility for original photographs and the school banner. */
+.hero-background,.gallery-card img,.gallery-card picture img,.program-photo,.direction-photo img,.brand-logo{filter:none!important}
+@media(max-width:700px){
+ .nav-links{background:#09251e!important;border-color:rgba(57,245,154,.25)!important}
+ .hero-shade{background:linear-gradient(180deg,rgba(3,19,15,.88),rgba(5,38,27,.72) 58%,rgba(4,42,29,.48))!important}
+}
