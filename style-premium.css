@@ -399,3 +399,31 @@ a.contact-item:hover{
  .story-disclosure-panel{animation:storyReveal .28s ease both}
  @keyframes storyReveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
 }
+
+/* Compact consecutive disclosure list: organization, activities, memories */
+@media (max-width: 700px) {
+  .organization-section,
+  .daily-section,
+  .gallery-section {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  .organization-section .org-disclosure,
+  .daily-section .org-disclosure,
+  .gallery-section .org-disclosure {
+    margin: 0 auto !important;
+  }
+}
+@media (min-width: 701px) {
+  .organization-section,
+  .daily-section,
+  .gallery-section {
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+  }
+  .organization-section .org-disclosure,
+  .daily-section .org-disclosure,
+  .gallery-section .org-disclosure {
+    margin-top: 0 !important;
+  }
+}
