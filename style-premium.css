@@ -1937,3 +1937,17 @@ body{background:linear-gradient(180deg,#f2f9ff 0%,#fbfdf9 340px,#f8fbf4 100%);co
 .section-kicker{background:linear-gradient(120deg,#edf7ff,#eff8ed)!important;border-color:#dcebe2!important;color:#4d805f!important}
 .direction-block,.value-card,.program-card,.photo-room,.gallery-card,.contact-item,.enroll-card{border-color:#dcebe2!important}
 .footer{background:linear-gradient(115deg,#235d43,#3b8559)!important}
+
+/* FINAL MOBILE INSTALL VISIBILITY + CHROME SKY COLOR */
+@media(max-width:700px){
+  .app-bottom-nav{display:flex!important;visibility:visible!important;opacity:1!important}
+  .app-install-button,
+  .app-install-button[hidden]{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    flex:0 0 54px!important;min-width:54px!important;width:54px!important;
+    color:#fff!important;background:linear-gradient(145deg,#4b9b68,#28764f)!important;
+    border:1px solid rgba(255,255,255,.55)!important;
+  }
+  .app-bottom-nav{gap:3px!important;padding:8px 6px!important}
+  .app-nav-item{flex:1 1 0!important;min-width:0!important}
+}
