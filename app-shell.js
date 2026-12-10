@@ -1,3 +1,11 @@
+/* Register the school's installable app shell. */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+ window.addEventListener('load', () => {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' })
+   .catch(error => console.warn('PWA service worker registration failed:', error));
+ });
+}
+
 /* Reliable mobile PWA install control */
 (() => {
  const items=[...document.querySelectorAll('.app-nav-item')];
