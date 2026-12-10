@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190">
+<defs>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#d9edc9" stop-opacity="0"/><stop offset="1" stop-color="#a9cf8b" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="stem" x2="1" y2="0"><stop stop-color="#397c48"/><stop offset="1" stop-color="#83b968"/></linearGradient>
+ <radialGradient id="white"><stop stop-color="#fffef0"/><stop offset="1" stop-color="#f7fbeb"/></radialGradient>
+ <radialGradient id="pink"><stop stop-color="#ffe6ee"/><stop offset="1" stop-color="#e98eae"/></radialGradient>
+ <radialGradient id="purple"><stop stop-color="#f1eaff"/><stop offset="1" stop-color="#aa91d8"/></radialGradient>
+ <radialGradient id="yellow"><stop stop-color="#fff4b8"/><stop offset="1" stop-color="#f3c84e"/></radialGradient>
+ <g id="daisy">
+  <ellipse rx="8" ry="17" cy="-15" fill="url(#white)"/><ellipse rx="8" ry="17" cy="15" fill="url(#white)"/>
+  <ellipse rx="8" ry="17" cx="-15" fill="url(#white)"/><ellipse rx="8" ry="17" cx="15" fill="url(#white)"/>
+  <ellipse rx="8" ry="17" cx="-11" cy="-11" transform="rotate(-45 -11 -11)" fill="url(#white)"/>
+  <ellipse rx="8" ry="17" cx="11" cy="-11" transform="rotate(45 11 -11)" fill="url(#white)"/>
+  <ellipse rx="8" ry="17" cx="-11" cy="11" transform="rotate(45 -11 11)" fill="url(#white)"/>
+  <ellipse rx="8" ry="17" cx="11" cy="11" transform="rotate(-45 11 11)" fill="url(#white)"/>
+  <circle r="8" fill="url(#yellow)"/>
+ </g>
+ <g id="pinkflower">
+  <ellipse rx="8" ry="16" cy="-13" fill="url(#pink)"/><ellipse rx="8" ry="16" cy="13" fill="url(#pink)"/>
+  <ellipse rx="8" ry="16" cx="-13" fill="url(#pink)"/><ellipse rx="8" ry="16" cx="13" fill="url(#pink)"/>
+  <ellipse rx="8" ry="16" cx="-9" cy="-9" transform="rotate(-45 -9 -9)" fill="url(#pink)"/>
+  <ellipse rx="8" ry="16" cx="9" cy="-9" transform="rotate(45 9 -9)" fill="url(#pink)"/>
+  <circle r="7" fill="#f5cf62"/>
+ </g>
+</defs>
+<path d="M0 150 Q150 125 300 151 T600 145 T900 150 T1200 139 V190 H0Z" fill="url(#ground)"/>
+<g fill="none" stroke="url(#stem)" stroke-width="4" stroke-linecap="round">
+ <path d="M42 188 Q48 118 75 83 M142 190 Q130 127 157 101 M260 190 Q250 122 282 91 M380 190 Q370 126 399 103 M520 190 Q510 112 540 73 M680 190 Q670 125 702 96 M820 190 Q810 119 840 79 M960 190 Q950 126 982 100 M1100 190 Q1090 120 1120 84"/>
+</g>
+<g fill="#74ad68" stroke="#5b985b" stroke-width="1.5">
+ <path d="M48 157 Q9 125 17 110 Q53 118 58 151Z M60 137 Q84 105 101 111 Q92 143 60 145Z"/>
+ <path d="M131 160 Q96 129 103 114 Q139 123 143 154Z M145 145 Q169 112 187 119 Q176 148 145 153Z"/>
+ <path d="M247 159 Q211 128 220 111 Q254 122 259 153Z M263 142 Q291 109 308 117 Q295 148 263 151Z"/>
+ <path d="M367 160 Q333 129 340 114 Q375 124 379 154Z M382 143 Q409 110 427 118 Q416 148 382 152Z"/>
+ <path d="M506 158 Q472 126 480 110 Q514 122 518 153Z M522 139 Q550 105 568 114 Q557 145 522 150Z"/>
+ <path d="M666 160 Q632 128 640 113 Q675 124 679 155Z M682 143 Q710 109 728 117 Q717 148 682 152Z"/>
+ <path d="M806 157 Q772 126 780 110 Q814 122 818 152Z M822 140 Q850 106 868 114 Q857 145 822 150Z"/>
+ <path d="M946 160 Q912 128 920 113 Q955 124 959 155Z M962 143 Q990 109 1008 117 Q997 148 962 152Z"/>
+ <path d="M1086 158 Q1052 126 1060 111 Q1095 123 1099 153Z M1102 140 Q1130 106 1148 114 Q1137 145 1102 150Z"/>
+</g>
+<g fill="none" stroke="#82b96d" stroke-width="2.2" stroke-linecap="round" opacity=".9">
+ <path d="M0 190 Q20 154 28 176 M18 190 Q44 146 52 180 M92 190 Q100 150 114 178 M188 190 Q202 151 214 179 M225 190 Q241 147 249 180 M320 190 Q335 149 344 179 M430 190 Q446 145 455 179 M470 190 Q480 155 494 180 M580 190 Q592 150 604 180 M620 190 Q640 144 649 180 M745 190 Q757 149 770 179 M780 190 Q797 146 806 180 M890 190 Q904 148 916 179 M925 190 Q940 150 950 180 M1030 190 Q1044 148 1055 180 M1160 190 Q1172 147 1185 180"/>
+</g>
+<g stroke="#4c8c50" stroke-width="3" fill="none" stroke-linecap="round">
+ <path d="M75 83 Q70 55 75 42 M157 101 Q150 73 159 59 M282 91 Q276 62 285 46 M399 103 Q394 75 402 61 M540 73 Q535 45 545 30 M702 96 Q696 66 705 51 M840 79 Q835 51 844 36 M982 100 Q977 72 986 57 M1120 84 Q1114 56 1124 41"/>
+</g>
+<g>
+ <use href="#daisy" transform="translate(75 39) scale(1.02)"/>
+ <use href="#pinkflower" transform="translate(159 56) scale(.85)"/>
+ <use href="#daisy" transform="translate(285 43) scale(.72)"/>
+ <use href="#pinkflower" transform="translate(402 58) scale(1.05)"/>
+ <use href="#daisy" transform="translate(545 27) scale(1.1)"/>
+ <use href="#pinkflower" transform="translate(705 48) scale(.86)"/>
+ <use href="#daisy" transform="translate(844 33) scale(.9)"/>
+ <use href="#pinkflower" transform="translate(986 54) scale(1.08)"/>
+ <use href="#daisy" transform="translate(1124 38) scale(.95)"/>
+</g>
+<g fill="#f3d36b" opacity=".9">
+ <circle cx="105" cy="174" r="3"/><circle cx="195" cy="166" r="2.5"/><circle cx="345" cy="175" r="3"/><circle cx="465" cy="164" r="2.5"/><circle cx="610" cy="174" r="3"/><circle cx="765" cy="166" r="2.5"/><circle cx="915" cy="175" r="3"/><circle cx="1055" cy="164" r="2.5"/>
+</g>
+</svg>
