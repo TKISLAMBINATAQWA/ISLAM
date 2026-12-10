@@ -2119,3 +2119,69 @@ body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
  .app-install-button,.app-install-button[hidden]{flex-basis:48px!important;width:48px!important;min-width:48px!important}
 }
 @media(prefers-reduced-motion:reduce){.app-nav-item{transition:none!important}}
+
+
+/* PREMIUM APP UI POLISH — soft glow, balanced sizing and spacing */
+:root{--ui-green:#2f8758;--ui-line:#dcebe1;--ui-shadow:0 8px 24px rgba(28,83,53,.075)}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(65,157,100,.42)!important;outline-offset:3px!important}
+.button,.nav-cta{
+ min-height:46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ padding:11px 18px!important;border-radius:15px!important;font-weight:900!important;
+ box-shadow:0 4px 0 rgba(25,91,55,.20),0 8px 18px rgba(43,126,76,.16),inset 0 1px 0 rgba(255,255,255,.28)!important;
+ transition:transform .18s ease,box-shadow .2s ease,filter .2s ease!important
+}
+.button-primary,.button-enroll,.nav-cta{box-shadow:0 4px 0 rgba(23,83,49,.24),0 8px 20px rgba(43,126,76,.20),0 0 17px rgba(78,170,109,.15),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.button-soft{border:1px solid rgba(68,143,94,.2)!important;box-shadow:0 4px 14px rgba(45,111,72,.08),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.button:hover,.nav-cta:hover,.tk-music-toggle:hover,.app-install-button:hover{filter:brightness(1.045) saturate(1.04);transform:translateY(-2px)}
+.button-primary:hover,.button-enroll:hover,.nav-cta:hover{box-shadow:0 5px 0 rgba(23,83,49,.22),0 12px 25px rgba(43,126,76,.25),0 0 22px rgba(78,170,109,.24)!important}
+.button:active,.nav-cta:active,.tk-music-toggle:active,.app-install-button:active,.menu-toggle:active{transform:translateY(1px) scale(.975)!important}
+.tk-music-toggle{min-width:88px!important;min-height:46px!important;border-radius:15px!important;box-shadow:0 5px 14px rgba(38,111,70,.18),0 0 14px rgba(89,174,119,.14)!important}
+.menu-toggle{width:44px!important;height:44px!important;min-width:44px!important;display:grid!important;place-items:center!important;border-radius:14px!important}
+.section-wrap{width:min(1160px,calc(100% - 36px))!important}
+.section-heading{margin-bottom:clamp(18px,3vw,28px)!important}
+.section-heading h2{line-height:1.16!important;letter-spacing:-.35px!important}
+.section-heading p{line-height:1.65!important;max-width:680px!important}
+.welcome,.program-section>.section-wrap,.contact-section{border-radius:26px!important;box-shadow:var(--ui-shadow)!important}
+.direction-block,.value-card,.program-card,.org-person-card,.photo-room,.gallery-card,.contact-item,.social-section{
+ border-radius:19px!important;box-shadow:0 5px 17px rgba(31,82,54,.055)!important;
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important
+}
+.value-grid,.program-grid,.org-team-grid,.contact-grid{gap:14px!important}
+.org-person-info{padding:13px 14px!important}
+.org-person-info h3,.org-person-info p{line-height:1.4!important}
+.org-disclosure-toggle{min-height:66px!important;padding:13px 16px!important;border-radius:17px!important;gap:12px!important;box-shadow:0 5px 16px rgba(36,98,61,.08)!important}
+.contact-item{padding:14px!important;gap:10px!important}
+.social-links{gap:10px!important}
+.social-links>a{min-height:52px!important;border-radius:15px!important;transition:transform .18s ease,box-shadow .2s ease!important}
+.app-bottom-nav{min-height:70px!important;padding:8px 9px!important;border-radius:22px!important;box-shadow:0 14px 36px rgba(11,48,31,.31),0 0 22px rgba(67,157,98,.13),inset 0 1px 0 rgba(255,255,255,.14)!important}
+.app-nav-item{min-height:52px!important;border-radius:15px!important;gap:5px!important}
+.app-nav-item svg{width:22px!important;height:22px!important}
+.app-nav-item.is-active{background:linear-gradient(145deg,rgba(116,218,153,.29),rgba(91,183,126,.13))!important;box-shadow:inset 0 0 0 1px rgba(181,246,201,.25),0 0 15px rgba(100,207,139,.12)!important;text-shadow:0 0 10px rgba(168,245,191,.22)}
+.app-nav-item.is-active:before{box-shadow:0 0 10px rgba(156,232,181,.75)!important}
+.app-install-button,.app-install-button[hidden]{min-height:54px!important;height:54px!important;border-radius:15px!important;box-shadow:0 4px 12px rgba(0,0,0,.15),0 0 16px rgba(126,225,158,.22),inset 0 1px 0 rgba(255,255,255,.62)!important}
+@media(max-width:700px){
+ .section-wrap{width:100%!important}
+ main#main-content{padding-left:12px!important;padding-right:12px!important}
+ .section-heading{padding-left:3px!important;padding-right:3px!important}
+ .section-heading h2{font-size:clamp(22px,6vw,30px)!important}
+ .section-heading p{font-size:14px!important}
+ .button,.nav-cta{min-height:43px!important;padding:10px 13px!important;border-radius:13px!important;font-size:12px!important}
+ .value-grid,.program-grid,.org-team-grid,.contact-grid{gap:10px!important}
+ .welcome,.program-section>.section-wrap,.contact-section{border-radius:21px!important}
+ .direction-block,.value-card,.program-card,.org-person-card,.gallery-card,.contact-item{border-radius:16px!important}
+ .app-bottom-nav{width:min(590px,calc(100% - 20px))!important}
+}
+@media(max-width:380px){
+ main#main-content{padding-left:9px!important;padding-right:9px!important}
+ .hero-banner-actions{gap:6px!important}
+ .hero-banner-actions .button{padding:8px 9px!important;font-size:10px!important}
+ .app-bottom-nav{width:calc(100% - 12px)!important;padding:6px 5px!important}
+ .app-nav-item{font-size:9px!important}
+}
+@media(hover:hover) and (min-width:701px){
+ .value-card:hover,.program-card:hover,.org-person-card:hover,.gallery-card:hover,.contact-item:hover,.social-links>a:hover{
+  transform:translateY(-3px);box-shadow:0 13px 30px rgba(28,83,53,.13),0 0 0 3px rgba(93,184,124,.09)!important;border-color:#b9dcc5!important
+ }
+}
+@media(prefers-reduced-motion:reduce){.button,.nav-cta,.tk-music-toggle,.app-install-button,.menu-toggle,.value-card,.program-card,.org-person-card,.gallery-card,.contact-item,.social-links>a{transition:none!important}}
