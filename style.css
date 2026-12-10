@@ -1422,3 +1422,38 @@ img {
 @keyframes gardenSway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 @media(max-width:600px){.hero-flower-garden{height:52px;padding-inline:8px;gap:3px}.garden-bloom{transform:scale(.82);transform-origin:bottom center}.bloom-three,.bloom-seven{transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){.garden-bloom{animation:none}}
+
+/* TAMAN BUNGA DI BAWAH TAS — dekorasi lembut pada kad pendaftaran */
+.enroll-card{isolation:isolate}
+.enroll-garden{
+  position:absolute;z-index:1;left:0;right:0;bottom:0;height:105px;overflow:hidden;
+  pointer-events:none;opacity:.98;
+  background:linear-gradient(0deg,rgba(160,205,126,.20),rgba(160,205,126,0) 75%);
+}
+.enroll-garden:before{
+  content:"";position:absolute;left:-2%;right:-2%;bottom:-12px;height:42px;
+  background:radial-gradient(ellipse at 12% 15%,#8fbd69 0 24%,transparent 25%),
+    radial-gradient(ellipse at 40% 12%,#a5cc7c 0 25%,transparent 26%),
+    radial-gradient(ellipse at 72% 14%,#8fbd69 0 24%,transparent 25%),
+    radial-gradient(ellipse at 94% 10%,#a5cc7c 0 23%,transparent 24%);
+}
+.enroll-garden:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:24px;
+  background:repeating-linear-gradient(78deg,transparent 0 8px,#79ad62 9px 11px,transparent 12px 19px),
+    repeating-linear-gradient(102deg,transparent 0 13px,#9ac777 14px 16px,transparent 17px 25px);
+  opacity:.8;
+}
+.enroll-flower{position:absolute;bottom:24px;width:24px;height:50px;transform-origin:bottom center;animation:enrollFlowerSway 4.5s ease-in-out infinite alternate}
+.enroll-flower:before{content:"";position:absolute;left:11px;bottom:0;width:3px;height:34px;border-radius:5px;background:linear-gradient(#8dbd68,#57945a)}
+.enroll-flower:after{content:"";position:absolute;left:2px;top:0;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle,#f5c84f 0 17%,transparent 19%),radial-gradient(circle at 50% 0,#fff 0 29%,transparent 31%),radial-gradient(circle at 100% 50%,#fff 0 29%,transparent 31%),radial-gradient(circle at 50% 100%,#fff 0 29%,transparent 31%),radial-gradient(circle at 0 50%,#fff 0 29%,transparent 31%);filter:drop-shadow(0 2px 2px #527a3b25)}
+.flower-a{left:5%;height:44px}.flower-b{left:17%;height:60px;animation-delay:-1.1s}
+.flower-c{left:30%;height:39px}.flower-d{left:44%;height:57px;animation-delay:-2s}
+.flower-e{left:59%;height:45px}.flower-f{left:73%;height:62px;animation-delay:-.8s}
+.flower-g{left:86%;height:42px}.flower-h{left:95%;height:53px;animation-delay:-1.7s}
+.flower-b:after,.flower-f:after{background:radial-gradient(circle,#f4c64c 0 17%,transparent 19%),radial-gradient(circle at 50% 0,#f5a9c2 0 29%,transparent 31%),radial-gradient(circle at 100% 50%,#f5a9c2 0 29%,transparent 31%),radial-gradient(circle at 50% 100%,#f5a9c2 0 29%,transparent 31%),radial-gradient(circle at 0 50%,#f5a9c2 0 29%,transparent 31%)}
+.flower-d:after{background:radial-gradient(circle,#f4c64c 0 17%,transparent 19%),radial-gradient(circle at 50% 0,#c8b5ed 0 29%,transparent 31%),radial-gradient(circle at 100% 50%,#c8b5ed 0 29%,transparent 31%),radial-gradient(circle at 50% 100%,#c8b5ed 0 29%,transparent 31%),radial-gradient(circle at 0 50%,#c8b5ed 0 29%,transparent 31%)}
+.enroll-illustration{position:relative;z-index:3}
+.enroll-content{z-index:2}
+@keyframes enrollFlowerSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(max-width:700px){.enroll-garden{height:82px}.enroll-flower{transform:scale(.82);transform-origin:bottom center}.enroll-illustration{z-index:3}}
+@media(prefers-reduced-motion:reduce){.enroll-flower{animation:none}}
