@@ -199,3 +199,7 @@ a.contact-item:hover{
   .value-card,.program-card,.gallery-card,.contact-item,.social-links a,
   .gallery-card img{transition:none!important}
 }
+
+
+/* Program cards: remove decorative 01–04 number pills */
+.program-number{display:none!important}
