@@ -744,3 +744,13 @@ body{background:linear-gradient(180deg,#f8fcf5 0%,#fffdf8 55%,#f6fbf3 100%)}
 @media(prefers-reduced-motion:reduce){
  .tk-music-toggle{transition:none}
 }
+
+
+/* CLEAN GARDEN FINISH — remove floating leaves, petals and butterflies */
+.garden-motion,
+.fall-leaf,
+.fall-petal,
+.garden-butterfly {
+  display: none !important;
+  animation: none !important;
+}
