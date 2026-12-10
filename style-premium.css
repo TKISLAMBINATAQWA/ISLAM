@@ -754,3 +754,99 @@ body{background:linear-gradient(180deg,#f8fcf5 0%,#fffdf8 55%,#f6fbf3 100%)}
   display: none !important;
   animation: none !important;
 }
+
+
+/* APP-STYLE SCHOOL PROFILE, CONTACT & SOCIAL ICONS */
+.school-direction.text-only-direction{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px!important;
+ align-items:stretch;
+}
+.school-direction .direction-block{
+ min-width:0;padding:22px 20px!important;border:1px solid #dcebd8!important;
+ border-radius:22px!important;background:linear-gradient(155deg,#fff 0%,#f7fbf4 100%)!important;
+ box-shadow:0 10px 26px rgba(27,78,46,.075)!important;
+}
+.school-direction .vision-block{background:linear-gradient(155deg,#fff 0%,#f0f8ec 100%)!important}
+.school-direction .mission-block{background:linear-gradient(155deg,#fff 0%,#f3f8fc 100%)!important}
+.school-direction .goals-block{background:linear-gradient(155deg,#fff 0%,#fff8ed 100%)!important}
+.direction-label{
+ display:flex!important;align-items:center;gap:10px;margin-bottom:15px;
+ color:#236b43!important;font-size:11px!important;font-weight:950!important;
+ letter-spacing:1.15px!important;
+}
+.direction-icon{
+ width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;
+ border:1px solid #d8e9d2;border-radius:13px;
+ background:linear-gradient(145deg,#eaf6e5,#fff)!important;
+ color:#23834e!important;box-shadow:0 4px 10px rgba(35,110,62,.08);
+}
+.direction-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.direction-block h3{font-size:clamp(15px,1.35vw,18px)!important;line-height:1.55!important}
+.direction-block p,.direction-block li{font-size:13px!important;line-height:1.75!important;color:#687b6d!important}
+.direction-block .letter-list{padding-left:20px;margin-top:12px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px!important}
+.contact-item{
+ min-width:0;display:flex!important;align-items:flex-start!important;gap:13px!important;
+ padding:18px!important;min-height:112px;border-radius:20px!important;
+ background:#fff!important;border:1px solid #e0ebdc!important;
+ box-shadow:0 8px 22px rgba(27,78,46,.075)!important;text-decoration:none!important;
+}
+.contact-item>span{
+ width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;
+ border-radius:15px!important;background:#edf7e9!important;
+ border:1px solid #deecd8;
+}
+.contact-item>span svg{width:25px;height:25px;display:block}
+.contact-item>div{min-width:0}
+.contact-item b{display:block;font-size:13px!important;font-weight:900!important;color:#205c3a!important}
+.contact-item p{margin:5px 0 0!important;font-size:12px!important;line-height:1.6!important;color:#718174!important;overflow-wrap:anywhere}
+.contact-action{cursor:pointer}
+.contact-action:active{transform:scale(.985)!important}
+.social-section{
+ margin-top:25px;padding:24px!important;border-radius:24px!important;
+ border:1px solid #e0ebdc!important;background:linear-gradient(145deg,#fff,#f5faf1)!important;
+ box-shadow:0 10px 26px rgba(27,78,46,.07)!important;
+}
+.social-section h3{margin:0 0 8px!important}
+.social-section>p{color:#718174!important}
+.social-links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;margin-top:18px}
+.social-links a{
+ min-width:0;min-height:76px;display:flex!important;align-items:center!important;gap:12px!important;
+ padding:13px 15px!important;border-radius:18px!important;border:1px solid #e0ebdc!important;
+ background:#fff!important;color:#285d3e!important;text-decoration:none!important;
+ box-shadow:0 6px 16px rgba(27,78,46,.06)!important;
+}
+.social-icon{
+ width:43px;height:43px;flex:0 0 43px;display:grid!important;place-items:center;
+ border-radius:14px!important;background:#edf7e9!important;color:#176b43!important;
+ border:1px solid #deecd8!important;
+}
+.social-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#facebookLink .social-icon{background:#edf3ff!important;color:#1877f2!important;border-color:#dbe7ff!important}
+#facebookLink .social-icon svg{fill:currentColor;stroke:none}
+#instagramLink .social-icon{background:#fff0f3!important;color:#d64b83!important;border-color:#f6dce6!important}
+#youtubeLink .social-icon{background:#fff0ee!important;color:#e62117!important;border-color:#f6d9d6!important}
+.social-icon svg .social-play{fill:currentColor;stroke:none}
+.social-icon svg .social-dot{fill:currentColor;stroke:none}
+.social-links a>span:last-child{min-width:0;display:flex;flex-direction:column;gap:4px}
+.social-links b{font-size:13px!important;font-weight:900!important;color:#285d3e!important}
+.social-links small{font-size:10px!important;line-height:1.4;color:#829084!important}
+.social-links a:hover{transform:translateY(-2px)!important;border-color:#c8dfc0!important;box-shadow:0 11px 22px rgba(27,78,46,.10)!important}
+@media(max-width:760px){
+ .school-direction.text-only-direction{grid-template-columns:1fr!important;gap:12px!important}
+ .school-direction .direction-block{padding:18px!important;border-radius:19px!important}
+ .direction-label{margin-bottom:11px}
+ .contact-grid{grid-template-columns:1fr!important;gap:10px!important}
+ .contact-item{min-height:88px;padding:14px!important;border-radius:17px!important}
+ .social-section{padding:18px!important;border-radius:20px!important}
+ .social-links{grid-template-columns:1fr!important;gap:9px!important}
+ .social-links a{min-height:68px;padding:11px 13px!important}
+}
+@media(min-width:761px) and (max-width:980px){
+ .contact-grid,.social-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .contact-item,.social-links a{transition:none!important}
+}
