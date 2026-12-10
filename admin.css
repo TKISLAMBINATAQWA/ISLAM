@@ -50,3 +50,18 @@
 .admin-panel{background:rgba(251,253,247,.96);border-color:#d8e6d4;box-shadow:0 18px 48px rgba(30,75,43,.09)}.admin-icon{background:linear-gradient(145deg,#e3f1dc,#f7efd8)}.admin-form label{color:#355b3b}.admin-form input,.admin-form select{border-color:#d8e6d4;background:#f7fbf2;color:#254633}.admin-form input:focus,.admin-form select:focus{border-color:#278653;box-shadow:0 0 0 4px rgba(39,134,83,.12)}.admin-form button{background:linear-gradient(135deg,#2e9258,#1d7544);color:#fff}.form-message{color:#20764a}.form-message.error{color:#bd554d}
 .dashboard-top{border-bottom-color:#e2ebdc}.dashboard-top button{border-color:#d8e6d4;background:#edf5e8;color:#28553a}.upload-form{background:linear-gradient(145deg,#edf6e8,#fff8e9);border-color:#dce8d4}.managed-galleries>section{background:#f5f9ef;border-color:#dce8d4}.admin-photo{border-color:#dce8d4;background:#fbfdf7;box-shadow:0 5px 15px rgba(30,75,43,.05)}.admin-photo b{color:#244b32}.admin-photo button{background:#fff0e9;color:#b74e48}.admin-empty{background:#f7fbf1;border-color:#cbdcc4;color:#71836d}.admin-structure-manager{border-top-color:#dce8d4}.admin-footnote{color:#71836d}
 @media(max-width:650px){.admin-header{background:rgba(250,253,246,.97)}}
+
+
+/* ADMIN APP CONTROLS — MATCH PUBLIC GARDEN BUTTONS */
+.admin-form button,.dashboard-top button,.back-site,.admin-photo button{
+  min-height:42px;border-radius:999px;font-weight:900;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.admin-form button{background:linear-gradient(135deg,#328f56,#1d7043);color:#fff;border:1px solid rgba(19,77,43,.12);box-shadow:0 8px 18px rgba(30,104,59,.18)}
+.admin-form button:hover{background:linear-gradient(135deg,#267b49,#155b36);box-shadow:0 10px 22px rgba(30,104,59,.22)}
+.back-site,.dashboard-top button{background:linear-gradient(135deg,#f5faef,#e7f1df);color:#245438;border:1px solid #cbdcc4}
+.admin-photo button{background:#fff0e9;color:#a9473f;border:1px solid #f0d2c8}
+.admin-form button:focus-visible,.dashboard-top button:focus-visible,.back-site:focus-visible,.admin-photo button:focus-visible{outline:3px solid #edc15e;outline-offset:3px}
+.admin-form button:active,.dashboard-top button:active,.back-site:active,.admin-photo button:active{transform:translateY(1px) scale(.985)}
+@media(prefers-reduced-motion:reduce){.admin-form button,.dashboard-top button,.back-site,.admin-photo button{transition:none}}
