@@ -1,4 +1,18 @@
 {
+  "name": "TK Islam Bina Taqwa",
+  "short_name": "TK Bina Taqwa",
+  "description": "Tumbuh Ceria • Berakhlak Mulia. Belajar, bermain, dan mengenal nilai-nilai Islam.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#fbfcf5",
+  "theme_color": "#185b3b",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -12,6 +26,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "display": "browser"
+  ]
 }
