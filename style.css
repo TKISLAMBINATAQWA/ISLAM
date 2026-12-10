@@ -1654,24 +1654,3 @@ body{background:#f8fbf2;color:var(--garden-ink)}
   .footer:after{height:30px!important;background-size:auto 30px!important}
   .hero-photo:before{height:46px!important;background-size:auto 46px!important}
 }
-
-
-/* ENROLL CTA — strong readable garden-green button, matching the banner palette */
-.enroll-content .button,
-.enroll-content .button-primary{
-  background:linear-gradient(135deg,#2f9858 0%,#176b43 100%)!important;
-  color:#ffffff!important;
-  border:2px solid rgba(255,255,255,.92)!important;
-  border-radius:20px!important;
-  box-shadow:0 5px 0 #145b39,0 12px 24px rgba(30,112,65,.22)!important;
-  text-shadow:0 1px 1px rgba(0,0,0,.10);
-}
-.enroll-content .button:before{
-  background:rgba(255,255,255,.12)!important;
-}
-.enroll-content .button:hover{
-  background:linear-gradient(135deg,#23834d 0%,#105d39 100%)!important;
-  color:#fff!important;
-  box-shadow:0 7px 0 #145b39,0 15px 26px rgba(30,112,65,.25)!important;
-}
-.enroll-content .button span{color:#fff!important}
