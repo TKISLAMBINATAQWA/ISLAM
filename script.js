@@ -48,7 +48,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const hour = Number(hourFormatter.format(now));
     const timeParts = timeFormatter.formatToParts(now);
     const clockTime = timeParts
-      .filter((part) => part.type === 'hour' || part.type === 'minute' || part.type === 'second')
+      .filter((part) => part.type === 'hour' || part.type === 'minute')
       .map((part) => part.value)
       .join('.');
     const period = hour < 4 ? 'dini hari'
