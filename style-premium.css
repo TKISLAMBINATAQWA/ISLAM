@@ -2185,3 +2185,47 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgb
  }
 }
 @media(prefers-reduced-motion:reduce){.button,.nav-cta,.tk-music-toggle,.app-install-button,.menu-toggle,.value-card,.program-card,.org-person-card,.gallery-card,.contact-item,.social-links>a{transition:none!important}}
+
+
+/* FINAL APP DESIGN SYSTEM — consistent headings, spacing and accessible contrast */
+:root{
+ --brand-deep:#12412d;--brand-main:#28764f;--brand-bright:#55a875;
+ --ui-radius:20px;--ui-card-shadow:0 8px 26px rgba(20,65,43,.075);
+}
+html{color-scheme:light!important;scroll-behavior:smooth}
+body{color:#243b30}
+h1,h2,h3,h4,.section-heading h2,.brand-name strong{text-wrap:balance}
+.section-heading{display:flex;flex-direction:column;align-items:center;gap:9px!important}
+.section-heading h2{
+ position:relative;max-width:850px;margin:0!important;padding:0 0 13px!important;
+ color:#174b33!important;font-weight:900!important;letter-spacing:-.55px!important;text-align:center;
+}
+.section-heading h2:after{
+ content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+ width:58px;height:4px;border-radius:99px;background:linear-gradient(90deg,#78c99a,#28764f);
+ box-shadow:0 2px 9px rgba(40,118,79,.2);
+}
+.section-heading p{margin:0!important;color:#64796c!important;font-weight:600}
+.section-kicker{
+ display:inline-flex!important;align-items:center;justify-content:center;min-height:29px;
+ padding:6px 12px!important;border-radius:999px!important;font-size:10px!important;
+ font-weight:900!important;letter-spacing:1px!important;
+}
+.button,.nav-cta,.tk-music-toggle,.menu-toggle,.app-install-button{-webkit-appearance:none;appearance:none}
+.button-primary,.button-enroll,.nav-cta{
+ background:linear-gradient(145deg,#45a66d 0%,#17643f 100%)!important;
+ border:1px solid rgba(255,255,255,.28)!important;
+}
+.value-card,.program-card,.org-person-card,.gallery-card,.contact-item,.direction-block{
+ border:1px solid rgba(53,119,77,.12)!important;box-shadow:var(--ui-card-shadow)!important;
+}
+.org-person-info h3,.program-card h3,.value-card h3,.gallery-card h3{
+ color:#214d36!important;font-weight:900!important;line-height:1.3!important;
+}
+@media(max-width:700px){
+ .section-heading{gap:8px!important;margin-bottom:20px!important}
+ .section-heading h2{font-size:clamp(22px,6vw,29px)!important;padding-bottom:11px!important}
+ .section-kicker{font-size:9px!important;letter-spacing:.8px!important}
+ .value-card,.program-card,.org-person-card,.gallery-card,.contact-item{box-shadow:0 5px 16px rgba(20,65,43,.065)!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
