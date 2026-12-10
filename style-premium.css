@@ -193,7 +193,7 @@ section{scroll-margin-top:94px}
   border:1px solid #bdd3c1!important;border-radius:22px!important;
   box-shadow:0 10px 25px rgba(3,27,15,.16)!important;
 }
-.app-category-heading .section-kicker{background:#cbd ecc!important;background:#d1e4d4!important;color:#315f3d!important;border-color:#bad1be!important}
+.app-category-heading .section-kicker{background:#d1e4d4!important;color:#315f3d!important;border-color:#bad1be!important}
 .app-category-heading h2{
   max-width:700px;margin:9px 0 5px!important;
   color:var(--bt-forest)!important;font:800 clamp(25px,3vw,36px)/1.16 'Baloo 2',cursive!important;
