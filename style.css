@@ -1121,3 +1121,128 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ==========================================================
+   TAMAN SEKOLAH — RUMPUT LEBIH HIDUP & BUNGA KECIL
+   Lapisan dekorasi ringan, tidak menutup teks atau tombol.
+   ========================================================== */
+
+/* Pita rumput pada batas bawah setiap bagian dibuat lebih lembut. */
+.organization-section,
+.program-section,
+.daily-section,
+.gallery-section,
+.welcome,
+.contact-section,
+.enroll-section {
+  position: relative;
+  isolation: isolate;
+}
+.organization-section:after,
+.program-section:after,
+.daily-section:after,
+.gallery-section:after,
+.welcome:after,
+.contact-section:after,
+.enroll-section:after {
+  height: clamp(42px, 5.2vw, 68px);
+  background-image:
+    linear-gradient(to top, rgba(247,255,239,.12), transparent 68%),
+    url('grass-border.svg');
+  background-repeat: no-repeat, repeat-x;
+  background-position: bottom center, bottom left;
+  background-size: 100% 100%, auto 100%;
+  opacity: .96;
+  pointer-events: none;
+}
+
+/* Rumput kecil tambahan di kaki layar, menyatu dengan halaman. */
+.garden-motion:after {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: clamp(34px, 5vw, 58px);
+  background: url('grass-border.svg') repeat-x bottom left / auto 100%;
+  opacity: .76;
+  pointer-events: none;
+}
+
+/* Bunga-bunga mungil berwarna pastel di sepanjang tepi rumput. */
+.garden-motion:before {
+  content: "";
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 25px;
+  height: 24px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 50%, #f5c94f 0 2px, transparent 2.8px),
+    radial-gradient(ellipse at 50% 22%, #fff8f1 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 78% 50%, #fff8f1 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 50% 78%, #fff8f1 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 22% 50%, #fff8f1 0 3px, transparent 3.8px),
+    radial-gradient(circle at 50% 50%, #ef9eb4 0 2px, transparent 2.8px),
+    radial-gradient(ellipse at 50% 22%, #ffe6ee 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 78% 50%, #ffe6ee 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 50% 78%, #ffe6ee 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 22% 50%, #ffe6ee 0 3px, transparent 3.8px),
+    radial-gradient(circle at 50% 50%, #f4c85d 0 2px, transparent 2.8px),
+    radial-gradient(ellipse at 50% 22%, #fff2a8 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 78% 50%, #fff2a8 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 50% 78%, #fff2a8 0 3px, transparent 3.8px),
+    radial-gradient(ellipse at 22% 50%, #fff2a8 0 3px, transparent 3.8px);
+  background-size: 15px 15px,15px 15px,15px 15px,15px 15px,15px 15px,
+                   15px 15px,15px 15px,15px 15px,15px 15px,15px 15px,
+                   15px 15px,15px 15px,15px 15px,15px 15px,15px 15px;
+  background-position: 8% 2px,8% 2px,8% 2px,8% 2px,8% 2px,
+                       51% 7px,51% 7px,51% 7px,51% 7px,51% 7px,
+                       88% 0,88% 0,88% 0,88% 0,88% 0;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(72,112,51,.12));
+}
+
+/* Bunga dan daun dekoratif bergerak perlahan, tidak terlalu ramai. */
+.fall-leaf {
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.fall-petal {
+  font-family: Georgia, serif;
+  line-height: 1;
+  text-shadow: 0 2px 5px rgba(133,74,68,.16);
+}
+.petal-c { left: 48%; color: #f3a8c0; animation-delay: 6s; font-size: 18px; }
+.petal-d { left: 93%; color: #fff0a6; animation-delay: 13s; font-size: 22px; }
+
+/* Detail bunga kecil pada judul bagian dibuat lebih rapi. */
+.section-heading:after {
+  color: rgba(238, 190, 75, .62);
+  text-shadow: 0 2px 5px rgba(163,129,53,.10);
+  pointer-events: none;
+}
+
+/* Di layar kecil dekorasi diperkecil agar konten tetap lapang. */
+@media (max-width: 700px) {
+  .organization-section:after,
+  .program-section:after,
+  .daily-section:after,
+  .gallery-section:after,
+  .welcome:after,
+  .contact-section:after,
+  .enroll-section:after {
+    height: 42px;
+    background-size: 100% 100%, auto 100%;
+  }
+  .garden-motion:after { height: 34px; }
+  .garden-motion:before { bottom: 18px; transform: scale(.78); transform-origin: bottom center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fall-leaf, .fall-petal { animation: none !important; display: none !important; }
+  .garden-motion:before, .garden-motion:after { animation: none !important; }
+}
