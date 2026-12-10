@@ -2309,3 +2309,69 @@ main#main-content{background:transparent!important}
 @media(prefers-reduced-motion:reduce){
  .value-card,.program-card,.org-person-card,.gallery-card,.contact-item{transition:none!important}
 }
+
+
+/* BLUE NAVBAR + GREEN APP HEADING DETAILS */
+.site-header{
+ background:linear-gradient(112deg,#d9edff 0%,#e8f4ff 52%,#dceeff 100%)!important;
+ border-bottom:1px solid #c5dff2!important;
+ box-shadow:0 7px 22px rgba(37,103,151,.13)!important;
+}
+.site-header:after{
+ background:linear-gradient(90deg,#9bcdf0 0%,#5ca979 50%,#9bcdf0 100%)!important;
+ height:3px!important;
+}
+.site-header .brand-name-top,
+.site-header .brand-name strong,
+.site-header .brand-name small{color:#246b49!important}
+.menu-toggle{
+ color:#246b49!important;
+ background:linear-gradient(145deg,#f7fcff,#dceeff)!important;
+ border-color:#b9d8ee!important;
+ box-shadow:0 3px 0 #c5dfef,0 5px 12px rgba(49,113,159,.10)!important;
+}
+.nav-links{
+ background:linear-gradient(155deg,#e5f3ff 0%,#d7ebfb 100%)!important;
+ border:1px solid #b9d8ee!important;
+ box-shadow:0 14px 30px rgba(37,91,133,.16)!important;
+}
+.nav-links>a:not(.nav-cta){color:#246b49!important;font-weight:800!important}
+.nav-links>a.active:not(.nav-cta){
+ color:#155b38!important;background:#c9e8d4!important;
+ box-shadow:inset 3px 0 0 #398d5d!important;
+}
+.nav-cta{
+ color:#fff!important;
+ background:linear-gradient(135deg,#45a66d,#17643f)!important;
+}
+.section-heading h2{
+ padding-bottom:18px!important;
+}
+.section-heading h2:after{
+ width:74px!important;height:5px!important;
+ background:linear-gradient(90deg,#9bd9ad 0%,#3b9861 48%,#17643f 100%)!important;
+ box-shadow:0 2px 9px rgba(40,118,79,.24)!important;
+}
+.section-heading h2:before{
+ content:"";position:absolute;left:50%;bottom:1px;transform:translateX(-50%);
+ width:9px;height:9px;border-radius:50%;
+ background:#5bb77b;border:2px solid #eaf4ec;
+ box-shadow:0 0 0 2px rgba(75,158,103,.18);
+ z-index:1;
+}
+.section-kicker{
+ color:#1e7045!important;
+ background:linear-gradient(110deg,#e2f2e7,#d9edff)!important;
+ border:1px solid #c7e4d1!important;
+ box-shadow:0 3px 10px rgba(43,116,72,.07)!important;
+}
+@media(max-width:700px){
+ .site-header{
+  background:linear-gradient(112deg,#dceeff 0%,#eaf5ff 100%)!important;
+ }
+ .nav-links{
+  background:linear-gradient(155deg,#e5f3ff,#d7ebfb)!important;
+ }
+ .section-heading h2{padding-bottom:16px!important}
+ .section-heading h2:after{width:64px!important;height:4px!important}
+}
