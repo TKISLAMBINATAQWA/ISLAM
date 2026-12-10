@@ -1118,3 +1118,80 @@ body{background:linear-gradient(180deg,#f8fcf5 0%,#fffdf8 55%,#f6fbf3 100%)}
 @media(prefers-reduced-motion:reduce){
   .welcome .school-direction .direction-block{transition:none!important}
 }
+
+
+/* REPAIR: restore the three original school-photo cards below TUJUAN SEKOLAH */
+.welcome .school-direction .goals-block .letter-list{
+  display:grid!important;grid-template-columns:1fr!important;
+  gap:9px!important;margin-top:8px!important;
+}
+.welcome .school-direction .goals-block .letter-list li{
+  padding-left:28px!important;font-size:12px!important;line-height:1.7!important;
+}
+.welcome .value-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:clamp(13px,2vw,22px)!important;
+  margin-top:clamp(25px,3vw,34px)!important;
+}
+.welcome .value-card{
+  position:relative!important;display:block!important;min-width:0!important;
+  overflow:hidden!important;padding:clamp(16px,2vw,24px)!important;
+  border:1px solid #e3eddd!important;border-radius:22px!important;
+  background:#fff!important;box-shadow:0 10px 26px rgba(35,92,52,.09)!important;
+}
+.welcome .value-card:before{
+  content:""!important;display:block!important;
+  height:clamp(110px,12vw,145px)!important;
+  margin:-1px -1px 14px!important;
+  border-radius:18px 18px 38% 10%!important;
+  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+}
+.welcome .value-card:nth-child(1):before{
+  background-image:linear-gradient(0deg,rgba(19,82,47,.08),rgba(19,82,47,.02)),url('foto-asli/foto-anak-utama.webp')!important;
+}
+.welcome .value-card:nth-child(2):before{
+  background-image:linear-gradient(0deg,rgba(19,82,47,.08),rgba(19,82,47,.02)),url('foto-asli/foto-kegiatan-kelas.webp')!important;
+}
+.welcome .value-card:nth-child(3):before{
+  background-image:linear-gradient(0deg,rgba(19,82,47,.08),rgba(19,82,47,.02)),url('foto-asli/kolase-aplikasi-sayur-1.webp')!important;
+}
+.welcome .value-card .value-icon{
+  position:absolute!important;z-index:1!important;top:calc(clamp(110px,12vw,145px) - 32px)!important;
+  left:20px!important;display:grid!important;place-items:center!important;
+  width:48px!important;height:48px!important;margin:0!important;
+  border:3px solid #fff!important;border-radius:16px!important;
+  background:#fff3c9!important;box-shadow:0 5px 15px rgba(0,0,0,.12)!important;
+}
+.welcome .value-card:nth-child(2) .value-icon{background:#e8f6e9!important}
+.welcome .value-card:nth-child(3) .value-icon{background:#f0eafa!important}
+.welcome .value-card .value-icon .school-icon-svg{
+  display:block!important;width:30px!important;height:30px!important;
+}
+.welcome .value-card h3,.welcome .value-card p{
+  position:relative!important;margin-left:4px!important;margin-right:4px!important;
+}
+.welcome .value-card h3{
+  margin-top:18px!important;margin-bottom:6px!important;
+  color:#254b34!important;font-size:15px!important;line-height:1.4!important;
+}
+.welcome .value-card p{
+  padding-bottom:7px!important;color:#718075!important;
+  font-size:11px!important;line-height:1.7!important;
+}
+@media(max-width:760px){
+  .welcome .school-direction .goals-block .letter-list{grid-template-columns:1fr!important;gap:7px!important}
+  .welcome .school-direction .goals-block .letter-list li{font-size:11px!important}
+  .welcome .value-grid{grid-template-columns:1fr!important;gap:13px!important;margin-top:21px!important}
+  .welcome .value-card{
+    display:block!important;padding:14px!important;border-radius:18px!important;
+  }
+  .welcome .value-card:before{
+    height:125px!important;margin:-1px -1px 12px!important;
+    border-radius:14px 14px 30% 8%!important;
+  }
+  .welcome .value-card .value-icon{
+    top:92px!important;left:18px!important;width:46px!important;height:46px!important;
+  }
+  .welcome .value-card h3{margin:17px 4px 5px!important;font-size:14px!important}
+  .welcome .value-card p{margin:0 4px!important;padding-bottom:5px!important;font-size:11px!important}
+}
