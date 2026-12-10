@@ -134,6 +134,67 @@
       </div>
     </section>
 
+<!-- Pemutar musik sekolah: panel tetap, tidak bergerak dan tidak menutupi konten -->
+<section class="tk-music-section" aria-label="Musik sekolah">
+  <div class="tk-music-card" id="tkMusicPlayer">
+    <div class="tk-music-art" aria-hidden="true">
+      <img src="logo.png" alt="" width="44" height="44">
+      <span class="tk-music-note">♫</span>
+    </div>
+    <div class="tk-music-info">
+      <span class="tk-music-eyebrow">SUASANA SEKOLAH</span>
+      <strong class="tk-title">Musik TK ISLAM BINA TAQWA</strong>
+      <span class="tk-subtitle">Tumbuh Ceria • Berakhlak Mulia</span>
+      <span class="tk-status" id="tkMusicStatus" role="status" aria-live="polite">Sentuh putar untuk mendengarkan musik.</span>
+    </div>
+    <button type="button" class="tk-music-toggle" id="tkMusicToggle" aria-label="Putar musik sekolah" aria-pressed="false">
+      <svg class="tk-play-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2a1 1 0 0 1-1.6-.9V5.8Z" fill="currentColor"/></svg>
+      <svg class="tk-pause-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+      <span class="tk-toggle-label">Putar</span>
+    </button>
+    <audio id="tkSchoolMusic" loop preload="none">
+      <source src="mp.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+<script>
+(() => {
+  const audio = document.getElementById("tkSchoolMusic");
+  const button = document.getElementById("tkMusicToggle");
+  const status = document.getElementById("tkMusicStatus");
+  const label = button?.querySelector(".tk-toggle-label");
+  if (!audio || !button || !status || button.dataset.initialized === "true") return;
+  button.dataset.initialized = "true";
+  button.addEventListener("click", async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch (error) {
+        status.textContent = "Musik belum dapat diputar. Periksa file mp.mp3.";
+      }
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener("playing", () => {
+    button.setAttribute("aria-pressed", "true");
+    button.setAttribute("aria-label", "Jeda musik sekolah");
+    label.textContent = "Jeda";
+    status.textContent = "Musik sedang dimainkan";
+  });
+  audio.addEventListener("pause", () => {
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-label", "Putar musik sekolah");
+    label.textContent = "Putar";
+    status.textContent = "Musik dijeda";
+  });
+  audio.addEventListener("error", () => {
+    status.textContent = "File musik tidak ditemukan. Periksa mp.mp3.";
+  });
+})();
+</script>
+
+
     <section class="welcome section-wrap" id="tentang">
       <div class="section-heading">
         <span class="section-kicker">HALO, AYAH & BUNDA!</span>
@@ -423,297 +484,7 @@
   
 
 
-<!-- =========================================
-     TK ISLAM BINA TAQWA - FLOATING MUSIC PLAYER
-     Autoplay + Manual Play/Pause + Random Movement
-========================================= -->
 
-<style>
-#tkMusicPlayer {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 999999;
-    width: 175px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 5px;
-    background: rgba(255,255,255,0.96);
-    border: 1px solid #a5d69a;
-    border-radius: 4px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-    font-family: Arial, sans-serif;
-    user-select: none;
-    will-change: transform;
-    touch-action: pan-y;
-}
-
-#tkMusicPlayer .tk-logo {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-#tkMusicPlayer .tk-info {
-    min-width: 0;
-    flex: 1;
-}
-
-#tkMusicPlayer .tk-title {
-    color: #287d32;
-    font-size: 8px;
-    font-weight: bold;
-    line-height: 1.3;
-    white-space: nowrap;
-}
-
-#tkMusicPlayer .tk-subtitle {
-    color: #777;
-    font-size: 7px;
-    line-height: 1.3;
-    white-space: nowrap;
-}
-
-#tkMusicPlayer .tk-controls {
-    display: flex;
-    gap: 4px;
-    margin-top: 3px;
-}
-
-#tkMusicPlayer button {
-    border: none;
-    border-radius: 3px;
-    padding: 3px 6px;
-    background: #4caf50;
-    color: white;
-    font-size: 8px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-#tkMusicPlayer button:hover {
-    background: #287d32;
-}
-
-#tkMusicPlayer .tk-status {
-    color: #388e3c;
-    font-size: 7px;
-    margin-top: 3px;
-    line-height: 1.3;
-}
-
-@media (max-width: 480px) {
-    #tkMusicPlayer {
-        width: 165px;
-    }
-
-    #tkMusicPlayer .tk-logo {
-        width: 21px;
-        height: 21px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #tkMusicPlayer {
-        transition: none;
-    }
-}
-</style>
-
-<!-- PLAYER -->
-<div id="tkMusicPlayer">
-
-    <img
-        class="tk-logo"
-        src="logo.png"
-        alt="Logo TK Islam Bina Taqwa"
-    >
-
-    <div class="tk-info">
-
-        <div class="tk-title">
-            TK ISLAM BINA TAQWA
-        </div>
-
-        <div class="tk-subtitle">
-            Tumbuh Ceria • Berakhlak Mulia
-        </div>
-
-        <div class="tk-controls">
-            <button type="button" id="tkPlayBtn">
-                ▶ Play
-            </button>
-
-            <button type="button" id="tkPauseBtn">
-                Ⅱ Pause
-            </button>
-        </div>
-
-        <div class="tk-status" id="tkMusicStatus">
-            Mencuba autoplay...
-        </div>
-
-    </div>
-
-    <audio
-        id="tkSchoolMusic"
-        autoplay
-        loop
-        preload="auto"
-    >
-        <source
-            src="mp.mp3"
-            type="audio/mpeg"
-        >
-        Browser anda tidak menyokong audio.
-    </audio>
-
-</div>
-
-<script>
-(() => {
-    const player = document.getElementById("tkMusicPlayer");
-    const audio = document.getElementById("tkSchoolMusic");
-    const playBtn = document.getElementById("tkPlayBtn");
-    const pauseBtn = document.getElementById("tkPauseBtn");
-    const status = document.getElementById("tkMusicStatus");
-
-    if (!player || !audio || !playBtn || !pauseBtn || !status) {
-        return;
-    }
-
-    // Elakkan script berjalan dua kali pada halaman sama
-    if (player.dataset.initialized === "true") {
-        return;
-    }
-
-    player.dataset.initialized = "true";
-
-    let x = 20;
-    let y = 20;
-    let targetX = 20;
-    let targetY = 20;
-    let pauseMovementUntil = 0;
-    let movementTimer = null;
-
-    const margin = 10;
-
-    function getBounds() {
-        return {
-            maxX: Math.max(margin, window.innerWidth - player.offsetWidth - margin),
-            maxY: Math.max(margin, window.innerHeight - player.offsetHeight - margin)
-        };
-    }
-
-    function keepInsideScreen() {
-        const bounds = getBounds();
-
-        x = Math.max(margin, Math.min(x, bounds.maxX));
-        y = Math.max(margin, Math.min(y, bounds.maxY));
-
-        targetX = Math.max(margin, Math.min(targetX, bounds.maxX));
-        targetY = Math.max(margin, Math.min(targetY, bounds.maxY));
-
-        player.style.transform = `translate(${x - 20}px, ${y - 20}px)`;
-        player.style.left = "20px";
-        player.style.top = "20px";
-    }
-
-    function randomMove() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return;
-        }
-
-        if (Date.now() < pauseMovementUntil) {
-            return;
-        }
-
-        const bounds = getBounds();
-
-        targetX = margin + Math.random() * (bounds.maxX - margin);
-        targetY = margin + Math.random() * (bounds.maxY - margin);
-    }
-
-    function animate() {
-        if (Date.now() >= pauseMovementUntil &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
-            x += (targetX - x) * 0.018;
-            y += (targetY - y) * 0.018;
-
-            if (Math.abs(targetX - x) < 0.5) x = targetX;
-            if (Math.abs(targetY - y) < 0.5) y = targetY;
-
-            player.style.transform = `translate(${x - 20}px, ${y - 20}px)`;
-        }
-
-        requestAnimationFrame(animate);
-    }
-
-    function pauseMovementBriefly() {
-        pauseMovementUntil = Date.now() + 2000;
-    }
-
-    player.addEventListener("pointerdown", pauseMovementBriefly);
-
-    window.addEventListener("resize", keepInsideScreen);
-
-    movementTimer = setInterval(() => {
-        randomMove();
-    }, 3500 + Math.random() * 4000);
-
-    keepInsideScreen();
-    randomMove();
-    animate();
-
-    // PLAY MANUAL
-    playBtn.addEventListener("click", async () => {
-        try {
-            await audio.play();
-            status.textContent = "Muzik sedang dimainkan ♪";
-        } catch (error) {
-            status.textContent = "Muzik tidak dapat dimainkan. Periksa fail audio.";
-        }
-    });
-
-    // PAUSE MANUAL
-    pauseBtn.addEventListener("click", () => {
-        audio.pause();
-        status.textContent = "Muzik dijeda.";
-    });
-
-    // KEMASKINI STATUS AUDIO
-    audio.addEventListener("playing", () => {
-        status.textContent = "Muzik sedang dimainkan ♪";
-    });
-
-    audio.addEventListener("pause", () => {
-        if (!audio.ended) {
-            status.textContent = "Muzik dijeda.";
-        }
-    });
-
-    audio.addEventListener("error", () => {
-        status.textContent = "Fail muzik tidak dijumpai.";
-    });
-
-    // AUTOPLAY: cuba mainkan muzik dengan suara
-    window.addEventListener("load", async () => {
-        try {
-            await audio.play();
-            status.textContent = "Muzik sedang dimainkan ♪";
-        } catch (error) {
-            status.textContent = "Tekan Play untuk memainkan muzik.";
-        }
-    });
-
-})();
-</script>
-
-<!-- TAMAT PLAYER MUZIK -->
 
 
 </body>
