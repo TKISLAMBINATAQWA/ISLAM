@@ -1,0 +1,201 @@
+/* =========================================================
+   TK ISLAM BINA TAQWA — PREMIUM VISUAL LAYER
+   Visual-only overrides. Does not alter HTML content, IDs,
+   JavaScript hooks, Supabase, forms, gallery or admin logic.
+   ========================================================= */
+
+:root{
+  --p-forest:#185b3b;
+  --p-leaf:#2f8a55;
+  --p-leaf-light:#eaf5e8;
+  --p-cream:#fbfcf5;
+  --p-ink:#254735;
+  --p-muted:#718477;
+  --p-line:#e1ecdf;
+  --p-shadow:0 14px 38px rgba(30,82,49,.09);
+  --p-shadow-hover:0 20px 42px rgba(30,82,49,.14);
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--p-ink);
+  background:#f8fbf5;
+  font-family:'Nunito',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#cfe9c8;color:#174b32}
+a{ -webkit-tap-highlight-color:transparent }
+button,.button,.nav-links a{ -webkit-tap-highlight-color:transparent }
+
+/* Header: clean, calm, and elevated */
+.site-header{
+  background:rgba(255,255,250,.96);
+  border-bottom:1px solid rgba(210,230,207,.8);
+  box-shadow:0 7px 24px rgba(35,83,48,.055);
+  backdrop-filter:blur(14px);
+}
+.brand-name strong{color:var(--p-forest);letter-spacing:.01em}
+.brand-name small{color:#7d927f}
+.menu-toggle{
+  border:1px solid #dcebd8;
+  background:linear-gradient(145deg,#fff,#edf7e9);
+  color:var(--p-forest);
+  box-shadow:0 4px 0 #d9e9d3;
+}
+.nav-links>a:not(.nav-cta){color:#476c53;transition:color .2s,background .2s}
+.nav-links>a:not(.nav-cta):hover{color:var(--p-forest);background:#eff7eb}
+.nav-cta{
+  border-radius:14px!important;
+  background:linear-gradient(135deg,#32965a,#176b43)!important;
+  color:#fff!important;
+  box-shadow:0 4px 0 #145b39,0 9px 20px rgba(30,112,65,.16)!important;
+}
+
+/* Banner remains the main visual focus */
+.hero-welcome-banner{
+  overflow:hidden;
+  box-shadow:0 18px 42px rgba(42,105,55,.10);
+}
+.hero-banner-actions{
+  border:1px solid rgba(213,232,204,.9);
+  box-shadow:0 12px 28px rgba(45,103,53,.08);
+}
+.hero-banner-actions .button{
+  min-height:46px;
+  border-radius:14px;
+  font-weight:900;
+  letter-spacing:.01em;
+}
+.hero-banner-actions .button-primary,
+.hero-banner-actions .button-enroll{
+  background:linear-gradient(135deg,#31965a,#176b43)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 4px 0 #145b39,0 9px 18px rgba(30,112,65,.16)!important;
+}
+.hero-banner-actions .button-soft{
+  background:#fff!important;
+  color:#286343!important;
+  border:1px solid #dcebd5!important;
+  box-shadow:0 4px 0 #dcebd5!important;
+}
+
+/* Shared section rhythm and headings */
+.section-wrap{scroll-margin-top:88px}
+.section-heading{max-width:720px}
+.section-kicker{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 16px;
+  border:1px solid #deebd8;
+  border-radius:999px;
+  background:#f3f8ed;
+  color:#52815a;
+  font-size:10px;
+  letter-spacing:1.25px;
+}
+.section-heading h2,.daily-copy h2,.enroll-content h2{
+  color:var(--p-forest);
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.section-heading p,.daily-copy p,.enroll-content p{
+  color:var(--p-muted);
+}
+
+/* Content cards: subtle depth, consistent corners */
+.value-card,.program-card,.direction-block,.photo-room,
+.gallery-card,.contact-item,.enroll-card,.social-section{
+  border:1px solid var(--p-line)!important;
+  box-shadow:var(--p-shadow)!important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.value-card,.program-card,.direction-block,.photo-room,
+.gallery-card,.contact-item,.enroll-card{border-radius:20px}
+.value-card:hover,.program-card:hover,.gallery-card:hover,
+a.contact-item:hover{
+  transform:translateY(-4px);
+  border-color:#c7dfc0!important;
+  box-shadow:var(--p-shadow-hover)!important;
+}
+.value-card h3,.program-card h3,.photo-room-heading h3,
+.direction-block h3,.contact-item b{color:var(--p-forest)}
+.value-card p,.program-card p,.direction-block p{color:#748779}
+
+/* Organization and school photo frames */
+.organization-section .photo-room,
+.photo-room{
+  background:rgba(255,255,250,.92);
+}
+.photo-room-heading{align-items:center}
+.photo-room-heading p{color:var(--p-muted)}
+.gallery-card{overflow:hidden;background:#fff}
+.gallery-card img,.admin-photo img{transition:transform .35s ease}
+.gallery-card:hover img{transform:scale(1.025)}
+
+/* Admission and contact actions */
+.enroll-card{
+  background:linear-gradient(125deg,#fffef9,#f0f8eb)!important;
+  overflow:hidden;
+}
+.enroll-content .button,.enroll-content .button-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:13px 22px;
+  border-radius:15px!important;
+  background:linear-gradient(135deg,#31965a,#176b43)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.85)!important;
+  box-shadow:0 4px 0 #145b39,0 10px 22px rgba(30,112,65,.17)!important;
+}
+.enroll-content .button:before{opacity:.45}
+.enroll-content .button span{color:#fff!important}
+.contact-item{
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 8px 22px rgba(30,82,49,.055)!important;
+}
+.contact-item>span{
+  background:#edf7e9;
+  color:#27814d;
+}
+.contact-item p{color:#758579}
+.social-section{
+  background:linear-gradient(135deg,#f4f9ef,#fffdf6)!important;
+}
+.social-links a{
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.social-links a:hover{transform:translateY(-3px);box-shadow:0 9px 20px rgba(30,82,49,.10)}
+
+/* Footer */
+.footer{
+  background:linear-gradient(115deg,#164d32,#267348)!important;
+  color:#f7fff4;
+}
+.footer a{transition:opacity .2s}
+.footer a:hover{opacity:.78}
+.back-top{box-shadow:0 5px 14px rgba(20,65,37,.18)}
+
+/* Focus states stay visible for keyboard and accessibility */
+:where(a,button,input,select,textarea):focus-visible{
+  outline:3px solid #e8c75d;
+  outline-offset:3px;
+}
+
+/* Responsive refinements only; no display rules for functional elements */
+@media(max-width:700px){
+  .site-header{backdrop-filter:none}
+  .nav-links{border:1px solid var(--p-line);box-shadow:0 15px 32px rgba(34,83,48,.12)}
+  .section-heading{padding-inline:3px}
+  .section-kicker{font-size:9px;letter-spacing:.9px;padding:8px 12px}
+  .value-card,.program-card,.direction-block,.photo-room,
+  .gallery-card,.contact-item{border-radius:16px}
+  .contact-item{box-shadow:0 6px 16px rgba(30,82,49,.05)!important}
+  .enroll-content .button,.enroll-content .button-primary{width:auto;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .value-card,.program-card,.gallery-card,.contact-item,.social-links a,
+  .gallery-card img{transition:none!important}
+}
