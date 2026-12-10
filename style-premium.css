@@ -2375,3 +2375,48 @@ main#main-content{background:transparent!important}
  .section-heading h2{padding-bottom:16px!important}
  .section-heading h2:after{width:64px!important;height:4px!important}
 }
+
+
+/* GREEN APP SURFACES — section backgrounds echo the green app buttons */
+:root{
+ --app-green-soft:#d9ecdf;
+ --app-green-mid:#c8e4d1;
+ --app-green-deep:#17643f;
+}
+body{
+ background:linear-gradient(180deg,#e4f1e7 0%,#dcecdf 52%,#e6f2e9 100%)!important;
+}
+.welcome,
+.organization-section,
+.daily-section,
+.gallery-section,
+.program-section,
+.contact-section,
+.social-section{
+ background:linear-gradient(145deg,#e1f0e5 0%,#d3e9d9 52%,#e4f1e7 100%)!important;
+ border:1px solid rgba(40,118,79,.16)!important;
+}
+.value-card,.program-card,.org-person-card,.gallery-card,.contact-item,.direction-block{
+ background:linear-gradient(145deg,#f0f8f2 0%,#e2f1e6 100%)!important;
+ border:1px solid rgba(40,118,79,.17)!important;
+ box-shadow:0 7px 20px rgba(20,65,43,.09),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+.value-card:nth-child(3n),.org-person-card:nth-child(3n),
+.program-card:nth-child(2n),.contact-item:nth-child(2n){
+ background:linear-gradient(145deg,#e8f5eb 0%,#d8ecde 100%)!important;
+}
+.section-kicker{
+ background:linear-gradient(135deg,#d2ead9,#c4e3ce)!important;
+ color:#145b38!important;
+ border-color:rgba(40,118,79,.2)!important;
+}
+.section-heading h2:before{border-color:#e1f0e5!important}
+@media(max-width:700px){
+ body{background:#e1f0e5!important}
+ .welcome,.organization-section,.daily-section,.gallery-section,.program-section,.contact-section,.social-section{
+  background:linear-gradient(145deg,#e1f0e5,#d3e9d9)!important;
+ }
+ .value-card,.program-card,.org-person-card,.gallery-card,.contact-item,.direction-block{
+  background:linear-gradient(145deg,#f0f8f2,#e2f1e6)!important;
+ }
+}
