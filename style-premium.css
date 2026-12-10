@@ -247,3 +247,37 @@ a.contact-item:hover{
   .program-section .section-heading h2{font-size:clamp(28px,7.3vw,36px);line-height:1.18;letter-spacing:-.9px}
   .program-section .section-heading p{font-size:14px;line-height:1.7}
 }
+
+
+/* Custom SVG icon system — consistent, crisp at every screen size */
+.school-icon-svg{
+  display:block;
+  width:70%;
+  height:70%;
+  max-width:42px;
+  max-height:42px;
+  color:#348653;
+  overflow:visible;
+}
+.program-emoji .school-icon-svg{
+  width:31px;height:31px;max-width:none;max-height:none;
+  color:#2e8150;
+}
+.program-emoji.yellow .school-icon-svg{color:#b88a32}
+.program-emoji.pink .school-icon-svg{color:#d47779}
+.program-emoji.blue .school-icon-svg{color:#4387a7}
+.program-emoji.green .school-icon-svg{color:#3b9460}
+.value-icon .school-icon-svg{width:34px;height:34px;color:#438a57}
+.enroll-illustration{
+  width:112px;height:112px;display:grid;place-items:center;
+  color:#348653;font-size:0;
+}
+.enroll-illustration .school-icon-svg{
+  width:100%;height:100%;max-width:108px;max-height:108px;
+  color:#368653;filter:drop-shadow(0 7px 8px rgba(39,93,53,.13));
+}
+@media(max-width:700px){
+ .enroll-illustration{width:66px;height:66px}
+ .enroll-illustration .school-icon-svg{max-width:66px;max-height:66px}
+ .program-emoji .school-icon-svg{width:25px;height:25px}
+}
