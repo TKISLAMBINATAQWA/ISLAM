@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" role="img" aria-labelledby="title desc">
+<title id="title">Maskot anak-anak TK Bina Taqwa</title>
+<desc id="desc">Dua anak prasekolah ceria mengenakan seragam hijau, belajar dan menyapa bersama.</desc>
+<ellipse cx="212" cy="313" rx="164" ry="17" fill="#dcebdc"/>
+<path d="M82 282c-18-32-12-72 12-91 18-15 48-15 67 0 25 20 29 62 12 91" fill="#f3c65e"/>
+<path d="M247 282c-17-32-11-72 13-91 18-15 47-15 66 0 25 20 29 62 12 91" fill="#76b8df"/>
+<!-- left child -->
+<path d="M103 182c-6-35 8-69 42-75 34-6 55 18 53 53l-5 30-83-8z" fill="#49352d"/>
+<circle cx="144" cy="151" r="48" fill="#f2bd91"/>
+<path d="M97 143c4-37 25-57 53-57 27 0 45 18 49 45-18-3-31-13-40-26-12 17-34 28-62 29z" fill="#49352d"/>
+<path d="M116 154c5-5 12-5 17 0M153 154c5-5 12-5 17 0" stroke="#51382f" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="125" cy="160" r="3.5" fill="#3c302b"/><circle cx="163" cy="160" r="3.5" fill="#3c302b"/>
+<path d="M137 177c7 7 15 7 22 0" stroke="#b65d56" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M101 211c12-15 28-22 46-22s34 7 46 22l14 85H87z" fill="#3c965b"/>
+<path d="M127 193l17 20 17-20" fill="#fff"/><path d="M142 212v65" stroke="#e4f2e5" stroke-width="3"/>
+<path d="M100 225l-26 39" stroke="#f2bd91" stroke-width="17" stroke-linecap="round"/><path d="M187 225l22-34" stroke="#f2bd91" stroke-width="17" stroke-linecap="round"/>
+<path d="M89 294h46l-5 18H86zM145 294h45l6 18h-50z" fill="#43556b"/>
+<!-- right child -->
+<path d="M254 178c-5-35 10-66 42-72 34-6 55 18 53 53l-5 30-84-8z" fill="#5b3e2d"/>
+<circle cx="296" cy="151" r="48" fill="#d9956f"/>
+<path d="M250 143c4-37 25-57 53-57 27 0 45 18 49 45-18-3-31-13-40-26-12 17-34 28-62 29z" fill="#5b3e2d"/>
+<path d="M268 154c5-5 12-5 17 0M305 154c5-5 12-5 17 0" stroke="#51382f" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="277" cy="160" r="3.5" fill="#3c302b"/><circle cx="315" cy="160" r="3.5" fill="#3c302b"/>
+<path d="M289 177c7 7 15 7 22 0" stroke="#a94f48" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M252 211c12-15 28-22 46-22s34 7 46 22l14 85h-120z" fill="#3c965b"/>
+<path d="M278 193l17 20 17-20" fill="#fff"/><path d="M295 212v65" stroke="#e4f2e5" stroke-width="3"/>
+<path d="M252 225l-23-33" stroke="#d9956f" stroke-width="17" stroke-linecap="round"/><path d="M339 225l27 38" stroke="#d9956f" stroke-width="17" stroke-linecap="round"/>
+<path d="M257 294h45l-5 18h-44zM313 294h45l6 18h-50z" fill="#43556b"/>
+<!-- shared book -->
+<path d="M170 241c15-9 30-9 45 0v48c-15-9-30-9-45 0z" fill="#fff" stroke="#d6e7d8" stroke-width="3"/>
+<path d="M215 241c15-9 30-9 45 0v48c-15-9-30-9-45 0z" fill="#fff" stroke="#d6e7d8" stroke-width="3"/>
+<path d="M180 253h25M180 263h25M225 253h25M225 263h25" stroke="#80b58b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M68 103c7-17 25-21 39-12-4 18-20 29-39 12zM348 91c15-13 34-7 39 10-17 10-33 6-39-10z" fill="#8fca83"/>
+<circle cx="72" cy="72" r="6" fill="#f1c96b"/><circle cx="371" cy="65" r="5" fill="#f1c96b"/>
+</svg>
