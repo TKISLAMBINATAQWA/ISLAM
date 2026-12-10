@@ -8,8 +8,25 @@
   sections.forEach(section=>observer.observe(section));
  }
  items.forEach(item=>item.addEventListener('click',()=>activate(item.dataset.appTarget)));
- let deferredPrompt=null;const install=document.getElementById('appInstallButton');if(!install)return;
+ let deferredPrompt=null;
+ const install=document.getElementById('appInstallButton');
+ if(!install)return;
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(isStandalone)install.hidden=true;
  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;install.hidden=false});
- install.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;install.hidden=true});
+ install.addEventListener('click',async()=>{
+  if(deferredPrompt){
+   deferredPrompt.prompt();
+   const choice=await deferredPrompt.userChoice;
+   deferredPrompt=null;
+   if(choice&&choice.outcome==='accepted')install.hidden=true;
+   return;
+  }
+  const isApple=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const steps=isApple
+   ? 'Di Safari, tekan tombol Bagikan, lalu pilih “Tambahkan ke Layar Utama”.'
+   : 'Di Chrome Android, tekan menu ⋮ di pojok kanan atas, lalu pilih “Instal aplikasi” atau “Tambahkan ke layar utama”.';
+  window.alert('Cara memasang aplikasi TK Islam Bina Taqwa:\\n\\n'+steps+'\\n\\nJika pilihan belum muncul, buka website ini langsung melalui browser Chrome atau Safari.');
+ });
  window.addEventListener('appinstalled',()=>{deferredPrompt=null;install.hidden=true});
 })();
