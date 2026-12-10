@@ -203,3 +203,47 @@ a.contact-item:hover{
 
 /* Program cards: remove decorative 01–04 number pills */
 .program-number{display:none!important}
+
+
+/* PROGRAM SECTION — refined editorial heading and clear hierarchy */
+.program-section .section-heading{
+  max-width:780px;
+  margin:0 auto clamp(30px,5vw,48px);
+  text-align:center;
+  position:relative;
+}
+.program-section .section-kicker{
+  gap:9px;padding:9px 17px;margin-bottom:17px;
+  border:1px solid #d8e9d1;
+  background:linear-gradient(135deg,#f5faef,#eaf5e6);
+  color:#4b8055;font-size:10px;font-weight:900;
+  letter-spacing:1.8px;
+  box-shadow:0 4px 12px rgba(45,103,53,.045);
+}
+.program-section .section-kicker:before{
+  content:"";width:8px;height:8px;display:inline-block;
+  border-radius:2px 7px 2px 7px;
+  background:linear-gradient(135deg,#8abd65,#328653);
+  transform:rotate(-35deg);
+  box-shadow:0 0 0 3px rgba(116,174,94,.12);
+}
+.program-section .section-heading h2{
+  max-width:700px;margin:0 auto 16px;color:#214f37;
+  font-size:clamp(30px,5.2vw,48px);line-height:1.16;
+  font-weight:950;letter-spacing:-1.6px;text-wrap:balance;
+}
+.program-section .section-heading h2 span{
+  color:#368b55;
+  background:linear-gradient(transparent 70%,rgba(172,214,139,.30) 70%);
+  border-radius:4px;
+}
+.program-section .section-heading p{
+  max-width:650px;margin:0 auto;color:#718276;
+  font-size:clamp(14px,2vw,17px);line-height:1.8;
+}
+@media(max-width:700px){
+  .program-section .section-heading{margin-bottom:28px;padding-inline:12px}
+  .program-section .section-kicker{font-size:9px;letter-spacing:1.35px;margin-bottom:14px}
+  .program-section .section-heading h2{font-size:clamp(28px,7.3vw,36px);line-height:1.18;letter-spacing:-.9px}
+  .program-section .section-heading p{font-size:14px;line-height:1.7}
+}
