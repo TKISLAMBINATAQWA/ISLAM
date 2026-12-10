@@ -134,20 +134,20 @@
       </div>
     </section>
 
-<!-- Pemutar musik sekolah: panel tetap, tidak bergerak dan tidak menutupi konten -->
-<section class="tk-music-section" aria-label="Musik sekolah">
+<!-- Pemutar puisi sekolah: panel tetap, tidak bergerak dan tidak menutupi konten -->
+<section class="tk-music-section" aria-label="Puisi sekolah">
   <div class="tk-music-card" id="tkMusicPlayer">
     <div class="tk-music-art" aria-hidden="true">
       <img src="logo.png" alt="" width="44" height="44">
       <span class="tk-music-note">♫</span>
     </div>
     <div class="tk-music-info">
-      <span class="tk-music-eyebrow">SUASANA SEKOLAH</span>
-      <strong class="tk-title">Musik TK ISLAM BINA TAQWA</strong>
+      <span class="tk-music-eyebrow">PUISI SEKOLAH</span>
+      <strong class="tk-title">Puisi TK ISLAM BINA TAQWA</strong>
       <span class="tk-subtitle">Tumbuh Ceria • Berakhlak Mulia</span>
-      <span class="tk-status" id="tkMusicStatus" role="status" aria-live="polite">Sentuh putar untuk mendengarkan musik.</span>
+      <span class="tk-status" id="tkMusicStatus" role="status" aria-live="polite">Sentuh putar untuk mendengarkan puisi.</span>
     </div>
-    <button type="button" class="tk-music-toggle" id="tkMusicToggle" aria-label="Putar musik sekolah" aria-pressed="false">
+    <button type="button" class="tk-music-toggle" id="tkMusicToggle" aria-label="Putar puisi sekolah" aria-pressed="false">
       <svg class="tk-play-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2a1 1 0 0 1-1.6-.9V5.8Z" fill="currentColor"/></svg>
       <svg class="tk-pause-icon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
       <span class="tk-toggle-label">Putar</span>
@@ -170,7 +170,7 @@
       try {
         await audio.play();
       } catch (error) {
-        status.textContent = "Musik belum dapat diputar. Periksa file mp.mp3.";
+        status.textContent = "Puisi belum dapat diputar. Periksa file audio puisi.";
       }
     } else {
       audio.pause();
@@ -178,18 +178,18 @@
   });
   audio.addEventListener("playing", () => {
     button.setAttribute("aria-pressed", "true");
-    button.setAttribute("aria-label", "Jeda musik sekolah");
+    button.setAttribute("aria-label", "Jeda puisi sekolah");
     label.textContent = "Jeda";
-    status.textContent = "Musik sedang dimainkan";
+    status.textContent = "Puisi sedang diputar";
   });
   audio.addEventListener("pause", () => {
     button.setAttribute("aria-pressed", "false");
     button.setAttribute("aria-label", "Putar musik sekolah");
     label.textContent = "Putar";
-    status.textContent = "Musik dijeda";
+    status.textContent = "Puisi dijeda";
   });
   audio.addEventListener("error", () => {
-    status.textContent = "File musik tidak ditemukan. Periksa mp.mp3.";
+    status.textContent = "File audio puisi tidak ditemukan. Periksa file audio puisi.";
   });
 })();
 </script>
