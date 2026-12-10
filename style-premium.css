@@ -1915,3 +1915,25 @@ main#main-content{padding:10px 10px 28px!important}
 .social-section{border-radius:17px!important;padding:15px!important}.footer{margin-top:16px!important;border-radius:22px 22px 0 0!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* SKY + GARDEN PALETTE — gentle banner-matched colors, layout unchanged */
+:root{--p-forest:#246b49;--p-leaf:#4d9b67;--p-leaf-light:#edf7ed;--p-cream:#fbfdf9;--p-ink:#294f3c;--p-muted:#718b7d;--p-line:#dcebe2}
+body{background:linear-gradient(180deg,#f2f9ff 0%,#fbfdf9 340px,#f8fbf4 100%);color:#294f3c}
+.top-strip{background:linear-gradient(100deg,#e5f4ff 0%,#f4fbff 48%,#eaf7e9 100%)!important;color:#38634d!important;border-bottom:1px solid #d8eaf0!important}
+.site-header{position:relative;isolation:isolate;background:radial-gradient(ellipse 95px 28px at 18% 18%,rgba(255,255,255,.95) 0 55%,transparent 72%),radial-gradient(ellipse 115px 34px at 78% 8%,rgba(255,255,255,.82) 0 52%,transparent 73%),linear-gradient(110deg,#eaf7ff 0%,#f9fdff 47%,#eef8ec 100%)!important;border-bottom:1px solid #d7e9df!important;box-shadow:0 7px 24px rgba(48,104,83,.09)!important}
+.site-header .brand-name strong{color:#236b49!important}.site-header .brand-name small{color:#648b77!important}
+.menu-toggle{color:#236b49!important;border-color:#cfe5d7!important;background:linear-gradient(145deg,#fff,#eaf6ef)!important;box-shadow:0 4px 0 #d8e9dd!important}
+.nav-links>a:not(.nav-cta){color:#426f58!important}.nav-links>a:not(.nav-cta):hover{background:#eaf6ef!important;color:#205f40!important}
+.nav-cta{background:linear-gradient(135deg,#4b9b68,#26754d)!important}
+@media(max-width:700px){
+.top-strip{background:linear-gradient(100deg,#e5f4ff,#f5fbff 60%,#eaf7e9)!important}
+.site-header{padding-top:9px!important;padding-bottom:9px!important;background:radial-gradient(ellipse 72px 22px at 16% 18%,rgba(255,255,255,.98) 0 54%,transparent 73%),radial-gradient(ellipse 90px 25px at 82% 5%,rgba(255,255,255,.9) 0 52%,transparent 74%),linear-gradient(110deg,#eaf7ff 0%,#f9fdff 52%,#edf8ed 100%)!important}
+.nav-links{background:linear-gradient(160deg,#fff 0%,#f5fbff 58%,#f0f8ee 100%)!important;border-color:#d6e9df!important;box-shadow:0 15px 32px rgba(39,91,70,.15)!important}
+.app-bottom-nav{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(239,249,255,.97) 55%,rgba(241,249,237,.97))!important;border-color:#d5e8df!important;box-shadow:0 12px 34px rgba(43,91,72,.17),0 2px 8px rgba(43,91,72,.06)!important}
+.app-nav-item{color:#718b7d!important}.app-nav-item.is-active{color:#236b49!important;background:linear-gradient(145deg,#e9f6ed,#e6f4fb)!important}
+.app-install-button{color:#fff!important;background:linear-gradient(145deg,#4c9b68,#28764f)!important;box-shadow:0 3px 9px rgba(37,112,72,.2)!important}
+.app-install-button[hidden]{display:none!important}
+}
+.section-kicker{background:linear-gradient(120deg,#edf7ff,#eff8ed)!important;border-color:#dcebe2!important;color:#4d805f!important}
+.direction-block,.value-card,.program-card,.photo-room,.gallery-card,.contact-item,.enroll-card{border-color:#dcebe2!important}
+.footer{background:linear-gradient(115deg,#235d43,#3b8559)!important}
