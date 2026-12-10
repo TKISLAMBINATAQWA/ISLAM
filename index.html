@@ -24,32 +24,17 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
   
-<!-- AUTO DOMAIN IDENTIFICATION -->
-<script>
-(function () {
-    const domain = window.location.origin;
+<link rel="canonical" href="https://tkislambinataqwa123.vercel.app/">
 
-    const canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    canonical.href = domain + '/';
-    document.head.appendChild(canonical);
-
-    const ogUrl = document.createElement('meta');
-    ogUrl.setAttribute('property', 'og:url');
-    ogUrl.content = domain + '/';
-    document.head.appendChild(ogUrl);
-
-})();
-</script>
-
-   <!-- Pratinjau tautan WhatsApp dan media sosial -->
+  <!-- Pratinjau tautan WhatsApp dan media sosial -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TK Islam Bina Taqwa">
-  <meta property="og:title" content="TK Islam Bina Taqwa | Tumbuh Ceria">
+  <meta property="og:title" content="TK Islam Bina Taqwa | Tumbuh Ceria, Berakhlak Mulia">
   <meta property="og:description" content="Belajar, Bermain, Berakhlak Mulia. Tempat si kecil tumbuh dengan gembira, mengenal nilai-nilai Islam dan menciptakan kenangan indah setiap hari.">
   <meta property="og:image" content="https://tkislambinataqwa123.vercel.app/web.png">
   <meta property="og:image:alt" content="TK Islam Bina Taqwa - Tumbuh Ceria, Berakhlak Mulia">
-  <meta property="og:url" content="https://tkislambinataqwa123.vercel.app">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:url" content="https://tkislambinataqwa123.vercel.app/">
   <meta property="og:locale" content="id_ID">
 
   <!-- Twitter / X -->
@@ -57,6 +42,34 @@
   <meta name="twitter:title" content="TK Islam Bina Taqwa">
   <meta name="twitter:description" content="Belajar, Bermain, Berakhlak Mulia.">
   <meta name="twitter:image" content="https://tkislambinataqwa123.vercel.app/web.png">
+
+  <!-- Data terstruktur untuk membantu mesin pencari memahami sekolah -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "TK Islam Bina Taqwa",
+    "alternateName": "Taman Kanak-Kanak Islam Bina Taqwa",
+    "url": "https://tkislambinataqwa123.vercel.app/",
+    "logo": "https://tkislambinataqwa123.vercel.app/logo.png",
+    "image": "https://tkislambinataqwa123.vercel.app/web.png",
+    "description": "TK Islam Bina Taqwa adalah tempat anak-anak belajar, bermain, tumbuh ceria, mengenal nilai-nilai Islam, dan membangun akhlak mulia.",
+    "telephone": "+6281918224034",
+    "email": "paudislambinataqwa@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jln. Guru Mustamin No. 01, Otak Bangket",
+      "addressLocality": "Sikur",
+      "addressRegion": "Nusa Tenggara Barat",
+      "addressCountry": "ID"
+    },
+    "sameAs": [
+      "https://www.facebook.com/FatmaJurae/",
+      "https://www.instagram.com/tkislambinataqwa/",
+      "https://youtube.com/@tkislambinataqwa_2024"
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +118,8 @@
     </nav>
   </header>
 
-  <main>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <main id="main-content">
     <section class="hero hero-photo" aria-label="Selamat datang di TK Islam Bina Taqwa">
       <img class="hero-background" src="web.png" alt="Anak-anak TK Islam Bina Taqwa bersama guru di luar ruangan" fetchpriority="high">
       <div class="hero-shade"></div>
