@@ -2035,3 +2035,29 @@ body{
  .app-install-button,.app-install-button[hidden]{flex-basis:56px!important;width:56px!important;min-width:56px!important}
 }
 @media(min-width:701px){.app-bottom-nav{display:none!important}}
+
+
+/* WEB + APP HYBRID FINISH — clear school website identity, premium app polish */
+:root{color-scheme:light}
+html{background:#eaf7ff!important}
+body{background:linear-gradient(180deg,#edf8ff 0,#fbfdff 260px,#f5faf2 100%)!important}
+.top-strip{
+ background:linear-gradient(100deg,#dcefff 0%,#f5fbff 52%,#e6f4e5 100%)!important;
+ color:#315f4b!important;border-bottom:1px solid #d6e8e9!important;
+}
+.site-header{
+ background:linear-gradient(105deg,rgba(230,245,255,.98) 0%,rgba(251,254,255,.98) 52%,rgba(237,248,232,.98) 100%)!important;
+ border-bottom:1px solid #d6e7e1!important;
+ box-shadow:0 5px 22px rgba(39,83,70,.09)!important;
+}
+.site-header .brand-name{color:#254c39!important}
+.site-header .brand-name strong{color:#24734b!important}
+.site-header .brand-name small{color:#678675!important}
+.hero-welcome-banner{box-shadow:0 12px 30px rgba(41,91,67,.10)!important}
+@media(max-width:700px){
+ .top-strip{display:flex!important;min-height:27px!important;padding:5px 12px!important}
+ .top-strip>span:first-child{max-width:58%!important}
+ .site-header{min-height:68px!important;padding:8px 13px!important}
+ .brand-name strong{color:#24734b!important}
+ .app-bottom-nav{background:rgba(250,253,255,.97)!important;border-color:#d6e7e1!important}
+}
