@@ -12,7 +12,7 @@
   ],
   "orientation": "portrait-primary",
   "background_color": "#eff8ff",
-  "theme_color": "#eaf7ff",
+  "theme_color": "#f1f8f3",
   "icons": [
     {
       "src": "/icon-192.png",
