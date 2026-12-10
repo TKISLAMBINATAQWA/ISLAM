@@ -1860,3 +1860,58 @@ body{
   html{scroll-behavior:auto}
   .app-nav-item,.footer-nav a,:where(.contact-item,.social-links>a,.program-card,.value-card){transition:none!important}
 }
+
+/* APP EXPERIENCE V2 — unified screen layout */
+:root{--screen-bg:#f1f7f3;--screen-line:#e0ebe4;--screen-ink:#183f2c}
+html{background:var(--screen-bg)!important;scroll-padding-top:104px}
+body{min-height:100vh!important;background:radial-gradient(ellipse at 50% 0%,rgba(142,241,190,.13),transparent 34%),linear-gradient(180deg,#f3f8f5 0%,#f7faf8 45%,#eef5f1 100%)!important;color:var(--screen-ink)!important}
+.top-strip{min-height:32px!important;padding:5px clamp(14px,4vw,48px)!important;background:#103d2c!important;color:#c8f4dc!important;border-bottom:1px solid rgba(143,255,208,.16)!important}
+.top-strip .top-note{color:#9df0c4!important}.live-clock{color:#e8fff1!important}
+.site-header{position:sticky!important;top:0!important;z-index:100!important;width:100%!important;min-height:76px!important;padding:10px clamp(16px,4vw,52px)!important;background:rgba(250,254,251,.91)!important;border:0!important;border-bottom:1px solid rgba(210,231,218,.9)!important;box-shadow:0 8px 26px rgba(20,66,42,.065)!important;-webkit-backdrop-filter:blur(20px) saturate(1.25)!important;backdrop-filter:blur(20px) saturate(1.25)!important}
+.brand-mark{border-radius:17px!important;box-shadow:0 0 0 4px rgba(112,229,165,.10),0 5px 16px rgba(26,91,55,.10)!important}
+.brand-name{line-height:1.08!important}
+.nav-links>a:not(.nav-cta){border-radius:12px!important;padding:10px 12px!important}
+.nav-links>a.active:not(.nav-cta){background:#e9f7ee!important;box-shadow:inset 0 0 0 1px #d4efdf!important;color:#176b43!important}
+main#main-content{width:min(100%,1280px)!important;margin:0 auto!important;padding:clamp(12px,2.4vw,28px) clamp(10px,2vw,22px) 36px!important}
+.hero-welcome-banner{position:relative!important;width:100%!important;margin:0 auto!important;border:1px solid rgba(211,233,218,.95)!important;border-radius:clamp(18px,2.6vw,30px)!important;overflow:hidden!important;box-shadow:0 18px 42px rgba(21,77,47,.11),0 0 0 5px rgba(255,255,255,.62)!important}
+.hero-banner-actions{border:1px solid rgba(226,244,231,.85)!important;border-radius:18px!important;background:rgba(250,255,251,.88)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+.tk-music-section{width:min(100%,1080px)!important;margin:18px auto 0!important;padding:0!important}
+.tk-music-card{border:1px solid #dcece3!important;border-radius:20px!important;background:linear-gradient(115deg,#fff 0%,#f3fbf6 100%)!important;box-shadow:0 9px 25px rgba(23,83,50,.065),0 0 0 1px rgba(255,255,255,.9) inset!important}
+.welcome{width:min(100%,1160px)!important;margin:20px auto!important;padding:clamp(18px,3vw,34px)!important;border:1px solid var(--screen-line)!important;border-radius:26px!important;background:linear-gradient(145deg,#fff 0%,#fbfefc 100%)!important;box-shadow:0 12px 34px rgba(24,73,46,.065),inset 0 1px 0 #fff!important}
+.welcome .section-heading{padding-bottom:18px!important;border-bottom:1px solid #e8f0ea!important}
+.school-direction .direction-block{border:1px solid #e2ece5!important;border-radius:19px!important;box-shadow:0 5px 18px rgba(26,76,48,.045)!important}
+.value-grid{gap:13px!important}.value-card{border:1px solid #e3ede6!important;border-radius:18px!important;box-shadow:0 6px 20px rgba(25,75,47,.05)!important}
+.school-app-hub{width:min(100%,1160px)!important;margin:22px auto!important;padding:clamp(9px,1.5vw,16px)!important;border:1px solid #dce9e0!important;border-radius:28px!important;background:linear-gradient(145deg,#f8fcf9 0%,#eef6f1 100%)!important;box-shadow:0 16px 38px rgba(21,73,46,.075),inset 0 1px 0 #fff!important}
+.school-app-hub .organization-section,.school-app-hub .daily-section,.school-app-hub .gallery-section{padding:clamp(10px,1.6vw,18px)!important}
+.school-app-hub .organization-section+.daily-section,.school-app-hub .daily-section+.gallery-section{border-top:1px solid #dfeae3!important}
+.school-app-hub .org-disclosure,.school-app-hub .daily-disclosure,.school-app-hub .moments-disclosure{border-color:#dfeae4!important;border-radius:18px!important;background:#fff!important;box-shadow:0 7px 22px rgba(24,74,46,.055)!important}
+.school-app-hub .app-category-heading{min-height:116px!important}
+.program-section{margin:22px auto!important;padding:0!important;background:transparent!important}
+.program-section>.section-wrap{width:100%!important;border:1px solid var(--screen-line)!important;border-radius:27px!important;background:linear-gradient(145deg,#fff,#fafffb)!important;box-shadow:0 13px 36px rgba(24,73,46,.065)!important}
+.program-section .program-card{border:1px solid #e2ece5!important;background:linear-gradient(145deg,#fff,#fbfefc)!important;box-shadow:0 6px 18px rgba(24,73,46,.05)!important}
+.enroll-section{width:100%!important;margin:22px auto!important}.enroll-card{border:1px solid #dcebe1!important;border-radius:26px!important;box-shadow:0 14px 34px rgba(25,78,48,.07)!important}
+.contact-section{width:100%!important;margin:22px auto!important;padding:clamp(18px,3vw,34px)!important;border:1px solid var(--screen-line)!important;border-radius:27px!important;background:linear-gradient(145deg,#fff 0%,#f8fcf9 100%)!important;box-shadow:0 13px 36px rgba(24,73,46,.065)!important}
+.contact-grid{gap:12px!important}.contact-item{border:1px solid #e1ece5!important;border-radius:18px!important;background:#fff!important;box-shadow:0 5px 16px rgba(24,73,46,.045)!important}
+.social-section{border:1px solid #e0ebe4!important;border-radius:21px!important;background:linear-gradient(135deg,#f4fbf6,#fff)!important;box-shadow:0 7px 20px rgba(24,73,46,.045)!important}
+.social-links>a{border:1px solid #e2ece6!important;border-radius:16px!important;background:#fff!important}
+.footer{margin-top:26px!important;border-radius:28px 28px 0 0!important}.app-bottom-nav{z-index:120!important}
+@media(min-width:1000px){main#main-content{padding-top:26px!important}.hero-welcome-banner{max-width:100%!important}.welcome,.program-section>.section-wrap,.contact-section{padding:34px!important}}
+@media(max-width:700px){
+.top-strip{display:none!important}.site-header{min-height:66px!important;padding:8px 13px!important}
+.brand-mark{width:43px!important;height:43px!important;border-radius:13px!important}.brand-mark img{width:39px!important;height:39px!important;object-fit:contain!important}
+.brand-name .brand-name-top{font-size:10px!important}.brand-name strong{font-size:15px!important}.brand-name small{font-size:9px!important}
+main#main-content{padding:10px 10px 28px!important}
+.hero-welcome-banner{border-radius:18px!important;box-shadow:0 10px 25px rgba(21,77,47,.10),0 0 0 3px rgba(255,255,255,.7)!important}
+.hero-banner-actions{gap:7px!important;padding:8px!important;border-radius:15px!important}.hero-banner-actions .button{min-height:39px!important;padding:8px 10px!important;border-radius:11px!important;font-size:10px!important}
+.tk-music-section{margin-top:12px!important}.tk-music-card{border-radius:16px!important}
+.welcome{margin:13px auto!important;padding:17px 13px!important;border-radius:20px!important}
+.school-app-hub{width:100%!important;margin:14px auto!important;padding:7px!important;border-radius:21px!important}
+.school-app-hub .organization-section,.school-app-hub .daily-section,.school-app-hub .gallery-section{padding:8px 7px!important}
+.school-app-hub .app-category-heading{min-height:100px!important}
+.program-section{margin:14px auto!important}.program-section>.section-wrap{width:100%!important;padding:18px 12px!important;border-radius:20px!important}
+.enroll-section{margin:14px auto!important}.enroll-card{border-radius:20px!important}
+.contact-section{margin:14px auto!important;padding:18px 13px!important;border-radius:20px!important}
+.contact-grid{gap:9px!important}.contact-item{border-radius:15px!important}
+.social-section{border-radius:17px!important;padding:15px!important}.footer{margin-top:16px!important;border-radius:22px 22px 0 0!important}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
