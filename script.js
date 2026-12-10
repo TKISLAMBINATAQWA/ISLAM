@@ -35,13 +35,30 @@ document.getElementById('year').textContent = new Date().getFullYear();
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
-    hour12: false
+    hour12: true
+  });
+  const hourFormatter = new Intl.DateTimeFormat('id-ID', {
+    timeZone: 'Asia/Makassar',
+    hour: '2-digit',
+    hourCycle: 'h23'
   });
 
   const updateSchoolClock = () => {
     const now = new Date();
+    const hour = Number(hourFormatter.format(now));
+    const timeParts = timeFormatter.formatToParts(now);
+    const clockTime = timeParts
+      .filter((part) => part.type === 'hour' || part.type === 'minute' || part.type === 'second')
+      .map((part) => part.value)
+      .join('.');
+    const period = hour < 4 ? 'dini hari'
+      : hour < 11 ? 'pagi'
+      : hour < 15 ? 'siang'
+      : hour < 18 ? 'sore'
+      : 'malam';
+
     dateElement.textContent = dateFormatter.format(now);
-    timeElement.textContent = timeFormatter.format(now);
+    timeElement.textContent = clockTime + ' ' + period;
   };
 
   updateSchoolClock();
