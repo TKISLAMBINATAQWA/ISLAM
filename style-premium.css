@@ -2229,3 +2229,83 @@ h1,h2,h3,h4,.section-heading h2,.brand-name strong{text-wrap:balance}
  .value-card,.program-card,.org-person-card,.gallery-card,.contact-item{box-shadow:0 5px 16px rgba(20,65,43,.065)!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* PREMIUM SAGE APP PALETTE — content surfaces, cards and section rhythm */
+:root{
+ --app-canvas:#eaf4ec;
+ --app-surface:#f4faf5;
+ --app-mint:#dcefe2;
+ --app-blue:#e8f1f7;
+ --app-cream:#f5f0e4;
+ --app-ink:#203d2d;
+ --app-muted:#607568;
+ --app-border:rgba(42,105,68,.13);
+ --app-elevation:0 8px 24px rgba(27,75,47,.075);
+}
+html,body{background:var(--app-canvas)!important;color:var(--app-ink)!important}
+body{background-image:linear-gradient(180deg,#edf6ef 0%,#e8f2ea 48%,#edf5f2 100%)!important}
+main#main-content{background:transparent!important}
+.welcome{
+ background:linear-gradient(145deg,#f3faf4 0%,#e3f1e7 100%)!important;
+ border:1px solid rgba(67,133,87,.13)!important;
+}
+.organization-section{
+ background:linear-gradient(180deg,#eaf4ec 0%,#e2efe5 100%)!important;
+}
+.daily-section{
+ background:linear-gradient(145deg,#e8f1f7 0%,#edf5f8 100%)!important;
+}
+.gallery-section{
+ background:linear-gradient(180deg,#f1f7f1 0%,#e5f0e7 100%)!important;
+}
+.program-section{
+ background:linear-gradient(145deg,#e5f1e8 0%,#edf5ef 100%)!important;
+}
+.contact-section{
+ background:linear-gradient(145deg,#f5f0e4 0%,#f0f4e9 100%)!important;
+ border:1px solid rgba(132,117,77,.12)!important;
+}
+.value-card,.program-card,.org-person-card,.gallery-card,.contact-item,.direction-block{
+ background:rgba(249,253,249,.88)!important;
+ border:1px solid var(--app-border)!important;
+ box-shadow:var(--app-elevation)!important;
+}
+.value-card:nth-child(3n),.org-person-card:nth-child(3n){
+ background:linear-gradient(145deg,#f5faf5,#eaf4ec)!important;
+}
+.program-card:nth-child(2n),.contact-item:nth-child(2n){
+ background:linear-gradient(145deg,#f5f9fc,#e8f1f7)!important;
+}
+.section-heading h2,.org-person-info h3,.program-card h3,.value-card h3,.gallery-card h3{
+ color:#174b33!important;
+}
+.section-heading p,.program-card p,.value-card p,.org-person-info p{
+ color:var(--app-muted)!important;
+}
+.section-kicker{
+ background:rgba(220,239,226,.82)!important;
+ color:#286344!important;
+ border:1px solid rgba(57,128,81,.13)!important;
+}
+.button-primary,.button-enroll,.nav-cta{
+ background:linear-gradient(135deg,#398d5d 0%,#145b39 100%)!important;
+ box-shadow:0 5px 0 rgba(18,65,45,.18),0 9px 22px rgba(40,118,79,.2),0 0 16px rgba(86,174,117,.13)!important;
+}
+.social-section{
+ background:linear-gradient(145deg,#e2efe5,#eaf3ec)!important;
+ border:1px solid var(--app-border)!important;
+ border-radius:20px!important;
+}
+@media(max-width:700px){
+ body{background:#eaf4ec!important}
+ .welcome,.organization-section,.daily-section,.gallery-section,.program-section,.contact-section{
+  border-radius:20px!important;
+ }
+ .value-card,.program-card,.org-person-card,.gallery-card,.contact-item{
+  background:rgba(249,253,249,.94)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .value-card,.program-card,.org-person-card,.gallery-card,.contact-item{transition:none!important}
+}
