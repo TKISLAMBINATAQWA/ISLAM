@@ -1294,3 +1294,36 @@ body{background:linear-gradient(180deg,#f8fcf5 0%,#fffdf8 55%,#f6fbf3 100%)}
   .daily-section .org-disclosure-toggle,
   .gallery-section .org-disclosure-toggle{min-height:70px!important;padding:12px!important;gap:10px!important}
 }
+
+
+/* Friendly school mascot beside the organization heading */
+.organization-section .section-heading{
+  position:relative!important;
+  min-height:150px!important;
+  padding-right:clamp(125px,22vw,220px)!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;
+}
+.organization-section .school-kids-mascot{
+  position:absolute!important;right:4px!important;top:50%!important;
+  transform:translateY(-50%)!important;
+  display:block!important;width:clamp(120px,20vw,205px)!important;
+  height:auto!important;max-height:155px!important;object-fit:contain!important;
+  filter:drop-shadow(0 8px 12px rgba(37,89,52,.10))!important;
+}
+.photo-room-icon{
+  display:grid!important;place-items:center!important;
+  width:52px!important;height:52px!important;flex:0 0 52px!important;
+  border-radius:16px!important;background:#edf5e9!important;color:#398451!important;
+}
+.photo-room-icon svg{display:block!important;width:34px!important;height:34px!important}
+@media(max-width:600px){
+  .organization-section .section-heading{
+    min-height:112px!important;padding-right:104px!important;
+  }
+  .organization-section .school-kids-mascot{
+    right:0!important;width:112px!important;max-height:105px!important;
+  }
+  .photo-room-icon{width:46px!important;height:46px!important;flex-basis:46px!important}
+  .photo-room-icon svg{width:30px!important;height:30px!important}
+}
