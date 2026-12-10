@@ -1951,3 +1951,87 @@ body{background:linear-gradient(180deg,#f2f9ff 0%,#fbfdf9 340px,#f8fbf4 100%);co
   .app-bottom-nav{gap:3px!important;padding:8px 6px!important}
   .app-nav-item{flex:1 1 0!important;min-width:0!important}
 }
+
+
+/* SKY GARDEN APP — FINAL COLOR SYSTEM, HEADER + INSTALL DOCK */
+:root{
+  --sky-0:#f7fcff;--sky-1:#eaf6ff;--sky-2:#d9edff;
+  --leaf-0:#f1f9ee;--leaf-1:#dcefdc;--leaf-2:#8fbd91;
+  --green-700:#286b49;--green-800:#1e573c;--green-900:#17452f;
+  --ink-900:#244635;--ink-600:#637f6d;--line-soft:#dcebe2;
+}
+html{background:var(--sky-0)!important}
+body{
+ background:
+  radial-gradient(ellipse 230px 54px at 8% 0%,rgba(255,255,255,.94),transparent 75%),
+  radial-gradient(ellipse 260px 64px at 92% 3%,rgba(255,255,255,.88),transparent 74%),
+  linear-gradient(180deg,#eff8ff 0%,#fbfdfb 300px,#f4f9f1 100%)!important;
+ color:var(--ink-900)!important;
+}
+.site-header{
+ position:sticky!important;top:0!important;isolation:isolate!important;overflow:visible!important;
+ background:
+  radial-gradient(ellipse 82px 25px at 15% 13%,rgba(255,255,255,.98) 0 52%,transparent 74%),
+  radial-gradient(ellipse 112px 31px at 82% 5%,rgba(255,255,255,.92) 0 50%,transparent 74%),
+  linear-gradient(112deg,#e5f3ff 0%,#f8fcff 48%,#eef7e9 100%)!important;
+ border-bottom:1px solid #d7e7e4!important;
+ box-shadow:0 7px 24px rgba(49,91,87,.10)!important;
+}
+.site-header:after{
+ content:"";position:absolute;z-index:-1;left:0;right:0;bottom:-1px;height:2px;
+ background:linear-gradient(90deg,#b9def4,#d6ead7 50%,#b9def4);
+}
+.site-header .brand-name-top{color:#6486a0!important}
+.site-header .brand-name strong{color:#236b49!important}
+.site-header .brand-name small{color:#678875!important}
+.brand-mark{background:linear-gradient(145deg,#fff,#e5f3ff)!important;border:1px solid #d4e7ed!important}
+.menu-toggle{
+ color:#286b49!important;background:linear-gradient(145deg,#fff,#eaf5ed)!important;
+ border:1px solid #cfe2d6!important;box-shadow:0 3px 0 #d5e7da!important;
+}
+.nav-links{
+ background:linear-gradient(155deg,#fff 0%,#f2f9ff 58%,#f1f8ed 100%)!important;
+ border-color:#d6e8e2!important;
+}
+.nav-links>a:not(.nav-cta){color:#476f59!important}
+.nav-links>a.active:not(.nav-cta){background:#e6f3e9!important;color:#205f40!important}
+.nav-cta,.button-primary,.button-enroll{
+ background:linear-gradient(135deg,#55a875,#286d49)!important;
+ box-shadow:0 5px 0 #205c3d,0 9px 18px rgba(39,111,72,.16)!important;
+}
+.section-kicker{color:#397d58!important;background:linear-gradient(110deg,#eaf5ff,#eff8ed)!important;border:1px solid #d9e9df!important}
+.section-heading h2 span,.daily-copy h2 span,.enroll-content h2 span{color:#39845a!important}
+.welcome,.contact-section,.program-section>.section-wrap,.school-app-hub{
+ border-color:#dceae2!important;
+}
+.app-bottom-nav{
+ background:linear-gradient(120deg,rgba(255,255,255,.98),rgba(239,248,255,.98) 52%,rgba(241,249,237,.98))!important;
+ border:1px solid #d5e7df!important;
+ box-shadow:0 13px 34px rgba(35,83,62,.17),0 2px 8px rgba(35,83,62,.06)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.2)!important;
+ backdrop-filter:blur(18px) saturate(1.2)!important;
+}
+.app-nav-item{color:#708778!important}
+.app-nav-item.is-active{
+ color:#236b49!important;background:linear-gradient(145deg,#e5f3e8,#e5f3ff)!important;
+ box-shadow:inset 0 0 0 1px #d4e8da!important;
+}
+.app-nav-item.is-active:before{background:#4a9a69!important}
+.app-install-button,.app-install-button[hidden]{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex:0 0 58px!important;width:58px!important;min-width:58px!important;
+ min-height:56px!important;align-items:center!important;justify-content:center!important;
+ flex-direction:column!important;gap:4px!important;padding:6px 3px!important;
+ color:#fff!important;background:linear-gradient(145deg,#58a975,#246b49)!important;
+ border:1px solid rgba(255,255,255,.85)!important;border-radius:15px!important;
+ box-shadow:0 4px 12px rgba(35,105,67,.22),inset 0 1px 0 rgba(255,255,255,.22)!important;
+ font:900 9px/1.1 'Nunito',sans-serif!important;
+}
+.app-install-button svg{width:21px!important;height:21px!important;stroke:currentColor!important}
+@media(max-width:700px){
+ .site-header{min-height:66px!important;padding:8px 13px!important}
+ .app-bottom-nav{display:flex!important;visibility:visible!important;opacity:1!important;gap:3px!important;padding:8px 6px!important}
+ .app-nav-item{flex:1 1 0!important;min-width:0!important}
+ .app-install-button,.app-install-button[hidden]{flex-basis:56px!important;width:56px!important;min-width:56px!important}
+}
+@media(min-width:701px){.app-bottom-nav{display:none!important}}
