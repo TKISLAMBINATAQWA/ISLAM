@@ -2112,3 +2112,96 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .footer{border-radius:22px 22px 0 0!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* STRONG GREEN IDENTITY — visible site-wide finish */
+body{
+  background:#f1f8f3!important;
+  color:#214b34!important;
+}
+.site-header{
+  background:#f8fcf9!important;
+  border-bottom:1px solid #cfe4d5!important;
+}
+.top-strip{
+  background:#123f2c!important;
+  color:#e4f5e8!important;
+}
+main#main-content{
+  background:transparent!important;
+}
+.welcome,
+.program-section>.section-wrap,
+.contact-section,
+.tk-music-card{
+  background:#ffffff!important;
+  border:1px solid #d5e8da!important;
+  box-shadow:0 12px 30px rgba(19,75,43,.09)!important;
+}
+.school-app-hub{
+  background:linear-gradient(145deg,#e1f1e5 0%,#f2f8f3 52%,#dceee1 100%)!important;
+  border:1px solid #c9e2d0!important;
+}
+.school-app-hub .org-disclosure,
+.school-app-hub .daily-disclosure,
+.school-app-hub .moments-disclosure{
+  background:#fff!important;
+  border:1px solid #cfe4d5!important;
+}
+.app-category-heading{
+  background:linear-gradient(120deg,#d9eddf 0%,#f4faf5 58%,#cde6d4 100%)!important;
+  border:1px solid #c6e0cd!important;
+}
+.app-category-heading h2,.app-category-heading h3,
+.section-heading h2,.welcome .section-heading h2{
+  color:#174d35!important;
+}
+.school-direction .direction-block{
+  border:1px solid #d0e5d6!important;
+  background:linear-gradient(145deg,#ffffff,#f0f8f2)!important;
+}
+.school-direction .vision-block{
+  background:linear-gradient(145deg,#e4f3e7,#f8fcf8)!important;
+}
+.school-direction .mission-block{
+  background:linear-gradient(145deg,#eaf5ed,#ffffff)!important;
+}
+.school-direction .goals-block{
+  background:linear-gradient(145deg,#eef6e9,#ffffff)!important;
+}
+.value-card,.program-card,.contact-item,.social-links>a{
+  background:#fff!important;
+  border:1px solid #d5e8da!important;
+}
+.direction-icon.mascot-icon,.value-icon.mascot-value,
+.program-card .program-emoji.mascot-program{
+  background:linear-gradient(145deg,#dff0e4,#f2f9f4)!important;
+  border:1px solid #cfe5d5!important;
+}
+.button-primary,.nav-links .nav-cta,
+.enroll-content .button,.enroll-content .button-primary{
+  background:linear-gradient(135deg,#32965c 0%,#176b43 100%)!important;
+  color:#fff!important;
+  border:1px solid #176b43!important;
+}
+.footer{
+  background:linear-gradient(120deg,#103d2c 0%,#174d35 52%,#28764a 100%)!important;
+  border-top:4px solid #9acda5!important;
+}
+.footer,.footer p,.footer a,.footer h2,.footer h3{
+  color:#f2fff5!important;
+}
+.app-bottom-nav{
+  background:rgba(248,253,249,.98)!important;
+  border:1px solid #cfe4d5!important;
+}
+.app-bottom-nav a.active{
+  color:#145b39!important;
+  background:#e1f1e5!important;
+}
+@media(max-width:700px){
+  body{background:#f2f8f3!important}
+  .welcome,.contact-section,.program-section>.section-wrap{
+    background:#fff!important;
+  }
+}
