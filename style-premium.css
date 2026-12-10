@@ -2205,3 +2205,150 @@ main#main-content{
     background:#fff!important;
   }
 }
+
+
+/* BINA TAQWA — FOREST GREEN APP SURFACES */
+:root{
+ --bt-forest:#103d2c;
+ --bt-forest-2:#174d35;
+ --bt-green:#267449;
+ --bt-leaf:#3b9860;
+ --bt-mint:#e7f4e9;
+ --bt-pale:#f3faf4;
+ --bt-line:#bcd9c4;
+}
+html{background:#103d2c!important}
+body{
+ background:linear-gradient(180deg,#103d2c 0%,#174d35 24%,#1d603f 62%,#103d2c 100%)!important;
+ color:#f4fff6!important;
+}
+.top-strip{
+ background:#0b3022!important;color:#e8f7eb!important;
+ border-bottom:1px solid rgba(198,231,205,.18)!important;
+}
+.site-header{
+ background:linear-gradient(110deg,#103d2c,#174d35 62%,#216b43)!important;
+ color:#fff!important;border-bottom:1px solid rgba(210,240,216,.2)!important;
+ box-shadow:0 12px 30px rgba(4,31,19,.2)!important;
+}
+.site-header .brand-name,.site-header .brand-name strong,
+.site-header .brand-name-top,.site-header .brand-name small,
+.site-header .nav-links a{color:#f4fff6!important}
+.site-header .nav-links a.active,
+.site-header .nav-links a:hover{background:rgba(222,247,228,.16)!important;color:#fff!important}
+.site-header .menu-toggle{color:#fff!important;border-color:rgba(230,250,234,.3)!important}
+#main-content{background:transparent!important}
+.tk-music-section,.welcome,.program-section,.enroll-section,.contact-section{
+ background:linear-gradient(135deg,#103d2c 0%,#174d35 58%,#216b43 100%)!important;
+ color:#f5fff6!important;
+ border:1px solid rgba(210,240,216,.18)!important;
+ border-radius:28px!important;
+ box-shadow:0 18px 42px rgba(3,28,16,.22)!important;
+}
+.tk-music-section{padding:24px!important}
+.tk-music-card{
+ background:linear-gradient(135deg,#e7f4e9,#f7fcf8)!important;
+ color:#174d35!important;border:1px solid #c5dfcc!important;
+ box-shadow:0 14px 34px rgba(3,28,16,.2)!important;
+}
+.welcome .section-heading h2,.program-section .section-heading h2,
+.enroll-section .section-heading h2,.contact-section .section-heading h2,
+.welcome .section-heading p,.program-section .section-heading p,
+.enroll-section .section-heading p,.contact-section .section-heading p{
+ color:#f5fff6!important;
+}
+.welcome .section-kicker,.program-section .section-kicker,
+.enroll-section .section-kicker,.contact-section .section-kicker{
+ background:rgba(225,247,230,.13)!important;color:#d9f3df!important;
+ border:1px solid rgba(221,246,227,.2)!important;
+}
+.school-direction .direction-block,.value-card,.program-card,
+.contact-item,.social-links>a,.enroll-card{
+ background:linear-gradient(145deg,#f5fbf6 0%,#e4f2e7 100%)!important;
+ color:#214b34!important;border:1px solid #c4dfcb!important;
+ box-shadow:0 10px 24px rgba(4,37,20,.16)!important;
+}
+.school-direction .direction-block h3,.value-card h3,.program-card h3,
+.contact-item b,.contact-item strong,.social-links b,.enroll-card h3{
+ color:#174d35!important;
+}
+.school-direction .direction-block p,.value-card p,.program-card p,
+.contact-item p,.social-links small,.enroll-card p{
+ color:#466b53!important;
+}
+.school-app-hub{
+ background:linear-gradient(145deg,#103d2c 0%,#174d35 48%,#226b43 100%)!important;
+ border:1px solid rgba(211,240,217,.2)!important;
+ border-radius:30px!important;padding:clamp(16px,3vw,34px)!important;
+ box-shadow:0 20px 46px rgba(3,28,16,.24)!important;
+}
+.organization-section,.daily-section,.gallery-section{
+ background:transparent!important;color:#f4fff6!important;
+}
+.app-category-heading{
+ background:linear-gradient(125deg,#dff0e3 0%,#f4faf5 58%,#cde6d4 100%)!important;
+ border:1px solid #c0ddc8!important;
+ box-shadow:0 12px 28px rgba(3,30,17,.2)!important;
+}
+.app-category-heading h2,.app-category-heading h2 span,
+.app-category-heading p{color:#174d35!important}
+.app-category-heading .section-kicker,
+.app-category-heading .category-kicker{
+ color:#267449!important;background:#e4f2e7!important;
+}
+.org-disclosure,.daily-disclosure,.moments-disclosure{
+ background:linear-gradient(145deg,#f5fbf6,#e4f2e7)!important;
+ color:#174d35!important;border:1px solid #c3dfca!important;
+ box-shadow:0 12px 28px rgba(3,30,17,.18)!important;
+}
+.org-disclosure summary,.daily-disclosure summary,.moments-disclosure summary{
+ color:#174d35!important;
+}
+.program-section>.section-wrap{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.program-card .program-number{color:#267449!important}
+.direction-icon.mascot-icon,.value-icon.mascot-value,
+.program-card .program-emoji.mascot-program,
+.contact-icon{
+ background:linear-gradient(145deg,#d9efdf,#f5fbf6)!important;
+ border:1px solid #c2dfca!important;
+}
+.social-section{
+ background:rgba(231,244,233,.1)!important;
+ border:1px solid rgba(224,246,229,.2)!important;
+ border-radius:22px!important;color:#f5fff6!important;
+}
+.social-section h3,.social-section p{color:#f5fff6!important}
+.enroll-section .enroll-content h2,.enroll-section .enroll-content p{
+ color:#174d35!important;
+}
+.button-primary,.nav-links .nav-cta,.enroll-content .button,
+.enroll-content .button-primary{
+ background:linear-gradient(135deg,#3b9860,#176b43)!important;
+ color:#fff!important;border:1px solid #b6d9bf!important;
+ box-shadow:0 7px 18px rgba(5,45,24,.22)!important;
+}
+.button-soft,.button-enroll{
+ background:#e7f4e9!important;color:#174d35!important;
+ border:1px solid #c0ddc8!important;
+}
+.footer{
+ background:linear-gradient(120deg,#0b3022 0%,#103d2c 48%,#267449 100%)!important;
+}
+.app-bottom-nav{
+ background:rgba(246,252,247,.97)!important;
+ border:1px solid #c5dfcc!important;
+}
+.app-bottom-nav a{color:#315d40!important}
+.app-bottom-nav a.active{background:#dcefe1!important;color:#145b39!important}
+@media(max-width:700px){
+ body{background:linear-gradient(180deg,#103d2c,#174d35 60%,#103d2c)!important}
+ .tk-music-section,.welcome,.program-section,.enroll-section,.contact-section{
+  border-radius:20px!important;margin-left:10px!important;margin-right:10px!important;
+  padding:18px!important;
+ }
+ .school-app-hub{border-radius:22px!important;margin:12px 8px!important;padding:12px!important}
+ .app-category-heading{background:linear-gradient(125deg,#e4f2e7,#f7fcf8 65%,#d4ead9)!important}
+ .footer{border-radius:22px 22px 0 0!important}
+}
