@@ -698,3 +698,23 @@ body{padding-bottom:0}
   .footer-nav>span{padding:7px 4px 0;font-size:8px!important}
   .footer-bottom{margin-top:15px!important;padding-top:13px!important;font-size:9px!important;line-height:1.6}
 }
+
+
+/* CONTACT & SOCIAL — BRAND-ACCURATE SVG GLYPHS */
+.contact-item .whatsapp-icon svg{
+  width:29px!important;height:29px!important;
+  fill:currentColor!important;stroke:none!important;
+}
+.contact-item .whatsapp-icon svg path{fill:currentColor!important;stroke:none!important}
+.social-icon svg{fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
+.facebook-icon svg{fill:currentColor!important;stroke:none!important}
+.facebook-icon svg path{fill:currentColor!important;stroke:none!important}
+.instagram-icon svg{fill:none!important;stroke:currentColor!important;stroke-width:1.9!important}
+.instagram-icon svg .social-dot{fill:currentColor!important;stroke:none!important}
+.youtube-icon svg{fill:none!important;stroke:none!important}
+.youtube-icon svg .youtube-mark{fill:#e53935!important;stroke:none!important}
+.youtube-icon svg .social-play{fill:#fff!important;stroke:none!important}
+.whatsapp-icon{background:#d5ead9!important;color:#16834b!important}
+.facebook-icon{background:#dce8f8!important;color:#1877f2!important}
+.instagram-icon{background:#f4e0ed!important;color:#c13584!important}
+.youtube-icon{background:#f8dfdf!important;color:#e62117!important}
