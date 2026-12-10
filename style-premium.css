@@ -2352,3 +2352,329 @@ body{
  .app-category-heading{background:linear-gradient(125deg,#e4f2e7,#f7fcf8 65%,#d4ead9)!important}
  .footer{border-radius:22px 22px 0 0!important}
 }
+
+
+/* =========================================================
+   BINA TAQWA — FINAL FOREST GREEN DESIGN SYSTEM
+   Visual refinement only. Keeps original content and behavior.
+   ========================================================= */
+:root{
+  --bt-forest:#123f2d;
+  --bt-forest-deep:#0b3022;
+  --bt-forest-mid:#1c6240;
+  --bt-leaf:#348b56;
+  --bt-leaf-light:#dcefe1;
+  --bt-mint:#edf6ef;
+  --bt-paper:#fbfdfb;
+  --bt-white:#ffffff;
+  --bt-ink:#234b35;
+  --bt-muted:#617967;
+  --bt-border:#d2e5d7;
+  --bt-gold:#d6ad58;
+  --bt-elevation:0 16px 38px rgba(13,57,34,.10);
+}
+/* Canvas: a calm green frame rather than a flat, heavy green slab. */
+html{background:var(--bt-forest-deep)!important;scroll-behavior:smooth}
+body{
+  background:linear-gradient(180deg,#e7f1e9 0%,#f7faf7 34%,#eaf3ec 100%)!important;
+  color:var(--bt-ink)!important;
+  font-family:'Nunito',sans-serif!important;
+}
+#main-content{background:transparent!important}
+.top-strip{
+  background:var(--bt-forest-deep)!important;
+  color:#e7f4e9!important;
+  border-bottom:1px solid rgba(226,246,231,.14)!important;
+}
+.top-strip .live-clock,.top-strip .clock-time{color:#f3fff5!important}
+.site-header{
+  background:linear-gradient(105deg,#103b2a 0%,#174d35 62%,#226b45 100%)!important;
+  color:#f7fff8!important;
+  border-bottom:1px solid rgba(230,248,234,.18)!important;
+  box-shadow:0 10px 28px rgba(7,42,24,.19)!important;
+}
+.site-header .brand-name,.site-header .brand-name strong,
+.site-header .brand-name-top,.site-header .brand-name small,
+.site-header .nav-links a{color:#f4fff6!important}
+.site-header .brand-mark{background:#e5f3e8!important;transform:none!important}
+.site-header .nav-links a:not(.nav-cta){border-radius:12px;padding:10px 12px}
+.site-header .nav-links a.active:not(.nav-cta),
+.site-header .nav-links a:not(.nav-cta):hover{
+  color:#fff!important;background:rgba(235,250,238,.14)!important;
+}
+.site-header .nav-links .nav-cta{
+  background:linear-gradient(135deg,#62ad76,#2f8050)!important;
+  border:1px solid rgba(235,250,238,.28)!important;
+  color:#fff!important;box-shadow:0 7px 18px rgba(4,35,19,.2)!important;
+}
+.site-header .menu-toggle{
+  color:#fff!important;background:rgba(242,255,245,.12)!important;
+  border:1px solid rgba(242,255,245,.2)!important;
+}
+/* Keep the supplied hero artwork untouched; refine only its action tray. */
+.hero-welcome-banner{box-shadow:0 18px 42px rgba(13,57,34,.16)!important}
+.hero-banner-actions{
+  background:rgba(250,253,250,.96)!important;
+  border:1px solid rgba(207,229,213,.95)!important;
+  box-shadow:0 12px 30px rgba(11,48,34,.12)!important;
+  backdrop-filter:blur(12px);
+}
+.hero-banner-actions .button-primary{
+  background:linear-gradient(135deg,#348b56,#155b38)!important;
+  color:#fff!important;
+}
+.hero-banner-actions .button-soft,
+.hero-banner-actions .button-enroll{
+  background:#e9f4eb!important;color:#174d35!important;
+  border:1px solid #cfe4d4!important;
+}
+/* A consistent rounded app surface with comfortable breathing room. */
+.tk-music-section,.welcome,.program-section,.enroll-section,.contact-section{
+  border-radius:28px!important;
+  margin-top:clamp(18px,3vw,34px)!important;
+  margin-bottom:clamp(18px,3vw,34px)!important;
+}
+.tk-music-section{
+  background:linear-gradient(135deg,#123f2d,#1b6240)!important;
+  border:1px solid rgba(229,247,233,.16)!important;
+  box-shadow:var(--bt-elevation)!important;
+  padding:clamp(18px,3vw,30px)!important;
+}
+.tk-music-card{
+  background:linear-gradient(135deg,#fff 0%,#edf6ef 100%)!important;
+  border:1px solid var(--bt-border)!important;
+  color:var(--bt-ink)!important;
+  border-radius:22px!important;
+  box-shadow:0 12px 28px rgba(5,39,20,.14)!important;
+}
+/* Welcome + vision/mission/goals: bright and highly readable. */
+.welcome{
+  background:linear-gradient(145deg,#fff 0%,#f1f8f2 100%)!important;
+  border:1px solid var(--bt-border)!important;
+  box-shadow:var(--bt-elevation)!important;
+  padding:clamp(24px,4vw,54px)!important;
+}
+.welcome .section-heading h2{color:var(--bt-forest)!important}
+.welcome .section-heading p{color:var(--bt-muted)!important}
+.welcome .section-kicker,.program-section .section-kicker,
+.contact-section .section-kicker{
+  display:inline-flex!important;align-items:center!important;
+  background:#e5f2e8!important;color:#236a42!important;
+  border:1px solid #d0e5d5!important;border-radius:999px!important;
+  padding:8px 13px!important;letter-spacing:1.1px!important;
+}
+.school-direction .direction-block{
+  border:1px solid var(--bt-border)!important;
+  border-radius:22px!important;
+  box-shadow:0 10px 25px rgba(19,70,39,.07)!important;
+}
+.school-direction .vision-block{background:linear-gradient(145deg,#e8f4e9,#f8fcf8)!important}
+.school-direction .mission-block{background:linear-gradient(145deg,#edf5f0,#fff)!important}
+.school-direction .goals-block{background:linear-gradient(145deg,#f3f7e9,#fff)!important}
+.school-direction .direction-block h3{color:#174b32!important}
+.school-direction .direction-block p,
+.school-direction .direction-block li{color:#536e5b!important}
+.welcome .school-direction .direction-icon.mascot-icon{
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#dcefe1,#f5faf6)!important;
+  border:1px solid #cce2d2!important;
+  box-shadow:0 8px 18px rgba(25,82,45,.10)!important;
+}
+.value-card{
+  background:#fff!important;border:1px solid var(--bt-border)!important;
+  border-radius:22px!important;box-shadow:0 10px 25px rgba(19,70,39,.07)!important;
+}
+.value-card h3{color:#174b32!important}
+.value-card p{color:#617967!important}
+.value-icon.mascot-value{
+  background:linear-gradient(145deg,#e1f0e4,#f5faf6)!important;
+  border:1px solid #cfe4d4!important;border-radius:18px!important;
+}
+/* Organization, activities and gallery live inside one forest-green app hub. */
+.school-app-hub{
+  background:linear-gradient(145deg,#0f3928 0%,#164b33 52%,#1d6240 100%)!important;
+  border:1px solid rgba(222,245,228,.18)!important;
+  border-radius:30px!important;
+  padding:clamp(14px,2.7vw,34px)!important;
+  box-shadow:0 22px 50px rgba(8,43,24,.22)!important;
+}
+.organization-section,.daily-section,.gallery-section{
+  background:transparent!important;color:#f4fff6!important;
+}
+.app-category-heading{
+  background:linear-gradient(125deg,#e4f2e7 0%,#f8fcf8 64%,#d4ead9 100%)!important;
+  border:1px solid #c6dfcc!important;border-radius:23px!important;
+  box-shadow:0 12px 28px rgba(3,30,17,.16)!important;
+}
+.app-category-heading h2,.app-category-heading h2 span,
+.app-category-heading h3,.app-category-heading p{color:#174b32!important}
+.app-category-heading .section-kicker,
+.app-category-heading .category-kicker{
+  color:#276d44!important;background:#e4f2e7!important;
+}
+.app-category-heading .category-mascot{
+  filter:drop-shadow(0 7px 9px rgba(24,70,39,.15))!important;
+}
+.org-disclosure,.daily-disclosure,.moments-disclosure{
+  background:linear-gradient(145deg,#fff 0%,#edf6ef 100%)!important;
+  color:#174b32!important;border:1px solid #c9e1cf!important;
+  border-radius:22px!important;
+  box-shadow:0 12px 27px rgba(4,31,17,.16)!important;
+}
+.org-disclosure summary,.daily-disclosure summary,.moments-disclosure summary{
+  color:#174b32!important;
+}
+.org-disclosure summary:hover,.daily-disclosure summary:hover,
+.moments-disclosure summary:hover{background:#e7f3e9!important}
+.org-disclosure-panel{color:#254d35!important}
+.org-person-card{
+  background:#fff!important;border:1px solid #d5e7d9!important;
+  border-radius:18px!important;box-shadow:0 8px 20px rgba(17,63,34,.08)!important;
+}
+.org-person-info h3{color:#174b32!important}
+.org-person-info p{color:#627a68!important}
+/* Program cards: green section canvas, clean white cards, consistent photo treatment. */
+.program-section{
+  background:linear-gradient(145deg,#dceee1 0%,#eff7f0 48%,#e4f1e7 100%)!important;
+  border:1px solid #cfe3d4!important;
+  box-shadow:0 14px 34px rgba(16,65,35,.08)!important;
+  padding:clamp(22px,3vw,38px) 0!important;
+}
+.program-section>.section-wrap{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.program-section .section-heading h2{color:#174b32!important}
+.program-section .section-heading p{color:#5e7865!important}
+.program-card{
+  background:#fff!important;border:1px solid #cfe3d4!important;
+  border-radius:22px!important;overflow:hidden!important;
+  box-shadow:0 10px 25px rgba(19,70,39,.09)!important;
+  transition:transform .22s ease,box-shadow .22s ease!important;
+}
+.program-card h3{color:#174b32!important}
+.program-card p{color:#617967!important}
+.program-card .program-number{color:#2c8050!important}
+.program-card .program-emoji.mascot-program{
+  background:linear-gradient(145deg,#e1f0e4,#f5faf6)!important;
+  border:1px solid #cfe4d4!important;border-radius:18px!important;
+  box-shadow:0 8px 18px rgba(20,73,39,.12)!important;
+}
+@media(hover:hover){
+ .program-card:hover,.value-card:hover,.org-person-card:hover{
+  transform:translateY(-4px)!important;
+  box-shadow:0 17px 32px rgba(17,67,36,.13)!important;
+ }
+}
+/* Admissions: the strongest green feature card, not a random color island. */
+.enroll-section{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;
+}
+.enroll-card{
+  background:linear-gradient(120deg,#103b2a 0%,#174d35 55%,#27764a 100%)!important;
+  border:1px solid rgba(230,248,234,.22)!important;
+  border-radius:28px!important;
+  box-shadow:0 18px 42px rgba(8,47,26,.2)!important;
+  overflow:hidden!important;
+}
+.enroll-card .section-kicker{
+  background:rgba(235,249,238,.13)!important;
+  color:#dff4e4!important;border:1px solid rgba(235,249,238,.2)!important;
+}
+.enroll-content h2,.enroll-content h2 span,
+.enroll-content p{color:#f6fff7!important}
+.enroll-content .button-primary{
+  background:linear-gradient(135deg,#77bd88,#348653)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;
+  box-shadow:0 8px 20px rgba(3,33,17,.22)!important;
+}
+.enroll-illustration img{filter:drop-shadow(0 9px 12px rgba(4,35,18,.2))!important}
+/* Contact: dark-green section shell with bright, clear action cards. */
+.contact-section{
+  background:linear-gradient(145deg,#123f2d 0%,#174d35 58%,#216b43 100%)!important;
+  border:1px solid rgba(225,245,229,.18)!important;
+  box-shadow:0 18px 42px rgba(8,47,26,.18)!important;
+  padding:clamp(24px,4vw,52px)!important;
+}
+.contact-section .section-heading h2,
+.contact-section .section-heading h2 span,
+.contact-section .section-heading p{color:#f4fff6!important}
+.contact-section .section-kicker{
+  color:#e0f3e4!important;background:rgba(239,251,242,.12)!important;
+  border-color:rgba(239,251,242,.2)!important;
+}
+.contact-grid{gap:14px!important}
+.contact-item{
+  background:linear-gradient(145deg,#fff,#edf6ef)!important;
+  border:1px solid #cfe3d4!important;border-radius:18px!important;
+  box-shadow:0 9px 22px rgba(4,33,18,.13)!important;
+  color:#174b32!important;
+}
+.contact-item b,.contact-item strong{color:#174b32!important}
+.contact-item p{color:#5d7664!important}
+.contact-icon{
+  background:linear-gradient(145deg,#dcefe1,#f5faf6)!important;
+  border:1px solid #c8e0ce!important;border-radius:16px!important;
+}
+.social-section{
+  background:rgba(239,250,241,.10)!important;
+  border:1px solid rgba(230,248,234,.2)!important;
+  border-radius:22px!important;padding:22px!important;
+}
+.social-section h3,.social-section p{color:#f4fff6!important}
+.social-links>a{
+  background:#f7fbf8!important;border:1px solid #d2e6d7!important;
+  border-radius:17px!important;color:#174b32!important;
+  box-shadow:0 8px 20px rgba(4,33,18,.12)!important;
+}
+.social-links>a b{color:#174b32!important}
+.social-links>a small{color:#607967!important}
+/* Footer and mobile app navigation share the same forest identity. */
+.footer{
+  background:linear-gradient(120deg,#0b3022 0%,#103d2c 48%,#267449 100%)!important;
+  border-top:4px solid #a6d4ad!important;
+  box-shadow:0 -12px 32px rgba(9,46,26,.12)!important;
+}
+.footer-main>*,.footer-brand,.footer-nav{
+  border-color:rgba(231,247,234,.18)!important;
+}
+.footer,.footer p,.footer a,.footer h2,.footer h3,
+.footer b,.footer small,.footer span{color:#f2fff5!important}
+.footer a:hover{color:#c9efd1!important}
+.footer-nav a:before{color:#a6d4ad!important}
+.app-bottom-nav{
+  background:rgba(250,253,250,.97)!important;
+  border:1px solid #c8dfce!important;
+  box-shadow:0 12px 34px rgba(9,48,27,.2)!important;
+  backdrop-filter:blur(16px);
+}
+.app-bottom-nav a{color:#54715c!important}
+.app-bottom-nav a.active{
+  color:#145b39!important;background:#e3f1e6!important;
+  border-radius:14px!important;
+}
+.app-bottom-nav svg{stroke:currentColor!important}
+/* Consistent keyboard focus and reduced motion. */
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid #d6ad58!important;outline-offset:3px!important;
+}
+@media(max-width:700px){
+ body{background:linear-gradient(180deg,#e6f0e8 0%,#f7faf7 42%,#e8f2ea 100%)!important}
+ .site-header{min-height:70px!important}
+ .tk-music-section,.welcome,.program-section,.contact-section{
+  margin:14px 9px!important;border-radius:21px!important;
+ }
+ .welcome,.contact-section{padding:20px 16px!important}
+ .tk-music-section{padding:14px!important}
+ .school-app-hub{margin:14px 8px!important;padding:12px!important;border-radius:23px!important}
+ .app-category-heading{border-radius:18px!important}
+ .program-section{padding:22px 0!important}
+ .program-section>.section-wrap{padding:24px 16px!important}
+ .enroll-section{margin:16px 9px!important}
+ .enroll-card{border-radius:22px!important;padding:20px!important}
+ .social-section{padding:16px!important}
+ .footer{border-radius:22px 22px 0 0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
