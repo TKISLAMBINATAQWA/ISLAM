@@ -1195,3 +1195,102 @@ body{background:linear-gradient(180deg,#f8fcf5 0%,#fffdf8 55%,#f6fbf3 100%)}
   .welcome .value-card h3{margin:17px 4px 5px!important;font-size:14px!important}
   .welcome .value-card p{margin:0 4px!important;padding-bottom:5px!important;font-size:11px!important}
 }
+
+
+/* APP SECTION HIERARCHY — keep Organization, Activities and Memories visually independent */
+.organization-section .section-wrap,
+.daily-section .section-wrap,
+.gallery-section .section-wrap{
+  width:min(1120px,calc(100% - 40px))!important;
+  margin-inline:auto!important;
+}
+.organization-section .section-heading{
+  margin-bottom:18px!important;
+}
+.organization-section .org-disclosure,
+.daily-section .daily-disclosure,
+.gallery-section .moments-disclosure{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border:1px solid #e1ebe2!important;
+  border-radius:24px!important;
+  background:#fff!important;
+  box-shadow:0 12px 30px rgba(29,75,46,.075)!important;
+}
+.daily-section,.gallery-section{
+  position:relative!important;
+  padding-block:clamp(34px,5vw,62px)!important;
+}
+.daily-section{
+  background:linear-gradient(180deg,#f5faf4 0%,#edf6ed 100%)!important;
+}
+.gallery-section{
+  background:linear-gradient(180deg,#fff 0%,#f7f9f4 100%)!important;
+}
+.story-section-heading{
+  display:block!important;
+  max-width:760px!important;
+  margin:0 auto 18px!important;
+  text-align:left!important;
+}
+.story-section-heading .section-kicker{
+  display:inline-flex!important;
+  margin-bottom:10px!important;
+}
+.story-section-heading h2{
+  margin:0!important;
+  color:#214c32!important;
+  font-size:clamp(23px,3.3vw,34px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.6px!important;
+}
+.story-section-heading h2 span{
+  color:#368452!important;
+  background:none!important;
+  -webkit-text-fill-color:#368452!important;
+}
+.story-section-heading p{
+  max-width:650px!important;
+  margin:9px 0 0!important;
+  color:#6b7d70!important;
+  font-size:13px!important;
+  line-height:1.75!important;
+}
+.daily-section .org-disclosure-toggle,
+.gallery-section .org-disclosure-toggle{
+  min-height:76px!important;
+  padding:13px 18px!important;
+  background:#fff!important;
+}
+.daily-section .org-toggle-icon{background:#e8f5e8!important;color:#32834d!important}
+.gallery-section .org-toggle-icon{background:#edf1fb!important;color:#5575a8!important}
+.daily-section .org-toggle-copy strong,
+.gallery-section .org-toggle-copy strong{
+  color:#254c35!important;font-size:14px!important;
+}
+.daily-section .org-disclosure[open] .org-disclosure-toggle,
+.gallery-section .org-disclosure[open] .org-disclosure-toggle{
+  background:#f7fbf6!important;
+}
+.organization-section .org-disclosure-toggle{
+  background:#fff!important;
+}
+@media(max-width:760px){
+  .organization-section .section-wrap,
+  .daily-section .section-wrap,
+  .gallery-section .section-wrap{
+    width:calc(100% - 26px)!important;
+  }
+  .organization-section .section-heading{margin-bottom:13px!important}
+  .daily-section,.gallery-section{padding-block:30px!important}
+  .story-section-heading{margin-bottom:13px!important}
+  .story-section-heading h2{font-size:clamp(22px,6vw,28px)!important}
+  .story-section-heading p{font-size:11px!important;line-height:1.65!important}
+  .organization-section .org-disclosure,
+  .daily-section .daily-disclosure,
+  .gallery-section .moments-disclosure{border-radius:19px!important}
+  .daily-section .org-disclosure-toggle,
+  .gallery-section .org-disclosure-toggle{min-height:70px!important;padding:12px!important;gap:10px!important}
+}
