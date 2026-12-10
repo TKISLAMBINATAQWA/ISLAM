@@ -1,15 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 205" role="img" aria-labelledby="t d"><title id="t">Maskot kegiatan belajar</title><desc id="d">Anak TK berseragam hijau sedang melukis gambar berwarna.</desc>
-<ellipse cx="145" cy="188" rx="105" ry="10" fill="#dcebdc"/>
-<path d="M75 177c-4-31 6-54 32-62 24-7 48 7 52 34l4 28H75z" fill="#398f58"/>
-<path d="M93 112c-8-28 4-54 29-59 28-5 48 14 46 41l-5 22-70-4z" fill="#563a2c"/>
-<circle cx="128" cy="89" r="37" fill="#f1bc91"/>
-<path d="M92 83c3-29 19-45 41-45 22 0 37 15 39 36-15-2-26-10-33-21-9 13-25 22-47 24z" fill="#563a2c"/>
-<circle cx="115" cy="94" r="3" fill="#49352d"/><circle cx="143" cy="94" r="3" fill="#49352d"/>
-<path d="M120 108c6 6 13 6 19 0" fill="none" stroke="#ad5d54" stroke-width="3" stroke-linecap="round"/>
-<path d="M96 130l-22 31M153 130l25 21" stroke="#f1bc91" stroke-width="13" stroke-linecap="round"/>
-<path d="M179 145l30-31" stroke="#e6a33b" stroke-width="7" stroke-linecap="round"/><path d="m205 119 9-9" stroke="#614c36" stroke-width="3" stroke-linecap="round"/>
-<rect x="163" y="146" width="79" height="43" rx="7" fill="#fff" stroke="#d7e8d7" stroke-width="3" transform="rotate(-8 163 146)"/>
-<path d="m179 174 16-14 12 9 16-17" fill="none" stroke="#75b9df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="190" cy="159" r="4" fill="#f0bd54"/><path d="M45 55c8-13 22-17 34-8-5 14-18 21-34 8zM219 45c12-10 26-5 30 8-13 8-25 4-30-8z" fill="#8fc987"/>
-<circle cx="58" cy="29" r="5" fill="#f2c65f"/><circle cx="237" cy="25" r="4" fill="#f2c65f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" role="img" aria-labelledby="t d"><title id="t">Maskot kegiatan sekolah</title><desc id="d">Anak TK berseragam hijau sedang menyusun balok warna-warni untuk belajar sambil bermain.</desc>
+<defs><linearGradient id="top" x2="0" y2="1"><stop stop-color="#55ad70"/><stop offset="1" stop-color="#24794a"/></linearGradient></defs><ellipse cx="142" cy="194" rx="105" ry="9" fill="#dcebdc"/>
+<path d="M72 186c0-37 18-58 48-58s49 21 49 58v5H72z" fill="url(#top)"/><path d="M104 130l16 17 17-17" fill="#fff"/><path d="M120 147v37" stroke="#d7ead8" stroke-width="3"/>
+<path d="M85 83c0-32 14-49 37-49s38 17 38 49v14H85z" fill="#563b2d"/><circle cx="122" cy="88" r="36" fill="#f0bd94"/><path d="M86 81c3-29 18-46 39-46 21 0 34 15 35 37-15-2-26-10-33-22-9 14-22 24-41 31z" fill="#563b2d"/><circle cx="109" cy="91" r="3" fill="#3c302b"/><circle cx="135" cy="91" r="3" fill="#3c302b"/><path d="M114 107q8 8 16 0" fill="none" stroke="#ad5d54" stroke-width="3" stroke-linecap="round"/>
+<path d="M91 143 63 165m93-22 26 15" stroke="#f0bd94" stroke-width="14" stroke-linecap="round"/>
+<!-- colorful building blocks --> <rect x="174" y="146" width="38" height="38" rx="7" fill="#e9bd57"/><rect x="211" y="127" width="34" height="57" rx="7" fill="#79b8dc"/><rect x="177" y="119" width="31" height="26" rx="6" fill="#e88a72"/><path d="M183 158h20m-20 8h20m17-26h16m-16 8h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M48 53l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#e9bd57"/><circle cx="238" cy="51" r="5" fill="#8fc987"/>
 </svg>
