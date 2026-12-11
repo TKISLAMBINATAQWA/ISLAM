@@ -165,3 +165,22 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 
 @keyframes appFade{from{opacity:0}to{opacity:1}}
 @keyframes appRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+
+/* Native PWA install action in the app navigation */
+.app-install-button{
+ appearance:none;-webkit-appearance:none;border:0;cursor:pointer;
+ font:inherit;background:transparent;color:inherit;
+}
+.app-install-button:disabled{opacity:.55;cursor:wait}
+.app-install-button[hidden]{display:none!important}
+.app-install-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.app-install-toast{
+ position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:3000;
+ transform:translateX(-50%);width:min( calc(100% - 32px),420px);
+ padding:13px 16px;border:1px solid #cfe3d4;border-radius:15px;
+ background:#173f2d;color:#fff;text-align:center;
+ box-shadow:0 10px 28px rgba(13,45,29,.22);
+ font:700 13px/1.45 'Nunito',sans-serif;
+}
+@media(min-width:701px){.app-install-toast{bottom:24px}}
