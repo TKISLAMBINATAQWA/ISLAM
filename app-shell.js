@@ -1,10 +1,12 @@
-/* Register the PWA service worker as soon as the app shell loads. */
+/* Register the school's installable app shell. */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
- navigator.serviceWorker.register('/sw.js', { scope: '/' })
-  .catch(error => console.warn('PWA service worker registration failed:', error));
+ window.addEventListener('load', () => {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' })
+   .catch(error => console.warn('PWA service worker registration failed:', error));
+ });
 }
 
-/* App navigation and one-tap native installation */
+/* Reliable mobile PWA install control */
 (() => {
  const items=[...document.querySelectorAll('.app-nav-item')];
  const sections=items.map(item=>document.getElementById(item.dataset.appTarget)).filter(Boolean);
@@ -21,40 +23,25 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   sections.forEach(section=>observer.observe(section));
  }
  items.forEach(item=>item.addEventListener('click',()=>activate(item.dataset.appTarget)));
-
  const installButtons=[...document.querySelectorAll('#appInstallButton')];
  if(!installButtons.length)return;
- let installPrompt=null;
- const setInstalled=()=>installButtons.forEach(button=>{
-  const label=button.querySelector('span');
-  if(label)label.textContent='Terpasang';
- });
- const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-
+ let deferredPrompt=null;
+ const showButtons=()=>installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
+ showButtons();
  window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault();
-  installPrompt=event;
-  installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
+  event.preventDefault();deferredPrompt=event;showButtons();
  });
-
- installButtons.forEach(button=>button.addEventListener('click',event=>{
-  event.preventDefault();
-  event.stopPropagation();
-  if(isStandalone()){setInstalled();return;}
-  if(!installPrompt){console.info('Install prompt is not available in this browser session.');return;}
-  const promptEvent=installPrompt;
-  installPrompt=null;
-  try{
-   const result=promptEvent.prompt();
-   Promise.resolve(result).then(()=>promptEvent.userChoice).then(choice=>{
-    if(choice && choice.outcome==='accepted')setInstalled();
-   }).catch(error=>console.warn('PWA install prompt failed:',error));
-  }catch(error){
-   console.warn('PWA install prompt failed:',error);
+ installButtons.forEach(button=>button.addEventListener('click',async()=>{
+  if(deferredPrompt){
+   deferredPrompt.prompt();
+   const choice=await deferredPrompt.userChoice;
+   deferredPrompt=null;
+   if(choice?.outcome==='accepted')button.querySelector('span')?.replaceChildren('Terpasang');
+   return;
   }
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone){window.alert('Aplikasi TK ISLAM BINA TAQWA sudah terpasang di perangkat ini.');return;}
+  window.alert('Untuk memasang aplikasi: buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”. Jika pilihan belum muncul, buka situs ini langsung melalui Google Chrome dan pastikan koneksi internet aktif.');
  }));
-
- window.addEventListener('appinstalled',setInstalled);
- if(isStandalone())setInstalled();
- installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
+ window.addEventListener('appinstalled',()=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent='Terpasang';}));
 })();
