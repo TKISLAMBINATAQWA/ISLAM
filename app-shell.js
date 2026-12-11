@@ -30,19 +30,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
  const showButtons=()=>installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
  const setLabel=value=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent=value;});
- const showInstallHelp=()=>{
-  let panel=document.getElementById('pwaInstallHelp');
-  if(!panel){
-   panel=document.createElement('div');
-   panel.id='pwaInstallHelp';
-   panel.setAttribute('role','dialog');
-   panel.setAttribute('aria-modal','true');
-   panel.setAttribute('aria-labelledby','pwaInstallTitle');
-   panel.innerHTML='<div class="pwa-install-backdrop" data-close-install></div><section class="pwa-install-card"><button class="pwa-install-close" type="button" aria-label="Tutup" data-close-install>×</button><div class="pwa-install-symbol" aria-hidden="true">↓</div><h2 id="pwaInstallTitle">Pasang Aplikasi TK ISLAM BINA TAQWA</h2><p>Aplikasi dapat dipasang langsung jika browser menyediakan tombol instalasi.</p><ol><li>Buka situs ini melalui Google Chrome.</li><li>Tekan menu titik tiga <strong>⋮</strong> di kanan atas.</li><li>Pilih <strong>Install app</strong> atau <strong>Tambahkan ke layar utama</strong>.</li><li>Konfirmasi pemasangan.</li></ol><p class="pwa-install-note">Jika pilihan belum tersedia, pastikan koneksi internet aktif dan coba lagi beberapa saat kemudian.</p></section>';
-   document.body.appendChild(panel);
-   panel.addEventListener('click',event=>{if(event.target.closest('[data-close-install]'))panel.remove();});
-  }
- };
  window.addEventListener('beforeinstallprompt',event=>{
   event.preventDefault();
   deferredPrompt=event;
@@ -60,11 +47,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
    }catch(error){
     console.warn('PWA install prompt unavailable:',error);
     deferredPrompt=null;
-    showInstallHelp();
    }
    return;
   }
-  showInstallHelp();
  }));
  window.addEventListener('appinstalled',()=>setLabel('Terpasang'));
  if(standalone())setLabel('Sudah Terpasang');
