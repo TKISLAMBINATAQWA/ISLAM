@@ -204,13 +204,13 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 .abc-marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
 .abc-marquee-track{display:flex;width:max-content;animation:abc-letter-scroll 120s linear infinite;will-change:transform}
 .abc-marquee-group{display:flex;flex:none;align-items:center;gap:9px;padding-right:9px}
-.abc-marquee-group span{display:grid;place-items:center;flex:none;width:36px;height:38px;border:1px solid rgba(49,105,68,.10);border-radius:10px;background:rgba(255,255,255,.82);box-shadow:0 2px 5px rgba(36,83,51,.06);font:900 19px/1 'Nunito',sans-serif;color:#28784b}
+.abc-marquee-group span{display:grid;place-items:center;flex:none;width:42px;height:44px;border:1px solid rgba(49,105,68,.10);border-radius:10px;background:rgba(255,255,255,.82);box-shadow:0 2px 5px rgba(36,83,51,.06);font:900 22px/1 'Nunito',sans-serif;color:#28784b}
 .abc-marquee-group span:nth-child(4n+2){color:#397fbd}
 .abc-marquee-group span:nth-child(4n+3){color:#d28b2e}
 .abc-marquee-group span:nth-child(4n){color:#c76570}
 @keyframes abc-letter-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(hover:hover){.abc-learning:hover .abc-marquee-track{animation-play-state:paused}}
-@media(max-width:420px){.abc-learning{margin:11px 0 14px;padding:12px 0 11px;border-radius:15px}.abc-learning-heading{padding:0 12px 9px}.abc-learning-kicker{font-size:8px;letter-spacing:.9px}.abc-learning-heading strong{font-size:12px}.abc-marquee-group{gap:7px;padding-right:7px}.abc-marquee-group span{width:33px;height:35px;font-size:18px}}
+@media(max-width:420px){.abc-learning{margin:11px 0 14px;padding:12px 0 11px;border-radius:15px}.abc-learning-heading{padding:0 12px 9px}.abc-learning-kicker{font-size:8px;letter-spacing:.9px}.abc-learning-heading strong{font-size:12px}.abc-marquee-group{gap:7px;padding-right:7px}.abc-marquee-group span{width:38px;height:40px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.abc-marquee-track{animation:none;transform:none}.abc-marquee-group[aria-hidden="true"]{display:none}}
 
 
@@ -222,13 +222,13 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 .number-marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
 .number-marquee-track{display:flex;width:max-content;animation:number-scroll 120s linear infinite;will-change:transform}
 .number-marquee-group{display:flex;flex:none;align-items:center;gap:9px;padding-right:9px}
-.number-marquee-group span{display:grid;place-items:center;flex:none;width:36px;height:38px;padding:0 2px;border:1px solid rgba(49,105,68,.10);border-radius:10px;background:rgba(255,255,255,.84);box-shadow:0 2px 5px rgba(36,83,51,.06);font:900 19px/1 'Nunito',sans-serif;font-variant-numeric:tabular-nums;color:#28784b}
+.number-marquee-group span{display:grid;place-items:center;flex:none;width:42px;height:44px;padding:0 2px;border:1px solid rgba(49,105,68,.10);border-radius:10px;background:rgba(255,255,255,.84);box-shadow:0 2px 5px rgba(36,83,51,.06);font:900 22px/1 'Nunito',sans-serif;font-variant-numeric:tabular-nums;color:#28784b}
 .number-marquee-group span:nth-child(4n+2){color:#397fbd}
 .number-marquee-group span:nth-child(4n+3){color:#d28b2e}
 .number-marquee-group span:nth-child(4n){color:#c76570}
 @keyframes number-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(hover:hover){.number-learning:hover .number-marquee-track{animation-play-state:paused}}
-@media(max-width:420px){.number-learning{margin:14px 0 1px;padding:12px 0 11px;border-radius:15px}.number-learning-heading{padding:0 12px 9px}.number-learning-kicker{font-size:8px;letter-spacing:.9px}.number-learning-heading strong{font-size:12px}.number-marquee-group{gap:7px;padding-right:7px}.number-marquee-group span{width:33px;height:35px;font-size:18px;padding:0 1px}}
+@media(max-width:420px){.number-learning{margin:14px 0 1px;padding:12px 0 11px;border-radius:15px}.number-learning-heading{padding:0 12px 9px}.number-learning-kicker{font-size:8px;letter-spacing:.9px}.number-learning-heading strong{font-size:12px}.number-marquee-group{gap:7px;padding-right:7px}.number-marquee-group span{width:38px;height:40px;font-size:20px;padding:0 1px}}
 @media(prefers-reduced-motion:reduce){.number-marquee-track{animation:none;transform:none}.number-marquee-group[aria-hidden="true"]{display:none}}
 
 
