@@ -2425,7 +2425,7 @@ body{
 
 /* PWA INSTALL HELP — shown only when the browser cannot open its native prompt */
 #pwaInstallHelp{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;font-family:inherit}
-#pwaInstallHelp .pwa-install-backdrop{position:absolute;inset:0;background:rgba(9, thirty, 20, .58);background:rgba(9,30,20,.58);backdrop-filter:blur(5px)}
+#pwaInstallHelp .pwa-install-backdrop{position:absolute;inset:0;background:rgba(9,30,20,.58);backdrop-filter:blur(5px)}
 #pwaInstallHelp .pwa-install-card{position:relative;width:min(100%,420px);padding:26px 23px 23px;border:1px solid rgba(75,150,99,.25);border-radius:25px;background:linear-gradient(145deg,#f3faf4,#dcefe2);color:#203d2d;box-shadow:0 24px 70px rgba(8,42,23,.28);animation:pwaInstallIn .22s ease-out}
 #pwaInstallHelp .pwa-install-close{position:absolute;right:13px;top:10px;width:36px;height:36px;border:0;border-radius:12px;background:#d5eadb;color:#174b33;font-size:25px;line-height:1;cursor:pointer}
 #pwaInstallHelp .pwa-install-symbol{display:grid;place-items:center;width:52px;height:52px;margin-bottom:15px;border-radius:17px;background:linear-gradient(145deg,#45a66d,#17643f);color:#fff;font-size:29px;font-weight:900;box-shadow:0 5px 13px rgba(23,100,63,.22)}
