@@ -79,6 +79,34 @@
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=contact-social-final-polish-20261212-01">
   <link rel="stylesheet" href="app-mode.css?v=school-profile-app-polish-20261211-02">
+
+  <style id="contact-social-final-app-style">
+    /* Final override: contact area and social media app cards */
+    #kontak.contact-section{display:flow-root!important;box-sizing:border-box!important;padding:clamp(22px,4vw,42px)!important}
+    #kontak.contact-section>.section-heading{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;max-width:760px!important;margin:0 auto 28px!important;padding:0 12px 24px!important;border:0!important;border-bottom:1px solid #d5e6da!important;text-align:center!important}
+    #kontak.contact-section>.section-heading .section-kicker{margin:0 0 13px!important}
+    #kontak.contact-section>.section-heading h2{margin:0 0 10px!important}
+    #kontak.contact-section>.section-heading p{margin:0 auto!important;max-width:560px!important}
+    #kontak.contact-section>.contact-grid{width:100%!important;margin:0 auto!important}
+    #kontak.contact-section>.social-app-card{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;max-width:900px!important;margin:34px auto 0!important;padding:28px clamp(16px,3vw,30px) 30px!important;border:1px solid #c9dfd0!important;border-radius:24px!important;background:linear-gradient(150deg,#eaf5ed 0%,#f8fcf9 54%,#e5f1e8 100%)!important;box-shadow:0 12px 30px rgba(31,86,51,.09),inset 0 1px 0 rgba(255,255,255,.8)!important;text-align:center!important}
+    #kontak .social-section-kicker{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:27px!important;margin:0 0 12px!important;padding:5px 12px!important;border:1px solid #cfe4d5!important;border-radius:999px!important;background:#fff!important;color:#397b53!important;font-size:9px!important;font-weight:850!important;letter-spacing:1.1px!important}
+    #kontak .social-app-card h3{margin:0 0 9px!important;color:#194c32!important;font-size:clamp(18px,2.4vw,23px)!important;line-height:1.3!important;font-weight:850!important;letter-spacing:-.35px!important}
+    #kontak .social-app-card>p{max-width:520px!important;margin:0 auto 23px!important;color:#657d6d!important;font-size:13px!important;line-height:1.7!important}
+    #kontak .social-app-card .social-links{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;max-width:760px!important;gap:13px!important;margin:0 auto!important}
+    #kontak .social-app-card .social-links>a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-width:0!important;min-height:76px!important;padding:13px 15px!important;border:1px solid #d6e7dc!important;border-radius:17px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 6px 16px rgba(28,80,48,.055)!important;text-align:left!important}
+    #kontak .social-app-card .social-links>a .social-icon{display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;border-radius:13px!important;background:#edf6ef!important}
+    #kontak .social-app-card .social-links>a b{color:#24563a!important;font-size:13px!important;font-weight:850!important}
+    #kontak .social-app-card .social-links>a small{display:block!important;margin-top:3px!important;color:#778b7d!important;font-size:10px!important;line-height:1.35!important}
+    @media(max-width:700px){
+      #kontak.contact-section{padding:22px 14px!important}
+      #kontak.contact-section>.section-heading{margin-bottom:21px!important;padding:0 4px 19px!important}
+      #kontak.contact-section>.social-app-card{margin-top:24px!important;padding:21px 13px 18px!important;border-radius:19px!important}
+      #kontak .social-app-card>p{margin-bottom:17px!important;font-size:12px!important}
+      #kontak .social-app-card .social-links{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+      #kontak .social-app-card .social-links>a{min-height:66px!important;padding:11px 13px!important;border-radius:15px!important}
+    }
+  </style>
+
   <meta name="msapplication-navbutton-color" content="#12412D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
