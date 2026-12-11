@@ -4272,3 +4272,92 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
   #kontak .contact-intro-card>.section-heading{margin-bottom:17px!important;padding-bottom:15px!important}
   #kontak .social-standalone-card{margin:0 auto!important}
 }
+
+
+/* CONTACT APP — contact details first, social media in a separate lower card */
+#kontak.contact-section{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:22px!important;padding:clamp(18px,3vw,36px)!important;
+}
+#kontak .contact-intro-card{
+  width:100%!important;max-width:1000px!important;box-sizing:border-box!important;
+  padding:clamp(20px,3vw,32px)!important;margin:0 auto!important;
+  border:1px solid #d8e9dd!important;border-radius:25px!important;
+  background:linear-gradient(145deg,#f9fcf9 0%,#edf6ef 100%)!important;
+  box-shadow:0 12px 30px rgba(28,78,47,.075)!important;
+}
+#kontak .contact-intro-card>.section-heading{
+  margin:0 auto 23px!important;padding:0 0 18px!important;
+  border-bottom:1px solid #dcebe0!important;text-align:center!important;
+}
+#kontak .contact-intro-card>.contact-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:13px!important;width:100%!important;
+}
+#kontak .contact-intro-card .contact-item{
+  min-width:0!important;min-height:112px!important;box-sizing:border-box!important;
+  align-items:center!important;padding:16px!important;gap:12px!important;
+  border:1px solid #e0ebe3!important;border-radius:18px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 5px 15px rgba(30,82,49,.045)!important;
+}
+#kontak .contact-intro-card .contact-item>span{
+  flex:0 0 42px!important;width:42px!important;height:42px!important;
+  border-radius:13px!important;
+}
+#kontak .contact-intro-card .contact-item b{font-size:12px!important}
+#kontak .contact-intro-card .contact-item p{font-size:11px!important;line-height:1.55!important}
+#kontak .social-standalone-card{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  box-sizing:border-box!important;width:100%!important;max-width:1000px!important;
+  margin:0 auto!important;padding:clamp(20px,3vw,30px)!important;
+  border:1px solid #d4e7d9!important;border-radius:25px!important;
+  background:linear-gradient(145deg,#eaf5ed 0%,#f8fcf9 58%,#e8f3eb 100%)!important;
+  box-shadow:0 12px 28px rgba(28,78,47,.07)!important;text-align:center!important;
+}
+#kontak .social-standalone-card h3{
+  margin:0 0 8px!important;color:#194c32!important;
+  font-size:clamp(18px,2.3vw,22px)!important;font-weight:850!important;
+}
+#kontak .social-standalone-card>p{
+  margin:0 auto 20px!important;color:#6d8173!important;
+  font-size:12px!important;line-height:1.65!important;
+}
+#kontak .social-standalone-card .social-links{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;max-width:760px!important;gap:13px!important;margin:0 auto!important;
+}
+#kontak .social-standalone-card .social-links>a{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  min-width:0!important;min-height:70px!important;box-sizing:border-box!important;
+  padding:12px 15px!important;gap:11px!important;
+  border:1px solid #dcebe1!important;border-radius:17px!important;
+  background:#fff!important;box-shadow:0 5px 14px rgba(30,82,49,.05)!important;
+  text-align:left!important;
+}
+#kontak .social-standalone-card .social-icon{
+  flex:0 0 40px!important;width:40px!important;height:40px!important;
+  display:grid!important;place-items:center!important;border-radius:13px!important;
+  background:#edf6ef!important;
+}
+@media(max-width:700px){
+  #kontak.contact-section{gap:15px!important;padding:18px 12px!important}
+  #kontak .contact-intro-card{padding:19px 13px!important;border-radius:20px!important}
+  #kontak .contact-intro-card>.section-heading{margin-bottom:16px!important;padding-bottom:14px!important}
+  #kontak .contact-intro-card>.contact-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  #kontak .contact-intro-card .contact-item{min-height:78px!important;padding:12px!important;border-radius:15px!important}
+  #kontak .social-standalone-card{padding:19px 12px!important;border-radius:20px!important}
+  #kontak .social-standalone-card>p{margin-bottom:15px!important;font-size:11px!important}
+  #kontak .social-standalone-card .social-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  #kontak .social-standalone-card .social-links>a{
+    min-height:76px!important;flex-direction:column!important;justify-content:center!important;
+    gap:6px!important;padding:9px 4px!important;border-radius:13px!important;text-align:center!important;
+  }
+  #kontak .social-standalone-card .social-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
+  #kontak .social-standalone-card .social-links>a b{font-size:10px!important}
+  #kontak .social-standalone-card .social-links>a small{display:none!important}
+}
+@media(max-width:360px){
+  #kontak .social-standalone-card .social-links{gap:5px!important}
+  #kontak .social-standalone-card .social-links>a{padding-inline:2px!important}
+}
