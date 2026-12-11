@@ -30,15 +30,16 @@
   if (greetingText && greetingDate) {
     const hourFormatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', hourCycle: 'h23' });
     const dateFormatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const timeFormatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     const updateGreeting = () => {
       const now = new Date();
       const hour = Number(hourFormatter.format(now));
       const period = hour < 11 ? 'pagi' : hour < 15 ? 'siang' : hour < 18 ? 'sore' : 'malam';
       greetingText.textContent = `Selamat ${period}, Ayah & Bunda`;
-      greetingDate.textContent = dateFormatter.format(now);
+      greetingDate.textContent = `${dateFormatter.format(now)} • ${timeFormatter.format(now)} WITA`;
     };
     updateGreeting();
-    window.setInterval(updateGreeting, 60000);
+    window.setInterval(updateGreeting, 1000);
   }
 
   document.querySelectorAll('.app-quick-tile[data-open-details]').forEach((tile) => {
