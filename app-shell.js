@@ -33,15 +33,45 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  });
  installButtons.forEach(button=>button.addEventListener('click',async()=>{
   if(deferredPrompt){
-   deferredPrompt.prompt();
-   const choice=await deferredPrompt.userChoice;
-   deferredPrompt=null;
-   if(choice?.outcome==='accepted')button.querySelector('span')?.replaceChildren('Terpasang');
-   return;
+   try{
+    await deferredPrompt.prompt();
+    const choice=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(choice?.outcome==='accepted')button.querySelector('span')?.replaceChildren('Terpasang');
+    return;
+   }catch{deferredPrompt=null;}
   }
-  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-  if(standalone){window.alert('Aplikasi TK ISLAM BINA TAQWA sudah terpasang di perangkat ini.');return;}
-  window.alert('Untuk memasang aplikasi: buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”. Jika pilihan belum muncul, buka situs ini langsung melalui Google Chrome dan pastikan koneksi internet aktif.');
+  openInstallSheet();
  }));
+ const sheet=document.getElementById('appInstallSheet');
+ const steps=document.getElementById('appInstallSteps');
+ const backdrop=document.getElementById('appSheetBackdrop');
+ const closeButton=document.getElementById('appInstallClose');
+ const closeInstallSheet=()=>{
+  if(!sheet)return;
+  sheet.classList.remove('is-open');
+  document.body.classList.remove('install-sheet-open');
+  if(backdrop&&!document.body.classList.contains('menu-sheet-open'))backdrop.hidden=true;
+  window.setTimeout(()=>{if(!sheet.classList.contains('is-open'))sheet.hidden=true;},260);
+ };
+ function openInstallSheet(){
+  if(!sheet||!steps)return;
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const items=standalone
+   ?['Aplikasi TK Islam Bina Taqwa sudah terpasang di perangkat ini.','Buka kapan saja dari ikon di layar utama.']
+   :isIOS
+    ?['Buka situs ini melalui Safari.','Ketuk tombol Bagikan (kotak dengan panah ke atas).','Pilih “Tambah ke Layar Utama”, lalu ketuk “Tambah”.']
+    :['Buka menu browser Chrome (titik tiga di pojok kanan atas).','Pilih “Instal aplikasi” atau “Tambahkan ke layar utama”.','Ketuk “Instal”. Ikon sekolah akan muncul di layar utama.'];
+  steps.replaceChildren(...items.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+  sheet.hidden=false;
+  if(backdrop)backdrop.hidden=false;
+  document.body.classList.add('install-sheet-open');
+  requestAnimationFrame(()=>sheet.classList.add('is-open'));
+  closeButton?.focus({preventScroll:true});
+ }
+ closeButton?.addEventListener('click',closeInstallSheet);
+ backdrop?.addEventListener('click',closeInstallSheet);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sheet?.classList.contains('is-open'))closeInstallSheet();});
  window.addEventListener('appinstalled',()=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent='Terpasang';}));
 })();

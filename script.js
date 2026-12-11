@@ -1,18 +1,23 @@
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav-links');
+const sheetBackdrop = document.getElementById('appSheetBackdrop');
 
-menuButton.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
+const setMenuOpen = (isOpen) => {
+  nav.classList.toggle('open', isOpen);
+  document.body.classList.toggle('menu-sheet-open', isOpen);
   menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.textContent = isOpen ? '✕' : '☰';
+  menuButton.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+  if (sheetBackdrop) sheetBackdrop.hidden = !isOpen;
+};
+
+menuButton.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+sheetBackdrop?.addEventListener('click', () => setMenuOpen(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) setMenuOpen(false);
 });
 
 document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.textContent = '☰';
-  });
+  link.addEventListener('click', () => setMenuOpen(false));
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
