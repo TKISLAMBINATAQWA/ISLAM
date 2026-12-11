@@ -30,13 +30,15 @@
   if (greetingText && greetingDate) {
     const hourFormatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', hourCycle: 'h23' });
     const dateFormatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const timeFormatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const timeFormatter = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
     const updateGreeting = () => {
       const now = new Date();
       const hour = Number(hourFormatter.format(now));
       const period = hour < 11 ? 'pagi' : hour < 15 ? 'siang' : hour < 18 ? 'sore' : 'malam';
       greetingText.textContent = `Selamat ${period}, Ayah & Bunda`;
-      greetingDate.textContent = `${dateFormatter.format(now)} • ${timeFormatter.format(now)} WITA`;
+      greetingDate.textContent = dateFormatter.format(now);
+      const clock = document.getElementById('appGreetingClock');
+      if (clock) clock.textContent = timeFormatter.format(now);
     };
     updateGreeting();
     window.setInterval(updateGreeting, 1000);
