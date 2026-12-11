@@ -3887,146 +3887,22 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 
 
 
-/* PROGRAM SECTION — use the same category heading and disclosure system as the other three school panels */
-.school-app-hub .program-section{
-  position:relative!important;isolation:auto!important;
-  margin:0!important;padding:clamp(10px,1.6vw,18px)!important;
-  background:transparent!important;overflow:visible!important;
+
+
+/* Small, consistent breathing room between the four school feature panels */
+.school-app-hub>.organization-section,
+.school-app-hub>.daily-section,
+.school-app-hub>.gallery-section{
+  margin-bottom:18px!important;
 }
-.school-app-hub .program-section>.section-wrap{
-  width:100%!important;max-width:none!important;margin:0 auto!important;
-  padding:0!important;border:0!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;overflow:visible!important;
-}
-.school-app-hub .program-section .program-category-heading{
-  max-width:none!important;margin:0 0 16px!important;
-  padding:18px 180px 18px 20px!important;
-  border:1px solid #dfeae4!important;border-radius:22px!important;
-  background:linear-gradient(112deg,#fff 0%,#f1f8ed 100%)!important;
-  box-shadow:0 7px 22px rgba(24,74,46,.055)!important;
-  text-align:left!important;min-height:145px!important;
-}
-.school-app-hub .program-category-heading .section-kicker{
-  display:inline-flex!important;margin:0 0 9px!important;padding:7px 11px!important;
-  border:1px solid #dcebdc!important;border-radius:999px!important;
-  background:#f5faf3!important;color:#477b52!important;
-  font-size:10px!important;font-weight:850!important;letter-spacing:1.05px!important;
-}
-.school-app-hub .program-category-heading h2{
-  max-width:700px!important;margin:0!important;color:#214b32!important;
-  font-size:clamp(22px,2.7vw,31px)!important;font-weight:850!important;
-  line-height:1.16!important;letter-spacing:-.65px!important;text-align:left!important;
-}
-.school-app-hub .program-category-heading h2 span{
-  color:#398451!important;background:none!important;-webkit-text-fill-color:#398451!important;
-}
-.school-app-hub .program-category-heading p{
-  max-width:650px!important;margin:7px 0 0!important;
-  color:#6b7b6e!important;font-size:11px!important;line-height:1.55!important;
-}
-.school-app-hub .program-category-heading .program-mascot{
-  position:absolute!important;z-index:0!important;right:17px!important;bottom:3px!important;
-  display:block!important;width:154px!important;height:112px!important;max-height:90%!important;
-  object-fit:contain!important;object-position:center bottom!important;
-}
-.school-app-hub .program-disclosure{
-  display:block!important;margin:0!important;padding:0!important;
-  border:1px solid #dfeae4!important;border-radius:18px!important;
-  background:#fff!important;box-shadow:0 7px 22px rgba(24,74,46,.055)!important;
-  overflow:hidden!important;
-}
-.school-app-hub .program-disclosure>.org-disclosure-toggle{
-  display:flex!important;align-items:center!important;gap:12px!important;
-  width:100%!important;min-height:82px!important;margin:0!important;padding:13px 16px!important;
-  border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;
-}
-.school-app-hub .program-disclosure .org-toggle-icon{
-  width:52px!important;height:52px!important;flex:0 0 52px!important;
-  border:2px solid #d8e9dc!important;border-radius:16px!important;
-  background:#eaf5ed!important;color:#347e53!important;
-}
-.school-app-hub .program-disclosure .org-toggle-copy strong{
-  color:#28563c!important;font:900 17px/1.25 'Nunito',sans-serif!important;
-}
-.school-app-hub .program-disclosure .org-toggle-copy small{
-  color:#7b897f!important;font:500 12px/1.5 'Nunito',sans-serif!important;
-}
-.school-app-hub .program-disclosure .org-toggle-arrow{
-  width:46px!important;height:46px!important;flex:0 0 46px!important;
-  border:1px solid #dcebe0!important;border-radius:50%!important;background:#fff!important;color:#286b47!important;
-}
-.school-app-hub .program-disclosure-panel{
-  margin:0!important;padding:clamp(12px,2vw,20px)!important;
-  border-top:1px solid #e6eee8!important;background:#fff!important;
-}
-.school-app-hub .program-disclosure-panel>.story-disclosure-description{
-  margin:0 0 14px!important;color:#718176!important;font:500 13px/1.65 'Nunito',sans-serif!important;
-}
-.school-app-hub .program-feature-list{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;
-}
-.school-app-hub .program-feature-card{
-  display:flex!important;flex-direction:column!important;min-width:0!important;
-  margin:0!important;padding:0!important;overflow:hidden!important;
-  border:1px solid #e1ece5!important;border-radius:17px!important;
-  background:#fff!important;box-shadow:0 5px 16px rgba(39,87,58,.045)!important;
-}
-.school-app-hub .program-feature-photo{
-  display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;
-  object-fit:cover!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-}
-.school-app-hub .program-feature-copy{padding:12px 14px 14px!important}
-.school-app-hub .program-feature-copy .program-feature-kicker{
-  display:inline-flex!important;align-items:center!important;min-height:22px!important;
-  padding:0 8px!important;border-radius:20px!important;background:#eaf4ee!important;
-  color:#4b795d!important;font:800 8px/1 'Nunito',sans-serif!important;letter-spacing:.8px!important;
-}
-.school-app-hub .program-feature-copy h3{
-  margin:7px 0 5px!important;color:#28563c!important;font:900 16px/1.3 'Nunito',sans-serif!important;
-}
-.school-app-hub .program-feature-copy p{
-  margin:0!important;color:#718176!important;font:500 11px/1.6 'Nunito',sans-serif!important;
+.school-app-hub>#program{
+  margin:0 0 18px!important;
 }
 @media(max-width:700px){
- .school-app-hub .program-section{padding:8px 7px!important}
- .school-app-hub .program-category-heading{
-   min-height:100px!important;margin-bottom:14px!important;padding:17px 116px 17px 14px!important;
-   border-radius:20px!important;
- }
- .school-app-hub .program-category-heading .section-kicker{
-   font-size:8px!important;letter-spacing:.7px!important;margin-bottom:8px!important;padding:6px 8px!important;
- }
- .school-app-hub .program-category-heading h2{font-size:clamp(19px,5.5vw,24px)!important;line-height:1.18!important;letter-spacing:-.45px!important}
- .school-app-hub .program-category-heading p{max-width:100%!important;margin-top:7px!important;font-size:10px!important;line-height:1.5!important}
- .school-app-hub .program-category-heading .program-mascot{
-   right:2px!important;bottom:0!important;width:98px!important;height:100px!important;max-height:88%!important;
- }
- .school-app-hub .program-disclosure>.org-disclosure-toggle{
-   min-height:58px!important;padding:8px 10px!important;gap:8px!important;
- }
- .school-app-hub .program-disclosure .org-toggle-icon{width:36px!important;height:36px!important;flex-basis:36px!important}
- .school-app-hub .program-disclosure .org-toggle-icon svg{width:22px!important;height:22px!important}
- .school-app-hub .program-disclosure .org-toggle-copy strong{font-size:11px!important}
- .school-app-hub .program-disclosure .org-toggle-copy small{font-size:9px!important}
- .school-app-hub .program-disclosure .org-toggle-arrow{width:29px!important;height:29px!important;flex-basis:29px!important}
- .school-app-hub .program-disclosure .org-toggle-arrow svg{width:18px!important;height:18px!important}
- .school-app-hub .program-disclosure-panel{padding:8px 8px 14px!important}
- .school-app-hub .program-feature-list{grid-template-columns:1fr!important;gap:9px!important}
- .school-app-hub .program-feature-card{
-   display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;align-items:stretch!important;
-   border-radius:15px!important;
- }
- .school-app-hub .program-feature-photo{
-   width:104px!important;height:100%!important;min-height:104px!important;aspect-ratio:auto!important;object-fit:cover!important;
- }
- .school-app-hub .program-feature-copy{padding:9px 10px!important}
- .school-app-hub .program-feature-copy .program-feature-kicker{min-height:19px!important;font-size:7px!important}
- .school-app-hub .program-feature-copy h3{margin:5px 0 3px!important;font-size:13px!important}
- .school-app-hub .program-feature-copy p{font-size:9px!important;line-height:1.5!important}
-}
-@media(max-width:360px){
- .school-app-hub .program-category-heading{padding-right:106px!important}
- .school-app-hub .program-feature-card{grid-template-columns:92px minmax(0,1fr)!important}
- .school-app-hub .program-feature-photo{width:92px!important}
- .school-app-hub .program-feature-copy{padding:8px!important}
+  .school-app-hub>.organization-section,
+  .school-app-hub>.daily-section,
+  .school-app-hub>.gallery-section,
+  .school-app-hub>#program{
+    margin-bottom:12px!important;
+  }
 }
