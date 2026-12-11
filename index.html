@@ -83,6 +83,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bina Taqwa">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script>
+    // Capture the browser's native PWA install event as early as possible.
+    window.__tkBinaTaqwaInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      window.__tkBinaTaqwaInstallPrompt = event;
+    });
+  </script>
 </head>
 <body>
   <div class="app-splash" id="appSplash" aria-hidden="true">
