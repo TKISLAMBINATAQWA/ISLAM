@@ -166,6 +166,61 @@
       #kontak .social-app-card .social-links>a small{display:none!important}
     }
 
+  
+    /* Unified contact panel: social title and horizontal links live inside the main heading */
+    #kontak.contact-section>.contact-heading-unified{
+      width:100%!important;max-width:920px!important;box-sizing:border-box!important;
+      margin:0 auto 26px!important;padding:26px clamp(16px,3vw,30px) 24px!important;
+      border:1px solid #d5e6da!important;border-radius:24px!important;
+      background:linear-gradient(145deg,#ffffff 0%,#f1f8f3 100%)!important;
+      box-shadow:0 9px 24px rgba(31,86,51,.07)!important;text-align:center!important;
+    }
+    #kontak .social-inline{
+      display:flex!important;flex-direction:column!important;align-items:center!important;
+      width:100%!important;box-sizing:border-box!important;margin:23px auto 0!important;
+      padding:19px 0 0!important;border-top:1px solid #dcebe0!important;
+    }
+    #kontak .social-inline h3{
+      margin:0 0 5px!important;color:#24563a!important;
+      font-size:clamp(15px,2vw,18px)!important;font-weight:850!important;
+    }
+    #kontak .social-inline>p{
+      margin:0 auto 15px!important;color:#718477!important;
+      font-size:12px!important;line-height:1.55!important;
+    }
+    #kontak .social-inline .social-links{
+      display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+      width:100%!important;max-width:700px!important;gap:12px!important;margin:0 auto!important;
+    }
+    #kontak .social-inline .social-links>a{
+      display:flex!important;flex-direction:row!important;align-items:center!important;
+      justify-content:center!important;gap:10px!important;min-width:0!important;
+      min-height:62px!important;padding:10px 12px!important;
+      border:1px solid #dcebe0!important;border-radius:15px!important;
+      background:#fff!important;box-shadow:0 5px 14px rgba(31,86,51,.05)!important;
+      text-align:left!important;
+    }
+    #kontak .social-inline .social-links>a .social-icon{
+      display:grid!important;place-items:center!important;flex:0 0 36px!important;
+      width:36px!important;height:36px!important;border-radius:11px!important;background:#edf6ef!important;
+    }
+    #kontak .social-inline .social-links>a b{display:block!important;color:#24563a!important;font-size:12px!important;font-weight:850!important}
+    #kontak .social-inline .social-links>a small{display:block!important;margin-top:2px!important;color:#778b7d!important;font-size:9px!important}
+    #kontak.contact-section>.contact-grid{margin-top:0!important}
+    @media(max-width:700px){
+      #kontak.contact-section>.contact-heading-unified{margin-bottom:18px!important;padding:20px 12px!important;border-radius:19px!important}
+      #kontak .social-inline{margin-top:17px!important;padding-top:15px!important}
+      #kontak .social-inline>p{font-size:10px!important;margin-bottom:11px!important}
+      #kontak .social-inline .social-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+      #kontak .social-inline .social-links>a{
+        flex-direction:column!important;gap:5px!important;min-height:69px!important;
+        padding:8px 3px!important;text-align:center!important;border-radius:12px!important;
+      }
+      #kontak .social-inline .social-links>a .social-icon{flex-basis:30px!important;width:30px!important;height:30px!important;border-radius:9px!important}
+      #kontak .social-inline .social-links>a b{font-size:10px!important}
+      #kontak .social-inline .social-links>a small{display:none!important}
+    }
+
   </style>
 
   <meta name="msapplication-navbutton-color" content="#12412D">
@@ -658,10 +713,20 @@
     </section>
 
     <section class="contact-section section-wrap" id="kontak">
-      <div class="section-heading">
+      <div class="section-heading contact-heading-unified">
         <span class="section-kicker">KAMI SENANG MENDENGAR DARI ANDA</span>
         <h2>Mari terhubung <span>dengan kami.</span></h2>
         <p>Ingin bertanya atau berkunjung? Silakan hubungi TK Islam Bina Taqwa.</p>
+        <div class="social-inline">
+          <h3>Ikuti keseruan kami di media sosial</h3>
+          <p>Lihat kabar terbaru, kegiatan, dan momen istimewa TK Islam Bina Taqwa.</p>
+        <div class="social-links">
+          <a id="facebookLink" href="#" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14Z"/></svg></span><span><b>Facebook</b><small id="facebookLabel">Halaman Facebook sekolah</small></span></a>
+          <a id="instagramLink" href="#" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" class="social-dot"/></svg></span><span><b>Instagram</b><small id="instagramLabel">Foto dan cerita sekolah</small></span></a>
+          <a id="youtubeLink" href="#" target="_blank" rel="noopener"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.2a2.8 2.8 0 0 0-2-2C17.2 4.7 12 4.7 12 4.7s-5.2 0-7 .5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.5 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7 .5 7 .5s5.2 0 7-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 21.5 12a29 29 0 0 0-.5-4.8Z"/><path d="m10 9 5 3-5 3V9Z" class="social-play"/></svg></span><span><b>YouTube</b><small id="youtubeLabel">Video kegiatan sekolah</small></span></a>
+        </div>
+ 
+        </div>
       </div>
       <div class="contact-grid">
 
@@ -681,37 +746,7 @@
 
   <!-- WHATSAPP SEKOLAH -->
   <a class="contact-item contact-action" id="whatsappLink"
-     href="#" target="_blank" rel="noopener">
-    <span>
-      <svg width="25" height="25" viewBox="0 0 24 24"
-           xmlns="http://www.w3.org/2000/svg">
-        <path fill="#25D366"
-          d="M12 2a10 10 0 0 0-8.66 15L2 22l5.18-1.31A10 10 0 1 0 12 2Z"/>
-        <path fill="#FFFFFF"
-          d="M12 4a8 8 0 0 0-6.9 12.05l.3.48-.77 2.82 2.9-.76.46.27A8 8 0 1 0 12 4Z"/>
-        <path fill="#25D366"
-          d="M9.1 7.7c-.2-.45-.4-.46-.62-.47h-.53c-.18 0-.47.07-.72.35-.25.27-.95.93-.95 2.27s.97 2.63 1.1 2.81c.14.18 1.88 3.01 4.65 4.1 2.3.9 2.77.72 3.27.67.5-.05 1.6-.65 1.83-1.27.23-.63.23-1.16.16-1.27-.07-.11-.25-.18-.52-.31-.27-.14-1.6-.8-1.85-.89-.25-.09-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.33-.8-.71-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.56.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.03-.48-.07-.14-.6-1.46-.83-2Z"/>
-      </svg>
-    </span>
-    <div>
-      <b>WhatsApp Sekolah</b>
-      <p id="whatsappText">Hubungi admin sekolah melalui WhatsApp.</p>
-    </div>
-  </a>
-
-  <!-- EMAIL SEKOLAH -->
-  <a class="contact-item contact-action" id="emailLink" href="#">
-    <span class="contact-icon email-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="5" width="18" height="14" rx="3"/>
-        <path d="m4.5 7 7.5 6 7.5-6"/>
-        <path d="M4.5 17 9 13.5m10.5 3L15 13.5"/>
-      </svg>
-    </span>
-    <div>
-      <b>Email Sekolah</b>
-      <p id="emailText">Kirim pertanyaan melalui email.</p>
-    </div>
+     href="#" target="_b
   </a>
 
 </div>
