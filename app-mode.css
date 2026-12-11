@@ -407,3 +407,22 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 @media(min-width:701px){
   .school-info-section{margin-bottom:52px!important}
 }
+
+
+/* PROFIL SEKOLAH — beri ruang lebih lebar agar isi tidak terhimpit */
+.school-info-section{
+  width:min(calc(100% - 24px), 1120px)!important;
+  padding:clamp(20px,3.2vw,34px)!important;
+}
+.school-info-section .school-info-list{
+  max-width:1040px!important;
+}
+@media(max-width:700px){
+  .school-info-section{
+    width:calc(100% - 20px)!important;
+    padding:18px 14px 20px!important;
+  }
+  .school-info-section .school-info-list{
+    max-width:none!important;
+  }
+}
