@@ -2806,3 +2806,73 @@ button:active,.app-nav-item:active,.button:active{
   html{scroll-behavior:auto!important}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+
+/* RESPONSIVE BOTTOM APP NAV — equal-width touch targets on every screen */
+.app-bottom-nav{
+  display:flex!important;
+  width:min(760px,calc(100% - 28px))!important;
+  min-height:clamp(68px,8vw,82px)!important;
+  padding:clamp(7px,1.4vw,11px)!important;
+  gap:clamp(4px,1vw,9px)!important;
+  border-radius:clamp(19px,2.4vw,25px)!important;
+  justify-content:stretch!important;
+  box-sizing:border-box!important;
+}
+.app-nav-item,.app-install-button{
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:clamp(54px,6.8vw,68px)!important;
+  padding:clamp(5px,1vw,9px) 2px!important;
+  gap:clamp(4px,.7vw,6px)!important;
+  font-size:clamp(10px,1.25vw,12px)!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+}
+.app-nav-item svg,.app-install-button svg{
+  width:clamp(22px,2.7vw,27px)!important;
+  height:clamp(22px,2.7vw,27px)!important;
+  flex:0 0 auto!important;
+}
+.app-install-button,.app-install-button[hidden]{
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:clamp(54px,6.8vw,68px)!important;
+  border-radius:16px!important;
+}
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:520px){
+  .app-bottom-nav{
+    width:calc(100% - 16px)!important;
+    min-height:68px!important;
+    padding:6px!important;
+    gap:3px!important;
+    bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .app-nav-item,.app-install-button{
+    min-height:54px!important;
+    font-size:clamp(9px,2.6vw,11px)!important;
+    gap:4px!important;
+  }
+  .app-nav-item svg,.app-install-button svg{
+    width:clamp(20px,5.5vw,24px)!important;
+    height:clamp(20px,5.5vw,24px)!important;
+  }
+  .app-nav-item span,.app-install-button span{
+    max-width:100%!important;
+    overflow:hidden!important;
+    text-overflow:clip!important;
+  }
+}
+@media(max-width:360px){
+  .app-bottom-nav{width:calc(100% - 10px)!important;padding:5px 4px!important;gap:2px!important}
+  .app-nav-item,.app-install-button{font-size:8px!important;min-height:51px!important}
+  .app-nav-item svg,.app-install-button svg{width:19px!important;height:19px!important}
+}
+@media(min-width:701px){
+  .app-bottom-nav{display:flex!important;bottom:16px!important}
+  body{padding-bottom:128px!important}
+}
