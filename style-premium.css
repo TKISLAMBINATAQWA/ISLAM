@@ -3906,3 +3906,16 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
     margin-bottom:12px!important;
   }
 }
+
+
+/* Minimal educational motifs replace character mascots in the four feature panels only */
+.app-category-heading .category-motif{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  object-fit:initial!important;filter:none!important;
+}
+.app-category-heading .category-motif svg{
+  display:block;width:88px;height:88px;max-width:100%;max-height:100%;
+}
+@media(max-width:600px){
+  .app-category-heading .category-motif svg{width:66px;height:66px}
+}
