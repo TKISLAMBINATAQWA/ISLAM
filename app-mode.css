@@ -285,3 +285,85 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 .school-info-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px!important}
 .school-info-disclosure{margin:0!important}
 @media(max-width:700px){.school-info-section{margin-bottom:12px!important}.school-info-list{gap:10px!important}}
+
+
+/* PROFIL SEKOLAH — Visi, Misi dan Tujuan */
+.school-info-section{
+  width:min(100% - 32px, 980px)!important;
+  margin:30px auto 32px!important;
+  padding:0!important;
+  scroll-margin-top:100px;
+}
+.school-info-heading{
+  width:100%;
+  max-width:720px;
+  margin:0 auto 16px!important;
+  padding:0 8px;
+  text-align:center;
+}
+.school-info-heading .section-kicker{
+  margin-bottom:10px;
+}
+.school-info-heading h2{
+  margin:0 0 8px!important;
+  color:#245d3d;
+  font-size:clamp(22px,3vw,30px);
+  line-height:1.2;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.school-info-heading h2 span{color:#39875a}
+.school-info-heading p{
+  max-width:560px;
+  margin:0 auto!important;
+  color:#718477;
+  font-size:clamp(12px,1.5vw,14px);
+  line-height:1.65;
+  text-wrap:pretty;
+}
+.school-info-list{
+  width:100%;
+  max-width:900px;
+  margin:0 auto!important;
+  padding:0!important;
+  gap:12px!important;
+}
+.school-info-list .school-info-disclosure{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  border-radius:20px;
+}
+.school-info-list .school-info-disclosure .org-disclosure-toggle{
+  min-height:82px;
+}
+@media(max-width:700px){
+  .school-info-section{
+    width:calc(100% - 28px)!important;
+    margin:22px auto 26px!important;
+  }
+  .school-info-heading{
+    margin-bottom:12px!important;
+    padding:0 4px;
+  }
+  .school-info-heading .section-kicker{
+    margin-bottom:8px;
+  }
+  .school-info-heading h2{
+    font-size:23px;
+    line-height:1.22;
+  }
+  .school-info-heading p{
+    max-width:340px;
+    font-size:12px;
+    line-height:1.55;
+  }
+  .school-info-list{gap:10px!important}
+  .school-info-list .school-info-disclosure{border-radius:17px}
+  .school-info-list .school-info-disclosure .org-disclosure-toggle{
+    min-height:74px;
+  }
+}
+@media(min-width:701px){
+  .school-info-section{margin-top:34px!important;margin-bottom:38px!important}
+}
