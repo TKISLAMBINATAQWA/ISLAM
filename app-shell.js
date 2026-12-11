@@ -37,9 +37,11 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
  });
 
- installButtons.forEach(button=>button.addEventListener('click',()=>{
+ installButtons.forEach(button=>button.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
   if(isStandalone()){setInstalled();return;}
-  if(!installPrompt)return;
+  if(!installPrompt){console.info('Install prompt is not available in this browser session.');return;}
   const promptEvent=installPrompt;
   installPrompt=null;
   try{
