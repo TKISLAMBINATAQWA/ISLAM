@@ -278,3 +278,10 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){
  .app-quick-tile{transition:none!important}
 }
+
+
+/* SCHOOL INFO DISCLOSURES — matching the Program Pembelajaran panel */
+.school-info-section{margin:0 0 18px!important}
+.school-info-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px!important}
+.school-info-disclosure{margin:0!important}
+@media(max-width:700px){.school-info-section{margin-bottom:12px!important}.school-info-list{gap:10px!important}}
