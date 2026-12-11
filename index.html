@@ -77,7 +77,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=footer-app-polish-20261211">
-  <link rel="stylesheet" href="app-mode.css?v=install-button-20261211-01">
+  <link rel="stylesheet" href="app-mode.css?v=neat-clock-20261211-01">
   <meta name="msapplication-navbutton-color" content="#12412D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -168,7 +168,12 @@
         <div class="app-greeting-copy">
           <span class="app-greeting-salam">Assalamu&apos;alaikum</span>
           <strong id="appGreetingText">Selamat datang, Ayah &amp; Bunda</strong>
-          <small id="appGreetingDate">TK Islam Bina Taqwa</small>
+          <small class="app-greeting-date" id="appGreetingDate">TK Islam Bina Taqwa</small>
+          <span class="app-greeting-clock" aria-label="Jam Waktu Indonesia Tengah">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <strong id="appGreetingClock">--:--:--</strong>
+            <span>WITA</span>
+          </span>
         </div>
         <img class="app-greeting-mascot" src="maskot-anak-tk.svg" alt="" width="72" height="72" aria-hidden="true">
       </div>
@@ -579,7 +584,7 @@
   <script src="public-gallery.js"></script>
   <script src="script.js"></script>
   <script src="app-shell.js?v=install-button-20261211-01" defer></script>
-  <script src="app-mode.js?v=live-clock-20261211-01" defer></script>
+  <script src="app-mode.js?v=neat-clock-20261211-01" defer></script>
 
 
 
