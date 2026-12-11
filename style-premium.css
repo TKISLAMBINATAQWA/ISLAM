@@ -4242,3 +4242,33 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
     border-radius:15px!important;
   }
 }
+
+
+/* CONTACT LAYOUT REPAIR — two properly closed, separate app cards */
+#kontak.contact-section{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:24px!important;padding:clamp(18px,3vw,34px)!important;
+}
+#kontak .contact-intro-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  box-sizing:border-box!important;width:100%!important;max-width:960px!important;
+  min-width:0!important;margin:0 auto!important;padding:clamp(18px,3vw,30px)!important;
+  border:1px solid #d7e8dc!important;border-radius:24px!important;
+  background:linear-gradient(150deg,#f8fcf9 0%,#edf6ef 100%)!important;
+  box-shadow:0 10px 26px rgba(31,86,51,.07)!important;
+}
+#kontak .contact-intro-card>.section-heading{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  margin:0 auto 22px!important;padding:0 0 18px!important;
+  border:0!important;border-bottom:1px solid #d9e9de!important;
+}
+#kontak .contact-intro-card>.contact-grid{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0 auto!important;
+}
+#kontak .social-standalone-card{flex:0 0 auto!important;width:100%!important;margin:0 auto!important}
+@media(max-width:700px){
+  #kontak.contact-section{gap:16px!important;padding:18px 12px!important}
+  #kontak .contact-intro-card{padding:18px 13px!important;border-radius:19px!important}
+  #kontak .contact-intro-card>.section-heading{margin-bottom:17px!important;padding-bottom:15px!important}
+  #kontak .social-standalone-card{margin:0 auto!important}
+}
