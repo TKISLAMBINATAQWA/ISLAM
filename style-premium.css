@@ -3613,3 +3613,23 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 }
 .value-card h3{margin:0 0 6px!important}
 .value-card p{margin:0!important;padding:0 0 3px!important}
+
+
+/* FINAL CLEANUP: value cards use YouTube videos only, no decorative images */
+.value-grid .value-card,
+.value-grid .value-card.card-peach,
+.value-grid .value-card.card-mint,
+.value-grid .value-card.card-lilac{
+  background-image:none!important;
+}
+.value-grid .value-card:before,
+.value-grid .value-card:after,
+.value-grid .value-card img,
+.value-grid .value-card .value-icon{
+  display:none!important;
+  content:none!important;
+  background-image:none!important;
+}
+.value-grid .value-card .value-video-frame{
+  display:block!important;
+}
