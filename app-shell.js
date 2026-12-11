@@ -25,21 +25,32 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  items.forEach(item=>item.addEventListener('click',()=>activate(item.dataset.appTarget)));
  const installButtons=[...document.querySelectorAll('#appInstallButton')];
  if(!installButtons.length)return;
- let deferredPrompt=null;
+ let deferredPrompt=window.__tkBinaTaqwaInstallPrompt||null;
  const showButtons=()=>installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
  showButtons();
  window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault();deferredPrompt=event;showButtons();
+  event.preventDefault();
+  deferredPrompt=event;
+  window.__tkBinaTaqwaInstallPrompt=event;
+  showButtons();
  });
  installButtons.forEach(button=>button.addEventListener('click',async()=>{
-  if(deferredPrompt){
+  const installEvent=deferredPrompt||window.__tkBinaTaqwaInstallPrompt;
+  if(installEvent){
+   deferredPrompt=null;
+   window.__tkBinaTaqwaInstallPrompt=null;
    try{
-    await deferredPrompt.prompt();
-    const choice=await deferredPrompt.userChoice;
-    deferredPrompt=null;
-    if(choice?.outcome==='accepted')button.querySelector('span')?.replaceChildren('Terpasang');
+    const promptResult=installEvent.prompt();
+    const choicePromise=installEvent.userChoice;
+    await promptResult;
+    const choice=await choicePromise;
+    if(choice?.outcome==='accepted'){
+     button.querySelector('span')?.replaceChildren('Terpasang');
+    }
     return;
-   }catch{deferredPrompt=null;}
+   }catch(error){
+    console.warn('Native app installation prompt was not available:',error);
+   }
   }
   openInstallSheet();
  }));
