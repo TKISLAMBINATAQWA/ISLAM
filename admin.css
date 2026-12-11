@@ -24,3 +24,10 @@
 .admin-structure-manager h3{color:#247444}
 .admin-structure-manager>.muted{margin:6px 0 18px}
 #adminOrganization{margin-top:18px}
+
+/* PASSWORD RECOVERY */
+.admin-text-button{display:block;width:max-content;max-width:100%;margin:12px auto 0;padding:7px 10px;border:0;background:transparent;color:#247444;font:800 12px 'Nunito';cursor:pointer}
+.admin-text-button:hover{text-decoration:underline}
+.admin-auth-panel>h2{text-align:center}
+.admin-auth-panel>.muted{text-align:center}
+.admin-auth-panel[hidden],.admin-panel[hidden]{display:none!important}
