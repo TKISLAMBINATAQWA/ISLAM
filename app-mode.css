@@ -212,3 +212,21 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 @media(hover:hover){.abc-learning:hover .abc-marquee-track{animation-play-state:paused}}
 @media(max-width:420px){.abc-learning{margin:11px 0 14px;padding:12px 0 11px;border-radius:15px}.abc-learning-heading{padding:0 12px 9px}.abc-learning-kicker{font-size:8px;letter-spacing:.9px}.abc-learning-heading strong{font-size:12px}.abc-marquee-group{gap:7px;padding-right:7px}.abc-marquee-group span{width:29px;height:31px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.abc-marquee-track{animation:none;transform:none}.abc-marquee-group[aria-hidden="true"]{display:none}}
+
+
+/* Number learning ribbon — 1 to 100, matching the ABC strip */
+.number-learning{position:relative;overflow:hidden;margin:16px 0 2px;padding:13px 0 12px;border:1px solid rgba(47,111,76,.14);border-radius:17px;background:linear-gradient(110deg,#f1f8ef 0%,#edf6f5 52%,#f8f5e9 100%);box-shadow:0 5px 16px rgba(32,83,52,.07)}
+.number-learning-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 15px 10px}
+.number-learning-kicker{font:800 9px/1.2 'Nunito',sans-serif;letter-spacing:1.15px;color:#43805a}
+.number-learning-heading strong{font:800 13px/1.25 'Nunito',sans-serif;color:#24583b}
+.number-marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.number-marquee-track{display:flex;width:max-content;animation:number-scroll 58s linear infinite;will-change:transform}
+.number-marquee-group{display:flex;flex:none;align-items:center;gap:7px;padding-right:7px}
+.number-marquee-group span{display:grid;place-items:center;flex:none;min-width:31px;height:32px;padding:0 5px;border:1px solid rgba(49,105,68,.10);border-radius:9px;background:rgba(255,255,255,.84);box-shadow:0 2px 5px rgba(36,83,51,.06);font:800 13px/1 'Nunito',sans-serif;font-variant-numeric:tabular-nums;color:#28784b}
+.number-marquee-group span:nth-child(4n+2){color:#397fbd}
+.number-marquee-group span:nth-child(4n+3){color:#d28b2e}
+.number-marquee-group span:nth-child(4n){color:#c76570}
+@keyframes number-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(hover:hover){.number-learning:hover .number-marquee-track{animation-play-state:paused}}
+@media(max-width:420px){.number-learning{margin:14px 0 1px;padding:12px 0 11px;border-radius:15px}.number-learning-heading{padding:0 12px 9px}.number-learning-kicker{font-size:8px;letter-spacing:.9px}.number-learning-heading strong{font-size:12px}.number-marquee-group{gap:6px;padding-right:6px}.number-marquee-group span{min-width:29px;height:30px;font-size:12px;padding:0 4px}}
+@media(prefers-reduced-motion:reduce){.number-marquee-track{animation:none;transform:none}.number-marquee-group[aria-hidden="true"]{display:none}}
