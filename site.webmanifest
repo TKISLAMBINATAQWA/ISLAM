@@ -1,13 +1,46 @@
 {
   "name": "TK ISLAM BINA TAQWA",
-  "short_name": "Bina Taqwa",
+  "short_name": "TK ISLAM BINA TAQWA",
   "lang": "id",
   "dir": "ltr",
-  "categories": ["education", "kids"],
+  "categories": [
+    "education",
+    "kids"
+  ],
   "shortcuts": [
-    { "name": "Galeri Kegiatan", "short_name": "Galeri", "url": "/#galeri", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Info Pendaftaran", "short_name": "Daftar", "url": "/#daftar", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Hubungi Sekolah", "short_name": "Kontak", "url": "/#kontak", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Galeri Kegiatan",
+      "short_name": "Galeri",
+      "url": "/#galeri",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Info Pendaftaran",
+      "short_name": "Daftar",
+      "url": "/#daftar",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Hubungi Sekolah",
+      "short_name": "Kontak",
+      "url": "/#kontak",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ],
   "description": "Tumbuh Ceria • Berakhlak Mulia. Belajar, bermain, dan mengenal nilai-nilai Islam.",
   "id": "/",
