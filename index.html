@@ -130,6 +130,42 @@
       #kontak.contact-section>.social-app-card{margin-top:26px!important;padding-top:22px!important}
     }
 
+  
+    /* Social links stay in one horizontal row and share the main contact section */
+    #kontak.contact-section>.social-app-card{
+      margin:24px auto 0!important;padding:20px clamp(14px,2.5vw,24px)!important;
+      border:1px solid #dcebe0!important;border-radius:20px!important;
+      background:linear-gradient(145deg,#f5faf6,#eaf4ed)!important;
+      box-shadow:0 7px 20px rgba(31,86,51,.055)!important;
+    }
+    #kontak .social-section-kicker{display:none!important}
+    #kontak .social-app-card h3{margin:0 0 7px!important}
+    #kontak .social-app-card>p{margin:0 auto 16px!important}
+    #kontak .social-app-card .social-links{
+      display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+      gap:12px!important;max-width:100%!important;
+    }
+    #kontak .social-app-card .social-links>a{
+      justify-content:center!important;min-height:64px!important;
+      padding:10px 12px!important;
+    }
+    @media(max-width:700px){
+      #kontak.contact-section>.social-app-card{margin-top:18px!important;padding:16px 10px!important}
+      #kontak .social-app-card>p{margin-bottom:12px!important}
+      #kontak .social-app-card .social-links{
+        grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;
+      }
+      #kontak .social-app-card .social-links>a{
+        flex-direction:column!important;justify-content:center!important;gap:5px!important;
+        min-height:76px!important;padding:8px 3px!important;text-align:center!important;
+      }
+      #kontak .social-app-card .social-links>a .social-icon{
+        flex:0 0 32px!important;width:32px!important;height:32px!important;border-radius:10px!important;
+      }
+      #kontak .social-app-card .social-links>a b{font-size:10px!important}
+      #kontak .social-app-card .social-links>a small{display:none!important}
+    }
+
   </style>
 
   <meta name="msapplication-navbutton-color" content="#12412D">
@@ -680,7 +716,6 @@
 
 </div>
       <div class="social-section social-app-card">
-        <span class="social-section-kicker">MEDIA SOSIAL SEKOLAH</span>
         <h3>Ikuti keseruan kami di media sosial</h3>
         <p>Lihat kabar terbaru, kegiatan, dan momen istimewa TK Islam Bina Taqwa.</p>
         <div class="social-links">
