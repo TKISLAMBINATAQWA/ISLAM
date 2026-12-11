@@ -77,12 +77,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=footer-app-polish-20261211">
-  <link rel="stylesheet" href="app-mode.css?v=app-experience-20261211-04">
+  <link rel="stylesheet" href="app-mode.css?v=install-button-20261211-01">
   <meta name="msapplication-navbutton-color" content="#12412D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bina Taqwa">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script>
+    // Simpan prompt instalasi Chrome sedini mungkin agar tidak terlewat.
+    window.__tkInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      window.__tkInstallPrompt = event;
+      window.dispatchEvent(new Event('tk-install-ready'));
+    });
+    window.addEventListener('appinstalled', () => {
+      window.__tkInstallPrompt = null;
+      document.documentElement.classList.add('is-standalone');
+    });
+  </script>
+ </head>
 <body>
   <div class="app-splash" id="appSplash" aria-hidden="true">
     <div class="app-splash-inner">
@@ -520,6 +534,10 @@
     <a class="app-nav-item" href="#kegiatan" data-app-target="kegiatan" aria-label="Kegiatan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4m8-4v4M3 9h18m-13 4h3m-3 4h6"/></svg><span>Kegiatan</span></a>
     <a class="app-nav-item" href="#galeri" data-app-target="galeri" aria-label="Galeri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Galeri</span></a>
     <a class="app-nav-item" href="#kontak" data-app-target="kontak" aria-label="Kontak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 9.2c.7 2.4 2 3.7 4.4 4.4"/></svg><span>Kontak</span></a>
+    <button class="app-nav-item app-install-button" id="appInstallButton" type="button" aria-label="Pasang aplikasi TK Islam Bina Taqwa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <span>Pasang</span>
+    </button>
   </nav>
 
 
