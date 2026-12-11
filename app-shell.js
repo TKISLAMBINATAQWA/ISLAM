@@ -6,7 +6,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  });
 }
 
-/* Reliable mobile PWA install control */
+/* App navigation and native PWA installation */
 (() => {
  const items=[...document.querySelectorAll('.app-nav-item')];
  const sections=items.map(item=>document.getElementById(item.dataset.appTarget)).filter(Boolean);
@@ -23,25 +23,50 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   sections.forEach(section=>observer.observe(section));
  }
  items.forEach(item=>item.addEventListener('click',()=>activate(item.dataset.appTarget)));
+
  const installButtons=[...document.querySelectorAll('#appInstallButton')];
  if(!installButtons.length)return;
  let deferredPrompt=null;
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
  const showButtons=()=>installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
- showButtons();
+ const setLabel=value=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent=value;});
+ const showInstallHelp=()=>{
+  let panel=document.getElementById('pwaInstallHelp');
+  if(!panel){
+   panel=document.createElement('div');
+   panel.id='pwaInstallHelp';
+   panel.setAttribute('role','dialog');
+   panel.setAttribute('aria-modal','true');
+   panel.setAttribute('aria-labelledby','pwaInstallTitle');
+   panel.innerHTML='<div class="pwa-install-backdrop" data-close-install></div><section class="pwa-install-card"><button class="pwa-install-close" type="button" aria-label="Tutup" data-close-install>×</button><div class="pwa-install-symbol" aria-hidden="true">↓</div><h2 id="pwaInstallTitle">Pasang Aplikasi TK ISLAM BINA TAQWA</h2><p>Aplikasi dapat dipasang langsung jika browser menyediakan tombol instalasi.</p><ol><li>Buka situs ini melalui Google Chrome.</li><li>Tekan menu titik tiga <strong>⋮</strong> di kanan atas.</li><li>Pilih <strong>Install app</strong> atau <strong>Tambahkan ke layar utama</strong>.</li><li>Konfirmasi pemasangan.</li></ol><p class="pwa-install-note">Jika pilihan belum tersedia, pastikan koneksi internet aktif dan coba lagi beberapa saat kemudian.</p></section>';
+   document.body.appendChild(panel);
+   panel.addEventListener('click',event=>{if(event.target.closest('[data-close-install]'))panel.remove();});
+  }
+ };
  window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault();deferredPrompt=event;showButtons();
+  event.preventDefault();
+  deferredPrompt=event;
+  showButtons();
+  setLabel('Pasang Aplikasi');
  });
  installButtons.forEach(button=>button.addEventListener('click',async()=>{
+  if(standalone()){setLabel('Sudah Terpasang');return;}
   if(deferredPrompt){
-   deferredPrompt.prompt();
-   const choice=await deferredPrompt.userChoice;
-   deferredPrompt=null;
-   if(choice?.outcome==='accepted')button.querySelector('span')?.replaceChildren('Terpasang');
+   try{
+    deferredPrompt.prompt();
+    const choice=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(choice?.outcome==='accepted')setLabel('Terpasang');
+   }catch(error){
+    console.warn('PWA install prompt unavailable:',error);
+    deferredPrompt=null;
+    showInstallHelp();
+   }
    return;
   }
-  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-  if(standalone){window.alert('Aplikasi TK ISLAM BINA TAQWA sudah terpasang di perangkat ini.');return;}
-  window.alert('Untuk memasang aplikasi: buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”. Jika pilihan belum muncul, buka situs ini langsung melalui Google Chrome dan pastikan koneksi internet aktif.');
+  showInstallHelp();
  }));
- window.addEventListener('appinstalled',()=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent='Terpasang';}));
+ window.addEventListener('appinstalled',()=>setLabel('Terpasang'));
+ if(standalone())setLabel('Sudah Terpasang');
+ showButtons();
 })();
