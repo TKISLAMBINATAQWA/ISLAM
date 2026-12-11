@@ -14,8 +14,14 @@
 
   const loginPanel = $('loginPanel');
   const dashboard = $('dashboard');
+  const forgotPasswordPanel = $('forgotPasswordPanel');
+  const newPasswordPanel = $('newPasswordPanel');
   const loginForm = $('loginForm');
   const loginMessage = $('loginMessage');
+  const forgotPasswordForm = $('forgotPasswordForm');
+  const resetMessage = $('resetMessage');
+  const newPasswordForm = $('newPasswordForm');
+  const newPasswordMessage = $('newPasswordMessage');
   const dashboardMessage = $('dashboardMessage');
   const uploadForm = $('uploadForm');
   const uploadButton = $('uploadButton');
@@ -77,6 +83,24 @@
 
   function showLogin() {
     loginPanel.hidden = false;
+    forgotPasswordPanel.hidden = true;
+    newPasswordPanel.hidden = true;
+    dashboard.hidden = true;
+  }
+
+  function showForgotPassword() {
+    loginPanel.hidden = true;
+    forgotPasswordPanel.hidden = false;
+    newPasswordPanel.hidden = true;
+    dashboard.hidden = true;
+    $('resetEmail').value = $('email').value.trim();
+    message(resetMessage, '');
+  }
+
+  function showNewPassword() {
+    loginPanel.hidden = true;
+    forgotPasswordPanel.hidden = true;
+    newPasswordPanel.hidden = false;
     dashboard.hidden = true;
   }
 
@@ -101,6 +125,76 @@
   }
 
   client = window.supabase.createClient(url, key);
+
+  // TAMPILKAN FORM PEMULIHAN PASSWORD
+  $('showForgotPassword').addEventListener('click', showForgotPassword);
+  $('backToLogin').addEventListener('click', showLogin);
+
+  // KIRIM EMAIL RESET PASSWORD
+  forgotPasswordForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const email = $('resetEmail').value.trim();
+    const button = $('sendResetButton');
+
+    busy(button, true, 'Mengirim tautan...');
+    message(resetMessage, 'Meminta tautan pemulihan password...');
+
+    try {
+      const redirectTo = new URL(window.location.pathname, window.location.origin);
+      redirectTo.searchParams.set('reset-password', '1');
+
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectTo.toString()
+      });
+
+      if (error) throw error;
+
+      message(resetMessage,
+        'Jika email terdaftar, tautan pemulihan akan dikirim. Periksa kotak masuk dan folder spam.'
+      );
+    } catch (error) {
+      message(resetMessage, 'Gagal mengirim tautan: ' + error.message, true);
+    } finally {
+      busy(button, false);
+    }
+  });
+
+  // SIMPAN PASSWORD BARU DARI TAUTAN EMAIL
+  newPasswordForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const password = $('newPassword').value;
+    const confirmation = $('confirmNewPassword').value;
+    const button = $('saveNewPasswordButton');
+
+    if (password.length < 8)
+      return message(newPasswordMessage, 'Password minimal 8 karakter.', true);
+
+    if (password !== confirmation)
+      return message(newPasswordMessage, 'Kedua password belum sama.', true);
+
+    busy(button, true, 'Menyimpan password...');
+    message(newPasswordMessage, 'Memperbarui password akun...');
+
+    try {
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!sessionData.session)
+        throw new Error('Sesi pemulihan tidak ditemukan. Minta tautan reset yang baru.');
+
+      const { error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+
+      await client.auth.signOut();
+      newPasswordForm.reset();
+      history.replaceState({}, document.title, window.location.pathname);
+      showLogin();
+      message(loginMessage, 'Password berhasil diperbarui. Silakan login dengan password baru.');
+    } catch (error) {
+      message(newPasswordMessage, 'Gagal memperbarui password: ' + error.message, true);
+    } finally {
+      busy(button, false);
+    }
+  });
 
   // LOGIN ADMIN
   loginForm.addEventListener('submit', async event => {
@@ -457,6 +551,22 @@
 
   // PERIKSA SESI LOGIN
   async function refreshSession() {
+    const params = new URLSearchParams(window.location.search);
+    const isPasswordRecovery = params.get('reset-password') === '1';
+
+    if (isPasswordRecovery) {
+      showNewPassword();
+      const { data, error } = await client.auth.getSession();
+
+      if (error || !data.session) {
+        message(newPasswordMessage,
+          'Tautan reset tidak valid atau sudah kedaluwarsa. Silakan minta tautan baru.',
+          true
+        );
+      }
+      return;
+    }
+
     const { data, error } = await client.auth.getSession();
 
     if (error) {
