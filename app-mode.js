@@ -48,7 +48,7 @@
   document.querySelectorAll('.app-quick-tile[data-open-details]').forEach((tile) => {
     tile.addEventListener('click', () => {
       const target = document.querySelector(tile.getAttribute('href'));
-      const details = target?.querySelector('details');
+      const details = target?.matches('details') ? target : target?.querySelector('details');
       if (details) details.open = true;
     });
   });
