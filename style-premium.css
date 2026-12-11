@@ -3836,3 +3836,63 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
  .program-feature-content p{font-size:12px!important;line-height:1.65!important}
 }
 @media(prefers-reduced-motion:reduce){.program-feature-content{animation:none!important}}
+
+
+/* PROGRAM SECTION: one Kegiatan-style disclosure containing all four programs */
+.program-section .section-wrap{
+  width:min(100% - 28px,900px)!important;
+  padding:clamp(18px,3vw,30px)!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.program-section .program-category-heading{
+  margin-bottom:18px!important;
+}
+.program-section .program-disclosure{
+  display:block!important;
+  width:100%;margin:0 auto!important;
+  border:1px solid var(--app-line)!important;
+  border-radius:20px!important;
+  background:rgba(245,250,246,.72)!important;
+  box-shadow:var(--app-shadow)!important;
+  overflow:hidden!important;
+}
+.program-section .program-disclosure>.org-disclosure-toggle{
+  min-height:82px!important;
+  padding:14px 17px!important;
+}
+.program-section .program-disclosure-panel{
+  display:grid;gap:12px;
+  padding:14px!important;
+  border-top:1px solid rgba(211,231,218,.8);
+}
+.program-section .program-feature-list{
+  display:grid!important;grid-template-columns:1fr!important;gap:12px!important;
+}
+.program-section .program-feature-card{
+  margin:0!important;
+  border-radius:18px!important;
+}
+.program-section .program-feature-summary{
+  padding:15px 13px 12px!important;
+}
+.program-section .program-feature-summary h3{
+  font-size:21px!important;margin-top:11px!important;
+}
+.program-section .program-feature-summary .program-feature-divider{
+  margin:12px auto!important;
+}
+.program-section .program-feature-teaser{margin-bottom:10px!important}
+.program-section .program-feature-content{
+  border-top:1px solid rgba(211,231,218,.7);
+  padding-top:13px!important;
+}
+@media(max-width:700px){
+ .program-section .section-wrap{width:calc(100% - 22px)!important;padding:18px 0!important}
+ .program-section .program-category-heading{margin-bottom:16px!important}
+ .program-section .program-disclosure>.org-disclosure-toggle{min-height:76px!important;padding:12px 13px!important}
+ .program-section .program-disclosure-panel{padding:10px!important;gap:10px}
+ .program-section .program-feature-list{gap:10px!important}
+ .program-section .program-feature-summary{padding:14px 11px 11px!important}
+ .program-section .program-feature-summary h3{font-size:20px!important}
+}
