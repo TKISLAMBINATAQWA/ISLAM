@@ -22,7 +22,34 @@
         <label for="email">Email admin</label><input id="email" type="email" autocomplete="username" required placeholder="admin@sekolah.sch.id">
         <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
         <button class="button button-primary" type="submit">Masuk ke Panel <span>→</span></button>
-      </form><p id="loginMessage" class="form-message" role="status"></p>
+      </form>
+      <button class="admin-text-button" id="showForgotPassword" type="button">Lupa password?</button>
+      <p id="loginMessage" class="form-message" role="status"></p>
+    </section>
+    <section class="admin-panel admin-auth-panel" id="forgotPasswordPanel" hidden>
+      <div class="admin-icon" aria-hidden="true">✉️</div>
+      <h2>Reset Password</h2>
+      <p class="muted">Masukkan email akun admin. Kami akan mengirim tautan untuk membuat password baru.</p>
+      <form id="forgotPasswordForm" class="admin-form">
+        <label for="resetEmail">Email admin</label>
+        <input id="resetEmail" type="email" autocomplete="username" required placeholder="Email akun admin">
+        <button class="button button-primary" type="submit" id="sendResetButton">Kirim Tautan Reset →</button>
+      </form>
+      <button class="admin-text-button" id="backToLogin" type="button">Kembali ke Login</button>
+      <p id="resetMessage" class="form-message" role="status"></p>
+    </section>
+    <section class="admin-panel admin-auth-panel" id="newPasswordPanel" hidden>
+      <div class="admin-icon" aria-hidden="true">🔑</div>
+      <h2>Buat Password Baru</h2>
+      <p class="muted">Buat password baru untuk akun admin sekolah.</p>
+      <form id="newPasswordForm" class="admin-form">
+        <label for="newPassword">Password baru</label>
+        <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Minimal 8 karakter">
+        <label for="confirmNewPassword">Ulangi password baru</label>
+        <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Ulangi password baru">
+        <button class="button button-primary" type="submit" id="saveNewPasswordButton">Simpan Password Baru →</button>
+      </form>
+      <p id="newPasswordMessage" class="form-message" role="status"></p>
     </section>
     <section class="admin-panel admin-dashboard" id="dashboard" hidden>
       <div class="dashboard-top"><div><span class="section-kicker">SELAMAT DATANG</span><h2>Kelola Galeri Sekolah</h2><p class="muted" id="adminEmail"></p></div><button id="logoutButton" class="button button-soft" type="button">Keluar</button></div>
