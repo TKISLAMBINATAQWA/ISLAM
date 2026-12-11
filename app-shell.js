@@ -27,30 +27,62 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  const installButtons=[...document.querySelectorAll('#appInstallButton')];
  if(!installButtons.length)return;
  let deferredPrompt=null;
+ let statusTimer=null;
  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
  const showButtons=()=>installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
  const setLabel=value=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent=value;});
+ const showInstallStatus=message=>{
+  let status=document.getElementById('appInstallStatus');
+  if(!status){
+   status=document.createElement('div');
+   status.id='appInstallStatus';
+   status.setAttribute('role','status');
+   status.setAttribute('aria-live','polite');
+   Object.assign(status.style,{
+    position:'fixed',left:'50%',bottom:'calc(86px + env(safe-area-inset-bottom, 0px))',
+    transform:'translateX(-50%)',width:'min( calc(100% - 32px), 420px)',
+    padding:'14px 16px',borderRadius:'16px',background:'#123f2b',color:'#fff',
+    font:'600 14px/1.5 system-ui,sans-serif',textAlign:'center',
+    boxShadow:'0 10px 30px rgba(0,0,0,.22)',zIndex:'99999'
+   });
+   document.body.appendChild(status);
+  }
+  status.textContent=message;
+  status.hidden=false;
+  clearTimeout(statusTimer);
+  statusTimer=setTimeout(()=>{status.hidden=true;},6500);
+ };
  window.addEventListener('beforeinstallprompt',event=>{
   event.preventDefault();
   deferredPrompt=event;
   showButtons();
  });
  installButtons.forEach(button=>button.addEventListener('click',async()=>{
-  if(standalone()){setLabel('Sudah Terpasang');return;}
-  if(deferredPrompt){
-   try{
-    deferredPrompt.prompt();
-    const choice=await deferredPrompt.userChoice;
-    deferredPrompt=null;
-    if(choice?.outcome==='accepted')setLabel('Terpasang');
-   }catch(error){
-    console.warn('PWA install prompt unavailable:',error);
-    deferredPrompt=null;
-   }
+  if(standalone()){setLabel('Sudah Terpasang');showInstallStatus('Aplikasi TK ISLAM BINA TAQWA sudah terpasang di perangkat ini.');return;}
+  if(!deferredPrompt){
+   showInstallStatus('Chrome belum menyediakan pemasangan langsung saat ini. Buka menu Chrome (⋮), lalu pilih “Tambahkan ke layar utama” atau “Install app”.');
    return;
   }
+  try{
+   const promptEvent=deferredPrompt;
+   deferredPrompt=null;
+   await promptEvent.prompt();
+   const choice=await promptEvent.userChoice;
+   if(choice?.outcome==='accepted'){
+    setLabel('Terpasang');
+    showInstallStatus('Aplikasi berhasil ditambahkan. Silakan buka dari ikon aplikasi di layar utama.');
+   }else{
+    showInstallStatus('Pemasangan belum dilanjutkan. Kamu bisa menekan Pasang lagi kapan saja jika Chrome menyediakan opsi tersebut.');
+   }
+  }catch(error){
+   console.warn('PWA install prompt unavailable:',error);
+   showInstallStatus('Chrome belum dapat membuka pemasangan langsung. Coba melalui menu Chrome (⋮) → “Tambahkan ke layar utama”.');
+  }
  }));
- window.addEventListener('appinstalled',()=>setLabel('Terpasang'));
+ window.addEventListener('appinstalled',()=>{
+  setLabel('Terpasang');
+  showInstallStatus('Aplikasi TK ISLAM BINA TAQWA berhasil dipasang.');
+ });
  if(standalone())setLabel('Terpasang');
  showButtons();
 })();
