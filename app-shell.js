@@ -6,7 +6,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  });
 }
 
-/* App navigation and native PWA installation */
+/* Reliable mobile PWA install control */
 (() => {
  const items=[...document.querySelectorAll('.app-nav-item')];
  const sections=items.map(item=>document.getElementById(item.dataset.appTarget)).filter(Boolean);
@@ -23,66 +23,25 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   sections.forEach(section=>observer.observe(section));
  }
  items.forEach(item=>item.addEventListener('click',()=>activate(item.dataset.appTarget)));
-
  const installButtons=[...document.querySelectorAll('#appInstallButton')];
  if(!installButtons.length)return;
  let deferredPrompt=null;
- let statusTimer=null;
- const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
  const showButtons=()=>installButtons.forEach(button=>{button.hidden=false;button.style.display='flex';});
- const setLabel=value=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent=value;});
- const showInstallStatus=message=>{
-  let status=document.getElementById('appInstallStatus');
-  if(!status){
-   status=document.createElement('div');
-   status.id='appInstallStatus';
-   status.setAttribute('role','status');
-   status.setAttribute('aria-live','polite');
-   Object.assign(status.style,{
-    position:'fixed',left:'50%',bottom:'calc(86px + env(safe-area-inset-bottom, 0px))',
-    transform:'translateX(-50%)',width:'min( calc(100% - 32px), 420px)',
-    padding:'14px 16px',borderRadius:'16px',background:'#123f2b',color:'#fff',
-    font:'600 14px/1.5 system-ui,sans-serif',textAlign:'center',
-    boxShadow:'0 10px 30px rgba(0,0,0,.22)',zIndex:'99999'
-   });
-   document.body.appendChild(status);
-  }
-  status.textContent=message;
-  status.hidden=false;
-  clearTimeout(statusTimer);
-  statusTimer=setTimeout(()=>{status.hidden=true;},6500);
- };
+ showButtons();
  window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault();
-  deferredPrompt=event;
-  showButtons();
+  event.preventDefault();deferredPrompt=event;showButtons();
  });
  installButtons.forEach(button=>button.addEventListener('click',async()=>{
-  if(standalone()){setLabel('Sudah Terpasang');showInstallStatus('Aplikasi TK ISLAM BINA TAQWA sudah terpasang di perangkat ini.');return;}
-  if(!deferredPrompt){
-   showInstallStatus('Chrome belum menyediakan pemasangan langsung saat ini. Buka menu Chrome (⋮), lalu pilih “Tambahkan ke layar utama” atau “Install app”.');
+  if(deferredPrompt){
+   deferredPrompt.prompt();
+   const choice=await deferredPrompt.userChoice;
+   deferredPrompt=null;
+   if(choice?.outcome==='accepted')button.querySelector('span')?.replaceChildren('Terpasang');
    return;
   }
-  try{
-   const promptEvent=deferredPrompt;
-   deferredPrompt=null;
-   await promptEvent.prompt();
-   const choice=await promptEvent.userChoice;
-   if(choice?.outcome==='accepted'){
-    setLabel('Terpasang');
-    showInstallStatus('Aplikasi berhasil ditambahkan. Silakan buka dari ikon aplikasi di layar utama.');
-   }else{
-    showInstallStatus('Pemasangan belum dilanjutkan. Kamu bisa menekan Pasang lagi kapan saja jika Chrome menyediakan opsi tersebut.');
-   }
-  }catch(error){
-   console.warn('PWA install prompt unavailable:',error);
-   showInstallStatus('Chrome belum dapat membuka pemasangan langsung. Coba melalui menu Chrome (⋮) → “Tambahkan ke layar utama”.');
-  }
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(standalone){window.alert('Aplikasi TK ISLAM BINA TAQWA sudah terpasang di perangkat ini.');return;}
+  window.alert('Untuk memasang aplikasi: buka menu Chrome (⋮), lalu pilih “Install app” atau “Tambahkan ke layar utama”. Jika pilihan belum muncul, buka situs ini langsung melalui Google Chrome dan pastikan koneksi internet aktif.');
  }));
- window.addEventListener('appinstalled',()=>{
-  setLabel('Terpasang');
-  showInstallStatus('Aplikasi TK ISLAM BINA TAQWA berhasil dipasang.');
- });
- if(standalone())setLabel('Terpasang');
- showButtons();
+ window.addEventListener('appinstalled',()=>installButtons.forEach(button=>{const label=button.querySelector('span');if(label)label.textContent='Terpasang';}));
 })();
