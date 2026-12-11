@@ -45,6 +45,17 @@
   }
 
 
+
+  // Menu Profil harus berhenti tepat di kartu Profil Sekolah, bukan di Sambutan.
+  const profileTile = document.querySelector('.app-quick-tile[data-scroll-profile]');
+  profileTile?.addEventListener('click', (event) => {
+    const section = document.getElementById('profilSekolah');
+    if (!section) return;
+    event.preventDefault();
+    history.replaceState(null, '', '#profilSekolah');
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   document.querySelectorAll('.app-quick-tile[data-open-details]').forEach((tile) => {
     tile.addEventListener('click', () => {
       const target = document.querySelector(tile.getAttribute('href'));
