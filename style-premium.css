@@ -4361,3 +4361,25 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
   #kontak .social-standalone-card .social-links{gap:5px!important}
   #kontak .social-standalone-card .social-links>a{padding-inline:2px!important}
 }
+
+
+/* DESKTOP NAV FIX — floating app dock is mobile-only */
+@media screen and (min-width:701px){
+  .app-bottom-nav,
+  nav.app-bottom-nav{
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+  body{padding-bottom:0!important}
+}
+@media screen and (max-width:700px){
+  .app-bottom-nav,
+  nav.app-bottom-nav{
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+}
