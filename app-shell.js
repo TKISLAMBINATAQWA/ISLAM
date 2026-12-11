@@ -34,7 +34,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   event.preventDefault();
   deferredPrompt=event;
   showButtons();
-  setLabel('Pasang Aplikasi');
  });
  installButtons.forEach(button=>button.addEventListener('click',async()=>{
   if(standalone()){setLabel('Sudah Terpasang');return;}
@@ -52,6 +51,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   }
  }));
  window.addEventListener('appinstalled',()=>setLabel('Terpasang'));
- if(standalone())setLabel('Sudah Terpasang');
+ if(standalone())setLabel('Terpasang');
  showButtons();
 })();
