@@ -188,7 +188,7 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 
 /* Greeting clock — clear date line and dedicated live time pill */
 .app-greeting-copy{align-items:flex-start;gap:5px!important}
-.app-greeting-copy .app-greeting-date{display:block;color:rgba(255,255,255,.72);font:600 12px/1.45 'Nunito',sans-serif;letter-spacing:.12px;text-transform:capitalize}
+.app-greeting-copy .app-greeting-date{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin-top:2px;padding:6px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font:600 12px/1.35 'Nunito',sans-serif;letter-spacing:.12px;text-transform:capitalize}.app-greeting-date svg{width:15px;height:15px;flex:none;fill:none;stroke:#bce8c8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.app-greeting-date span{min-width:0;overflow-wrap:anywhere}
 .app-greeting-clock{display:inline-flex;align-items:center;gap:7px;margin-top:5px;padding:7px 11px;width:max-content;max-width:100%;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .app-greeting-clock svg{width:16px;height:16px;flex:none;fill:none;stroke:#bce8c8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .app-greeting-clock strong{font:800 17px/1 'Nunito',sans-serif;letter-spacing:1.1px;font-variant-numeric:tabular-nums;color:#fff}
