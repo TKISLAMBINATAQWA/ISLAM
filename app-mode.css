@@ -196,26 +196,23 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 @media(max-width:420px){.app-greeting{gap:8px;padding:14px 13px}.app-greeting-copy strong{font-size:16px}.app-greeting-copy .app-greeting-date{font-size:11px}.app-greeting-clock{padding:7px 9px;gap:6px}.app-greeting-clock strong{font-size:16px}.app-greeting-mascot{width:54px;height:54px}}
 
 
-/* ABC learning cards — uppercase, lowercase and simple word examples */
-.abc-learning{position:relative;overflow:hidden;margin:13px 0 17px;padding:13px 0 12px;border:1px solid rgba(42,112,72,.14);border-radius:18px;background:linear-gradient(110deg,#edf7ef 0%,#edf6f8 52%,#fbf5e7 100%);box-shadow:0 6px 18px rgba(32,83,52,.07)}
-.abc-learning-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 15px 11px}
+/* ABC alphabet ribbon — gentle, seamless and responsive */
+.abc-learning{position:relative;overflow:hidden;margin:13px 0 17px;padding:13px 0 12px;border:1px solid rgba(42,112,72,.13);border-radius:17px;background:linear-gradient(110deg,#f1f8ef 0%,#edf6f5 52%,#f8f5e9 100%);box-shadow:0 5px 16px rgba(32,83,52,.07)}
+.abc-learning-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 15px 10px}
 .abc-learning-kicker{font:800 9px/1.2 'Nunito',sans-serif;letter-spacing:1.15px;color:#43805a}
-.abc-learning-heading strong{font:900 14px/1.25 'Nunito',sans-serif;color:#24583b}
-.abc-marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
+.abc-learning-heading strong{font:800 13px/1.25 'Nunito',sans-serif;color:#24583b}
+.abc-marquee{overflow:hidden;width:100%;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
 .abc-marquee-track{display:flex;width:max-content;animation:abc-letter-scroll 120s linear infinite;will-change:transform}
-.abc-marquee-group{display:flex;flex:none;align-items:stretch;gap:9px;padding:1px 9px 3px 1px}
-.abc-letter-card{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:57px;height:57px;border:1px solid rgba(49,105,68,.12);border-radius:13px;background:rgba(255,255,255,.92);box-shadow:0 3px 8px rgba(36,83,51,.07)}
-.abc-letter-pair{display:flex;align-items:baseline;gap:3px;line-height:1}
-.abc-letter-pair strong{font:900 22px/1 'Nunito',sans-serif;color:#28784b}
-.abc-letter-pair b{font:800 17px/1 'Nunito',sans-serif;color:#6b9b7a}
-.abc-letter-card small{font:800 8px/1.1 'Nunito',sans-serif;letter-spacing:.1px;color:#607b69}
-.abc-letter-card:nth-child(4n+2) .abc-letter-pair strong{color:#397fbd}
-.abc-letter-card:nth-child(4n+3) .abc-letter-pair strong{color:#d28b2e}
-.abc-letter-card:nth-child(4n) .abc-letter-pair strong{color:#c76570}
+.abc-marquee-group{display:flex;flex:none;align-items:center;gap:9px;padding-right:9px}
+.abc-marquee-group span{display:grid;place-items:center;flex:none;width:32px;height:34px;border:1px solid rgba(49,105,68,.10);border-radius:10px;background:rgba(255,255,255,.82);box-shadow:0 2px 5px rgba(36,83,51,.06);font:900 17px/1 'Nunito',sans-serif;color:#28784b}
+.abc-marquee-group span:nth-child(4n+2){color:#397fbd}
+.abc-marquee-group span:nth-child(4n+3){color:#d28b2e}
+.abc-marquee-group span:nth-child(4n){color:#c76570}
 @keyframes abc-letter-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(hover:hover){.abc-learning:hover .abc-marquee-track{animation-play-state:paused}}
-@media(max-width:420px){.abc-learning{margin:11px 0 14px;padding:12px 0 11px;border-radius:16px}.abc-learning-heading{padding:0 12px 10px}.abc-learning-kicker{font-size:8px;letter-spacing:.9px}.abc-learning-heading strong{font-size:12px}.abc-marquee-group{gap:7px;padding-right:7px}.abc-letter-card{width:53px;height:54px;border-radius:12px}.abc-letter-pair strong{font-size:20px}.abc-letter-pair b{font-size:16px}.abc-letter-card small{font-size:7.5px}}
+@media(max-width:420px){.abc-learning{margin:11px 0 14px;padding:12px 0 11px;border-radius:15px}.abc-learning-heading{padding:0 12px 9px}.abc-learning-kicker{font-size:8px;letter-spacing:.9px}.abc-learning-heading strong{font-size:12px}.abc-marquee-group{gap:7px;padding-right:7px}.abc-marquee-group span{width:29px;height:31px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.abc-marquee-track{animation:none;transform:none}.abc-marquee-group[aria-hidden="true"]{display:none}}
+
 
 /* Number learning ribbon — 1 to 100, matching the ABC strip */
 .number-learning{position:relative;overflow:hidden;margin:16px 0 2px;padding:13px 0 12px;border:1px solid rgba(47,111,76,.14);border-radius:17px;background:linear-gradient(110deg,#f1f8ef 0%,#edf6f5 52%,#f8f5e9 100%);box-shadow:0 5px 16px rgba(32,83,52,.07)}
