@@ -170,27 +170,29 @@
    setCoach('Tidak apa-apa. Cari jawaban yang benar. Bu Guru yakin kamu bisa!');
    return;
   }
-  answered=true;score++;playTone('correct');playTeacherFeedback('correct');
+  answered=true;score++;playTone('correct');const finalQuestion=index===active.items.length-1;if(!finalQuestion)playTeacherFeedback('correct');else setCoach('Selamat! Kamu menjawab semua soal dengan benar. Ayo pilih game lainnya!');
   container.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});
   feedback.textContent='Masya Allah! Jawabanmu benar. Hebat!';
   setCoach('Hebat! Dengarkan Bu Guru, setelah itu kita lanjutkan.');
   scoreText.textContent='Bintang: '+score+' ★';updateProgress(index+1,active.items.length);
   next.hidden=true;next.disabled=true;
   const advance=()=>{if(!active||!answered)return;if(index<active.items.length-1){index++;render()}else showResults()};
-  teacherFeedbackAudio.onended=advance;
-  window.setTimeout(()=>{if(answered&&active)advance()},8000);
+  if(finalQuestion){window.setTimeout(()=>{if(answered&&active)showResults()},650)}else{
+   teacherFeedbackAudio.onended=advance;
+   window.setTimeout(()=>{if(answered&&active)advance()},8000);
+  }
  }
  function renderPuzzle(){const item=active.items[index];playTone('prompt');playTeacherSegment(activeKey,index);selected=[];baseStage('SUSUN HURUF '+(index+1)+' DARI '+active.items.length,'Susun huruf menjadi sebuah kata!');if(item.visual){const visual=node('div','question-visual visual-puzzle');visual.append(node('span','visual-token',item.visual));stage.append(visual)}const hint=node('p','puzzle-hint','Petunjuk: '+item.hint);stage.append(hint);const slots=node('div','puzzle-slots');slots.id='puzzleSlots';for(let i=0;i<item.word.length;i++){const slot=node('div','puzzle-slot','?');slot.dataset.slot=String(i);slots.append(slot)}stage.append(slots);const bank=node('div','puzzle-bank');shuffle(item.scramble).forEach((letter,i)=>{const btn=node('button','puzzle-letter',letter);btn.type='button';btn.dataset.index=String(i);btn.addEventListener('click',()=>{if(btn.disabled||selected.length>=item.word.length)return;selected.push({letter,button:btn});btn.disabled=true;slots.children[selected.length-1].textContent=letter;slots.children[selected.length-1].classList.add('filled');if(selected.length===item.word.length)checkPuzzle(item,slots,bank)});bank.append(btn)});stage.append(bank);const reset=node('button','puzzle-reset','Ulangi susunan');reset.type='button';reset.addEventListener('click',()=>{selected=[];[...slots.children].forEach(s=>{s.textContent='?';s.classList.remove('filled')});bank.querySelectorAll('button').forEach(b=>b.disabled=false);$('puzzleFeedback').textContent='Susun lagi, ya!';});stage.append(reset);const feedback=node('p','feedback','');feedback.id='puzzleFeedback';stage.append(feedback);updateProgress(index,active.items.length);next.hidden=true;setCoach('Pilih huruf satu per satu untuk menyusun kata.');}
  function checkPuzzle(item,slots,bank){
   const answer=selected.map(x=>x.letter).join('');const feedback=$('puzzleFeedback');
   if(answer===item.word){
-   stopTeacherSegment();score++;playTone('correct');playTeacherFeedback('correct');
+   stopTeacherSegment();score++;playTone('correct');const finalPuzzle=index===active.items.length-1;if(!finalPuzzle)playTeacherFeedback('correct');else setCoach('Selamat! Semua susunan kata berhasil kamu selesaikan. Ayo pilih game lainnya!');
    feedback.textContent='Masya Allah! Kata '+item.word+' benar. Hebat!';
    setCoach('Dengarkan Bu Guru. Setelah itu kita lanjutkan.');
    slots.classList.add('solved');bank.querySelectorAll('button').forEach(b=>b.disabled=true);
    scoreText.textContent='Bintang: '+score+' ★';
-   teacherFeedbackAudio.onended=()=>advanceSpecial();
-   window.setTimeout(()=>{if(active&&active.kind==='puzzle'&&slots.classList.contains('solved'))advanceSpecial()},8000);
+   if(finalPuzzle)window.setTimeout(()=>{if(active&&active.kind==='puzzle'&&slots.classList.contains('solved'))showResults()},650);
+   else{teacherFeedbackAudio.onended=()=>advanceSpecial();window.setTimeout(()=>{if(active&&active.kind==='puzzle'&&slots.classList.contains('solved'))advanceSpecial()},8000);}
   }else{
    playTone('wrong');playTeacherFeedback('wrong');
    feedback.textContent='Belum tepat. Hurufnya belum sesuai. Coba susun kembali, ya.';
