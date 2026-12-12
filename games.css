@@ -164,8 +164,8 @@
 .sprite-hijaiyah{background-position:50% 50%}
 .sprite-shapes{background-position:100% 50%}
 .sprite-puzzle{background-position:0 100%}
-.sprite-habits{background-position:50% 100%}
-.sprite-memory{background-position:100% 100%}
+.sprite-habits{background-position:0 100%}
+.sprite-memory{background-position:50% 100%}
 .hero-art .teacher-art-sprite{
  position:relative;z-index:2;
  width:min(100%,310px);height:300px;
