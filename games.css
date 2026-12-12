@@ -22,3 +22,11 @@
 .result-stars{margin:10px 0;color:#e5b64e;font-size:34px;letter-spacing:3px}
 #nextQuestion[hidden]{display:none}
 @media(max-width:600px){.game-coach{margin:-5px 0 12px;padding:7px 9px}.game-coach img{width:36px;height:36px}.game-coach p{font-size:10px}.memory-grid{gap:7px;max-width:340px}.memory-card{border-radius:11px}.puzzle-slot{width:46px;height:51px}.puzzle-letter{width:47px;height:49px}}
+
+/* TEACHER WELCOME AUDIO — compact native player, user-initiated playback */
+.teacher-audio-card{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:470px;margin-top:13px;padding:11px 13px;border:1px solid #d5e8d9;border-radius:15px;background:rgba(255,255,255,.82);box-shadow:0 6px 18px rgba(40,90,54,.05)}
+.teacher-audio-card>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.teacher-audio-card b{font-size:11px;color:#286344}
+.teacher-audio-card small{font-size:9px;color:#789080;line-height:1.35}
+.teacher-audio-card audio{width:190px;height:36px;max-width:48%;}
+@media(max-width:600px){.teacher-audio-card{max-width:100%;margin-top:11px;padding:9px 10px;gap:8px}.teacher-audio-card b{font-size:10px}.teacher-audio-card small{font-size:8px}.teacher-audio-card audio{width:145px;max-width:50%;height:34px}}
