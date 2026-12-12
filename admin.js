@@ -112,7 +112,8 @@
 
     await Promise.all([
       loadManagedPhotos(),
-      loadOrganization()
+      loadOrganization(),
+      loadAnnouncements()
     ]);
   }
 
@@ -548,6 +549,133 @@
     if (!data?.length)
       target.textContent = 'Belum ada data struktur organisasi.';
   }
+
+
+  // PENGELOLAAN PENGUMUMAN
+  const announcementForm = $('announcementForm');
+  const announcementMessage = $('announcementMessage');
+  const announcementList = $('adminAnnouncements');
+  const announcementSaveButton = $('saveAnnouncementButton');
+
+  function resetAnnouncementForm() {
+    announcementForm?.reset();
+    $('announcementId').value = '';
+    $('announcementPublish').checked = true;
+    announcementSaveButton.textContent = 'Terbitkan Pengumuman';
+    $('cancelAnnouncementEdit').hidden = true;
+  }
+
+  function formatAnnouncementDate(value) {
+    if (!value) return 'Belum diterbitkan';
+    return new Intl.DateTimeFormat('id-ID', {
+      day: 'numeric', month: 'long', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Makassar'
+    }).format(new Date(value));
+  }
+
+  async function loadAnnouncements() {
+    if (!announcementList) return;
+    announcementList.innerHTML = '<div class="admin-empty">Memuat daftar pengumuman...</div>';
+    const { data, error } = await client.from('school_announcements')
+      .select('id,title,body,is_published,created_at,published_at')
+      .order('created_at', { ascending: false });
+    if (error) {
+      announcementList.innerHTML = '';
+      message(announcementMessage, 'Gagal memuat pengumuman: ' + error.message, true);
+      return;
+    }
+    $('announcementTotal').textContent = (data || []).length + ' pengumuman';
+    announcementList.innerHTML = '';
+    if (!data?.length) {
+      announcementList.innerHTML = '<div class="admin-empty">Belum ada pengumuman. Buat pengumuman pertama untuk Ayah dan Bunda.</div>';
+      return;
+    }
+    data.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'admin-announcement-item';
+      const copy = document.createElement('div');
+      copy.className = 'admin-announcement-copy';
+      const title = document.createElement('h5');
+      title.textContent = item.title;
+      const body = document.createElement('p');
+      body.textContent = item.body;
+      const meta = document.createElement('small');
+      meta.textContent = item.is_published ? 'Terbit · ' + formatAnnouncementDate(item.published_at) : 'Draft · belum ditampilkan';
+      copy.append(title, body, meta);
+      const status = document.createElement('span');
+      status.className = item.is_published ? 'admin-announcement-status is-published' : 'admin-announcement-status';
+      status.textContent = item.is_published ? 'Terbit' : 'Draft';
+      const actions = document.createElement('div');
+      actions.className = 'admin-announcement-actions';
+      const edit = document.createElement('button');
+      edit.type = 'button'; edit.className = 'announcement-edit-button'; edit.textContent = 'Edit';
+      edit.addEventListener('click', () => {
+        $('announcementId').value = item.id;
+        $('announcementTitle').value = item.title;
+        $('announcementBody').value = item.body;
+        $('announcementPublish').checked = item.is_published;
+        announcementSaveButton.textContent = 'Simpan Perubahan';
+        $('cancelAnnouncementEdit').hidden = false;
+        announcementForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      const toggle = document.createElement('button');
+      toggle.type = 'button'; toggle.className = 'announcement-toggle-button';
+      toggle.textContent = item.is_published ? 'Jadikan Draft' : 'Terbitkan';
+      toggle.addEventListener('click', async () => {
+        toggle.disabled = true;
+        const publish = !item.is_published;
+        const { error: updateError } = await client.from('school_announcements')
+          .update({ is_published: publish, published_at: publish ? new Date().toISOString() : null })
+          .eq('id', item.id);
+        if (updateError) message(announcementMessage, 'Gagal mengubah status: ' + updateError.message, true);
+        else { message(announcementMessage, publish ? 'Pengumuman berhasil diterbitkan.' : 'Pengumuman dipindahkan ke draft.'); await loadAnnouncements(); }
+      });
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'announcement-delete-button'; remove.textContent = 'Hapus';
+      remove.addEventListener('click', async () => {
+        if (!window.confirm('Hapus pengumuman ini secara permanen?')) return;
+        remove.disabled = true;
+        const { error: deleteError } = await client.from('school_announcements').delete().eq('id', item.id);
+        if (deleteError) { message(announcementMessage, 'Gagal menghapus: ' + deleteError.message, true); remove.disabled = false; }
+        else { message(announcementMessage, 'Pengumuman berhasil dihapus.'); await loadAnnouncements(); }
+      });
+      actions.append(edit, toggle, remove);
+      const top = document.createElement('div');
+      top.className = 'admin-announcement-item-top';
+      top.append(status);
+      card.append(top, copy, actions);
+      announcementList.append(card);
+    });
+  }
+
+  announcementForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const id = $('announcementId').value;
+    const title = $('announcementTitle').value.trim();
+    const body = $('announcementBody').value.trim();
+    const isPublished = $('announcementPublish').checked;
+    if (!title || !body) return message(announcementMessage, 'Judul dan isi pengumuman wajib diisi.', true);
+    busy(announcementSaveButton, true, 'Menyimpan pengumuman...');
+    message(announcementMessage, 'Menyimpan informasi pengumuman...');
+    try {
+      const payload = {
+        title, body, is_published: isPublished,
+        published_at: isPublished ? new Date().toISOString() : null
+      };
+      const result = id
+        ? await client.from('school_announcements').update(payload).eq('id', id)
+        : await client.from('school_announcements').insert(payload);
+      if (result.error) throw result.error;
+      resetAnnouncementForm();
+      message(announcementMessage, isPublished ? 'Pengumuman berhasil diterbitkan dan akan tampil di website.' : 'Draft pengumuman berhasil disimpan.');
+      await loadAnnouncements();
+    } catch (error) {
+      message(announcementMessage, 'Gagal menyimpan pengumuman: ' + error.message, true);
+    } finally {
+      busy(announcementSaveButton, false);
+    }
+  });
+  $('cancelAnnouncementEdit')?.addEventListener('click', resetAnnouncementForm);
 
   // PERIKSA SESI LOGIN
   async function refreshSession() {
