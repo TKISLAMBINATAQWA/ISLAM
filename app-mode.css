@@ -1027,3 +1027,9 @@ img,svg,video{max-width:100%}
   .school-page-main .org-disclosure:focus-within,
   .school-page-main .story-disclosure:focus-within{border-color:#b9d9c0!important;box-shadow:0 12px 28px rgba(36,86,54,.10)!important}
 }
+
+/* Keep the decorative children artwork behind readable page content */
+.school-page-main .school-info-section:after,
+.school-page-main .school-app-hub>section:after{z-index:0!important}
+.school-page-main .school-info-section>*,
+.school-page-main .school-app-hub>section>*{position:relative;z-index:1}
