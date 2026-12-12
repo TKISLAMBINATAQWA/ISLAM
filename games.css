@@ -41,3 +41,9 @@
 /* FREE AUDIO EXPERIENCE — auto greeting, gentle original Web Audio melody */
 .teacher-audio-card audio{width:150px;height:30px;opacity:.82}
 .game-sound-toggle[aria-pressed="true"]{background:#e8f5eb;border-color:#a9d2b3;color:#21643e}
+
+
+/* ORIGINAL GENERATED TEACHER ART */
+.hero-art img[src$="games-teacher.webp"]{width:auto;height:clamp(245px,31vw,355px);max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(33,83,48,.15));z-index:2}
+.teacher-note img[src$="games-teacher.webp"],.game-coach img[src$="games-teacher.webp"]{object-fit:contain;border-radius:12px;background:#edf7ed}
+@media(max-width:600px){.hero-art img[src$="games-teacher.webp"]{height:220px;width:auto}}
