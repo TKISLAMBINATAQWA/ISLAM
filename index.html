@@ -78,7 +78,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=desktop-bottom-nav-hidden-20261212-01">
-  <link rel="stylesheet" href="app-mode.css?v=school-profile-app-polish-20261211-02">
+  <link rel="stylesheet" href="app-mode.css?v=school-content-switcher-20261212-01">
 
   <style id="contact-social-final-app-style">
     /* Final override: contact area and social media app cards */
@@ -440,6 +440,23 @@
           <span>Kontak</span>
         </a>
       </nav>
+
+      <!-- Area konten Menu Sekolah: bagian asli ditampilkan di sini saat dipilih -->
+      <section class="school-content-view" id="schoolContentView" aria-live="polite" hidden>
+        <div class="school-content-toolbar">
+          <div class="school-content-title-wrap">
+            <span class="section-kicker">MENU SEKOLAH</span>
+            <h2 id="schoolContentTitle">Konten Sekolah</h2>
+            <p>Informasi sekolah ditampilkan di area ini.</p>
+          </div>
+          <button class="school-content-close" id="schoolContentClose" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            <span>Kembali ke menu</span>
+          </button>
+        </div>
+        <div class="school-content-slot school-app-hub" id="schoolContentSlot"></div>
+      </section>
+
       <section class="number-learning" aria-label="Belajar berhitung angka satu sampai seratus">
         <div class="number-learning-heading">
           <span class="number-learning-kicker">BELAJAR SAMBIL BERMAIN</span>
@@ -885,7 +902,7 @@
   <script src="public-gallery.js"></script>
   <script src="script.js"></script>
   <script src="app-shell.js?v=install-button-20261211-01" defer></script>
-  <script src="app-mode.js?v=weather-removed-20261211-01" defer></script>
+  <script src="app-mode.js?v=school-content-switcher-20261212-01" defer></script>
 
 
 
