@@ -1033,3 +1033,75 @@ img,svg,video{max-width:100%}
 .school-page-main .school-app-hub>section:after{z-index:0!important}
 .school-page-main .school-info-section>*,
 .school-page-main .school-app-hub>section>*{position:relative;z-index:1}
+
+
+/* SCHOOL PAGES — wider, flatter layout; one clear content surface instead of nested cards */
+.school-page-main{
+  box-sizing:border-box!important;
+  width:min(96%,1440px)!important;
+  max-width:1440px!important;
+  margin:18px auto 28px!important;
+  padding:clamp(10px,1.8vw,22px)!important;
+  border:0!important;border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(221,241,226,.62),transparent 34%),
+    radial-gradient(ellipse at 92% 84%,rgba(224,239,250,.58),transparent 34%),
+    linear-gradient(135deg,#f3f9f3 0%,#f4f8fc 52%,#f7faf1 100%)!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.school-page-main:before{opacity:.23!important;width:clamp(190px,27vw,330px)!important;height:190px!important;right:2%!important;bottom:2px!important}
+.school-page-main .school-info-section,
+.school-page-main .school-app-hub>section{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  margin:0 auto!important;padding:clamp(22px,3vw,38px)!important;
+  border:1px solid rgba(193,220,199,.9)!important;border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 96% 100%,rgba(214,238,218,.42),transparent 30%),
+    linear-gradient(135deg,rgba(255,255,255,.92),rgba(246,251,247,.88))!important;
+  box-shadow:0 10px 28px rgba(37,83,53,.055)!important;
+}
+.school-page-main .school-info-list{
+  display:grid!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;gap:12px!important;
+}
+.school-page-main .school-info-disclosure{
+  width:100%!important;margin:0!important;border-radius:17px!important;
+  box-shadow:0 5px 16px rgba(37,83,53,.045)!important;
+}
+.school-page-main .school-info-disclosure .org-disclosure-panel{
+  padding:clamp(16px,2.4vw,26px)!important;
+  background:linear-gradient(135deg,#f5faf5,#f3f8fc)!important;
+}
+.school-page-main .school-info-disclosure .direction-block{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:clamp(10px,1.5vw,18px)!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+.school-page-main .school-info-disclosure .school-direction{width:100%!important;max-width:none!important;margin:0!important}
+.school-page-main .school-info-disclosure .letter-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.school-page-main .school-info-disclosure .letter-list li{height:100%;background:rgba(255,255,255,.88)!important}
+.school-page-main .section-heading{max-width:980px!important}
+.school-page-main .school-app-hub{gap:16px!important}
+.school-page-main .school-app-hub>section .section-wrap{width:100%!important;max-width:none!important;margin-inline:0!important}
+.school-page-main .school-app-hub>section .org-disclosure,
+.school-page-main .school-app-hub>section .daily-disclosure,
+.school-page-main .school-app-hub>section .story-disclosure{width:100%!important}
+@media(max-width:700px){
+  .school-page-main{width:100%!important;margin:10px auto 22px!important;padding:8px!important}
+  .school-page-main:before{width:160px!important;height:115px!important;right:2px!important;bottom:0!important;opacity:.16!important}
+  .school-page-main .school-info-section,
+  .school-page-main .school-app-hub>section{
+    padding:18px 13px!important;border-radius:18px!important;
+  }
+  .school-page-main .school-info-list{gap:9px!important}
+  .school-page-main .school-info-disclosure .org-disclosure-panel{padding:10px!important}
+  .school-page-main .school-info-disclosure .direction-block{padding:10px 5px!important}
+  .school-page-main .school-info-disclosure .letter-list{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  .school-page-main .school-info-disclosure .letter-list li{padding:11px 12px!important}
+  .school-page-main .school-app-hub{gap:11px!important}
+}
+@media(min-width:701px) and (max-width:1050px){
+  .school-page-main{width:97%!important}
+  .school-page-main .school-info-disclosure .letter-list{grid-template-columns:minmax(0,1fr)!important}
+}
