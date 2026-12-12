@@ -5,7 +5,6 @@
  if(!modal||!stage||!next)return;
  const praise=['Hebat sekali! Bu Guru bangga padamu!','Masya Allah, jawabanmu benar!','Wah, luar biasa! Terus semangat, ya!'];
  let soundEnabled=true,audioContext=null,musicTimer=null,musicStep=0;
- const teacherAudio=$('teacherWelcomeAudio');
  const teacherVoices={
   abc:{url:'https://cdn.creativeclaw.co/u/b058891e/audio/b534416f-e6cd-4631-9739-c83a22f5e68d.mp3',segments:[[2.64,3.94],[6.16,7.34],[9.92,11.14],[12.56,13.78],[15.52,16.70],[17.78,18.94],[20.16,21.50]]},
   count:{url:'https://cdn.creativeclaw.co/u/b058891e/audio/1af00b1b-7060-4cba-a933-8fb959b49a90.mp3',segments:[[2.16,3.50],[3.68,5.14],[5.28,6.66],[6.80,8.34],[8.80,10.02]]},
@@ -68,10 +67,6 @@
   },360);
  }
  function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
- function playTeacherWelcome(){
-  if(!teacherAudio)return;
-  try{teacherAudio.pause();teacherAudio.currentTime=0;const p=teacherAudio.play();if(p&&p.catch)p.catch(()=>{});}catch(_){}
- }
  function bindSoundToggle(){
   const toggle=$('gameSoundToggle');if(!toggle)return;
   toggle.textContent=soundEnabled?'♫ Suara aktif':'♫ Suara mati';
@@ -110,7 +105,7 @@
  function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
  function setCoach(message){let coach=$('gameCoach');if(coach)coach.textContent=message}
- function start(key){activeKey=key;active=games[key];if(!active)return;index=0;score=0;rounds=active.kind==='memory'?active.items.length:active.items.length;matches=0;selected=[];memoryFirst=null;memoryLock=false;answered=false;title.textContent=active.title;scoreText.textContent='Bintang: 0 ★';next.hidden=active.kind!=='quiz';next.disabled=true;next.textContent='Berikutnya →';render();modal.hidden=false;document.body.style.overflow='hidden';bindSoundToggle();playTone('start');startMusic();playTeacherWelcome();const close=$('gameClose');if(close)close.focus()}
+ function start(key){activeKey=key;active=games[key];if(!active)return;index=0;score=0;rounds=active.kind==='memory'?active.items.length:active.items.length;matches=0;selected=[];memoryFirst=null;memoryLock=false;answered=false;title.textContent=active.title;scoreText.textContent='Bintang: 0 ★';next.hidden=active.kind!=='quiz';next.disabled=true;next.textContent='Berikutnya →';render();modal.hidden=false;document.body.style.overflow='hidden';bindSoundToggle();playTone('start');startMusic();const close=$('gameClose');if(close)close.focus()}
  function baseStage(labelText,promptText){stage.replaceChildren();const label=node('div','question-label',labelText);const prompt=node('h3','question-prompt',promptText);stage.append(label,prompt)}
  function updateProgress(done,total){progress.style.width=Math.round(done/total*100)+'%'}
  function renderQuiz(){const item=active.items[index];playTone('prompt');playTeacherSegment(activeKey,index);baseStage('PERTANYAAN '+(index+1)+' DARI '+active.items.length,item[0]);if(item[3]){const visual=node('div','question-visual');const token=node('span','visual-token',item[3]);if(activeKey==='hijaiyah')token.dir='rtl';visual.append(token);stage.append(visual)}const choices=node('div','answer-grid');shuffle(item[2]).forEach(choice=>{const btn=node('button','answer-choice',choice);btn.type='button';btn.addEventListener('click',()=>chooseQuiz(btn,choice,item[1],choices));choices.append(btn)});stage.append(choices);const feedback=node('p','feedback','');feedback.id='gameFeedback';feedback.setAttribute('aria-live','polite');stage.append(feedback);updateProgress(index,active.items.length);next.hidden=false;next.disabled=true;next.textContent=index===active.items.length-1?'Lihat hasil ✓':'Berikutnya →';}
@@ -122,7 +117,7 @@
  function render(){answered=false;if(active.kind==='quiz')renderQuiz();else if(active.kind==='puzzle')renderPuzzle();else renderMemory();scoreText.textContent=active.kind==='memory'?'Pasangan: '+matches+' / '+active.items.length+' • ★ '+score:'Bintang: '+score+' ★';}
  function advanceSpecial(){if(index<active.items.length-1){index++;render()}else showResults()}
  function showResults(){updateProgress(1,1);stage.replaceChildren();const label=node('div','question-label','PERMAINAN SELESAI');const prompt=node('h3','question-prompt','Alhamdulillah! Kamu sudah berusaha dengan hebat!');const stars=node('div','result-stars','★　★　★');const detail=node('p','feedback','Kamu mendapat '+score+' bintang. Yuk, coba permainan lainnya!');stage.append(label,prompt,stars,detail);next.hidden=true;const replay=node('button','puzzle-next','Main lagi');replay.type='button';replay.addEventListener('click',()=>start(activeKey));stage.append(replay);setCoach('Terima kasih sudah bermain bersama Bu Guru!');}
- function close(){stopMusic();stopTeacherSegment();if(teacherAudio){teacherAudio.pause();}if(audioContext&&audioContext.state==='running')audioContext.suspend();modal.hidden=true;document.body.style.overflow='';active=null;activeKey=null;memoryLock=false}
+ function close(){stopMusic();stopTeacherSegment();if(audioContext&&audioContext.state==='running')audioContext.suspend();modal.hidden=true;document.body.style.overflow='';active=null;activeKey=null;memoryLock=false}
  document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('click',()=>start(card.dataset.game)));
  document.querySelectorAll('[data-close-game]').forEach(el=>el.addEventListener('click',close));
  next.addEventListener('click',()=>{if(!active||active.kind!=='quiz'||!answered)return;if(index<active.items.length-1){index++;render()}else showResults()});
