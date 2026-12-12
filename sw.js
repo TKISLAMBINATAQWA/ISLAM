@@ -1,6 +1,6 @@
 /* TK ISLAM BINA TAQWA — lightweight PWA service worker.
    Keeps the app shell available while leaving Supabase and live content online. */
-const CACHE_NAME = 'tk-bina-taqwa-app-v26';
+const CACHE_NAME = 'tk-bina-taqwa-app-v27';
 const APP_SHELL = [
  '/',
  '/index.html',
@@ -15,6 +15,7 @@ const APP_SHELL = [
  '/script.js',
  '/public-gallery.js',
  '/announcements.js',
+ '/push-config.js',
  '/supabase-config.js',
  '/maskot-anak-tk.svg',
  '/site.webmanifest',
@@ -91,4 +92,44 @@ self.addEventListener('fetch', event => {
     .catch(() => caches.match(request))
   );
  }
+});
+
+
+/* Receive one fresh system notification. A stable tag replaces the previous
+   school notice instead of piling up identical notifications on the device. */
+self.addEventListener('push', event => {
+ event.waitUntil((async () => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; }
+  catch (_) { payload = { body: event.data ? event.data.text() : '' }; }
+  const title = payload.title || 'Pengumuman TK Islam Bina Taqwa';
+  const options = {
+   body: payload.body || 'Ada informasi terbaru dari sekolah.',
+   icon: '/icon-192.png',
+   badge: '/icon-192.png',
+   tag: 'tk-bina-taqwa-announcement',
+   renotify: true,
+   vibrate: [180, 80, 180],
+   timestamp: Date.now(),
+   data: { url: payload.url || '/#announcementBell', announcementId: payload.announcementId || null }
+  };
+  await self.registration.showNotification(title, options);
+ })());
+});
+
+self.addEventListener('notificationclick', event => {
+ event.notification.close();
+ event.waitUntil((async () => {
+  const target = new URL(event.notification.data?.url || '/#announcementBell', self.location.origin);
+  if (target.origin !== self.location.origin) target.href = '/';
+  const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  for (const client of windows) {
+   if ('focus' in client) {
+    await client.focus();
+    if ('navigate' in client) await client.navigate(target.href);
+    return;
+   }
+  }
+  if (self.clients.openWindow) await self.clients.openWindow(target.href);
+ })());
 });
