@@ -18,6 +18,16 @@
   }
   document.title = title + ' | TK Islam Bina Taqwa';
 
+  const activeBottomNav = ['profil','visi','misi','tujuan','struktur','program'].includes(section)
+    ? 'profil'
+    : section;
+  document.querySelectorAll('[data-school-nav]').forEach(item => {
+    const active = item.dataset.schoolNav === activeBottomNav;
+    item.classList.toggle('is-active', active);
+    if (active) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
