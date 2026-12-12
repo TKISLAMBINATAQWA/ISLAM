@@ -217,6 +217,7 @@
   pushButton?.addEventListener('click', enablePushNotifications);
   syncExistingPushSubscription();
 
-  load();
+  if (window.location.hash === '#announcementBell') openPanel();
+  else load();
   window.setInterval(load, 120000);
 })();
