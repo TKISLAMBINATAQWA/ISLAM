@@ -43,3 +43,48 @@ create policy "Only school admin can delete announcements"
 on public.school_announcements for delete
 to authenticated
 using (auth.uid() = 'a2530714-d232-47b5-9f1e-276018f12953'::uuid);
+
+
+-- Push subscriptions: browser endpoint and encryption keys.
+-- The public site can register a subscription, but cannot read or enumerate devices.
+create table if not exists public.school_push_subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  endpoint text not null unique check (endpoint like 'https://%'),
+  p256dh text not null check (char_length(p256dh) between 20 and 200),
+  auth text not null check (char_length(auth) between 10 and 100),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.school_push_subscriptions enable row level security;
+revoke all on public.school_push_subscriptions from anon, authenticated;
+
+create or replace function public.register_school_push_subscription(
+  p_endpoint text,
+  p_p256dh text,
+  p_auth text
+) returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_endpoint is null or p_endpoint not like 'https://%' or char_length(p_endpoint) > 2048 then
+    raise exception 'Endpoint not valid';
+  end if;
+  if p_p256dh is null or char_length(p_p256dh) not between 20 and 200 then
+    raise exception 'Subscription key not valid';
+  end if;
+  if p_auth is null or char_length(p_auth) not between 10 and 100 then
+    raise exception 'Subscription auth key not valid';
+  end if;
+
+  insert into public.school_push_subscriptions(endpoint, p256dh, auth, updated_at)
+  values (p_endpoint, p_p256dh, p_auth, now())
+  on conflict (endpoint) do update
+    set p256dh = excluded.p256dh, auth = excluded.auth, updated_at = now();
+end;
+$$;
+
+revoke all on function public.register_school_push_subscription(text, text, text) from public;
+grant execute on function public.register_school_push_subscription(text, text, text) to anon, authenticated;
