@@ -10,6 +10,22 @@ const corsHeaders = {
 };
 const ADMIN_UUID = "a2530714-d232-47b5-9f1e-276018f12953";
 
+function isAllowedPushEndpoint(endpoint: string): boolean {
+  try {
+    const url = new URL(endpoint);
+    const host = url.hostname.toLowerCase();
+    return url.protocol === "https:" && (
+      host === "fcm.googleapis.com" ||
+      host === "updates.push.services.mozilla.com" ||
+      host === "web.push.apple.com" ||
+      host.endsWith(".push.apple.com") ||
+      host.endsWith(".notify.windows.com")
+    );
+  } catch {
+    return false;
+  }
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: corsHeaders });
@@ -51,6 +67,11 @@ Deno.serve(async (req: Request) => {
     let failed = 0;
     await Promise.all((subscriptions || []).map(async (row: { endpoint: string; p256dh: string; auth: string }) => {
       try {
+        if (!isAllowedPushEndpoint(row.endpoint)) {
+          failed++;
+          console.warn("Rejected untrusted push endpoint host.");
+          return;
+        }
         await webpush.sendNotification(
           { endpoint: row.endpoint, keys: { p256dh: row.p256dh, auth: row.auth } },
           JSON.stringify({ title, body, url: safeUrl }),
