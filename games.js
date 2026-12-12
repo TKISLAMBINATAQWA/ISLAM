@@ -219,7 +219,20 @@
  }
  function render(){answered=false;if(active.kind==='quiz')renderQuiz();else if(active.kind==='puzzle')renderPuzzle();else renderMemory();scoreText.textContent=active.kind==='memory'?'Pasangan: '+matches+' / '+active.items.length+' • ★ '+score:'Bintang: '+score+' ★';}
  function advanceSpecial(){if(index<active.items.length-1){index++;render()}else showResults()}
- function showResults(){updateProgress(1,1);stage.replaceChildren();const label=node('div','question-label','PERMAINAN SELESAI');const prompt=node('h3','question-prompt','Alhamdulillah! Kamu sudah berusaha dengan hebat!');const stars=node('div','result-stars',score+' ★');const grade=score===active.items.length?'Hebat sekali! Semua jawaban benar!':score>=Math.ceil(active.items.length*.6)?'Bagus! Kamu sudah berusaha dengan baik!':'Terus berlatih, ya. Setiap mencoba membuatmu semakin pintar!';const detail=node('p','feedback','Kamu mendapat '+score+' dari '+active.items.length+' bintang. '+grade);stage.append(label,prompt,stars,detail);next.hidden=true;const replay=node('button','puzzle-next','Main lagi');replay.type='button';replay.addEventListener('click',()=>start(activeKey));stage.append(replay);setCoach('Terima kasih sudah bermain bersama Bu Guru!');}
+ function showResults(){
+  stopTeacherSegment();teacherFeedbackAudio.pause();teacherFeedbackAudio.onended=null;
+  updateProgress(1,1);stage.replaceChildren();
+  const perfect=score===active.items.length;
+  const label=node('div','question-label','PERMAINAN SELESAI');
+  const prompt=node('h3','question-prompt',perfect?'Selamat! Kamu berhasil menjawab semua soal dengan benar!':'Selamat! Kamu sudah menyelesaikan permainan!');
+  const stars=node('div','result-stars',score+' ★');
+  const detail=node('p','feedback','Kamu mendapat '+score+' dari '+active.items.length+' bintang. '+(perfect?'Masya Allah, hebat sekali! Ayo pilih game lainnya!':'Terus berlatih, ya. Ayo coba game lainnya!'));
+  const other=node('button','puzzle-next','Pilih game lainnya');
+  other.type='button';other.addEventListener('click',()=>{close();const list=document.querySelector('.game-section');if(list)list.scrollIntoView({behavior:'smooth',block:'start'})});
+  const replay=node('button','puzzle-reset','Main lagi');replay.type='button';replay.addEventListener('click',()=>start(activeKey));
+  stage.append(label,prompt,stars,detail,other,replay);next.hidden=true;next.disabled=true;
+  setCoach(perfect?'Selamat, kamu berhasil menjawab semuanya! Ayo pilih permainan lainnya bersama Bu Guru!':'Permainan selesai! Terima kasih sudah berusaha. Ayo pilih permainan lainnya!');
+ }
  function close(){stopMusic();stopTeacherSegment();teacherFeedbackAudio.pause();teacherFeedbackAudio.onended=null;if(audioContext&&audioContext.state==='running')audioContext.suspend();modal.hidden=true;document.body.style.overflow='';active=null;activeKey=null;memoryLock=false}
  document.querySelectorAll('.card-art img,.hero-art img,.teacher-note img,.game-coach img').forEach(img=>img.addEventListener('error',()=>{if(img.dataset.fallbackTried)return;img.dataset.fallbackTried='1';img.src='games-teacher.svg';}));
  document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('click',()=>start(card.dataset.game)));
