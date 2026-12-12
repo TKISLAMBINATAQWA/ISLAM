@@ -212,7 +212,7 @@
    const feedback=$('memoryFeedback');feedback.textContent='Masya Allah! Pasangan '+btn.dataset.name+' cocok. Hebat!';
    setCoach('Pasangan ditemukan! Terus cari pasangan berikutnya.');
    memoryFirst=null;updateProgress(matches,active.items.length);
-   if(matches===active.items.length){feedback.textContent='Alhamdulillah! Semua pasangan berhasil ditemukan!';const again=node('button','puzzle-next','Main lagi');again.type='button';again.addEventListener('click',()=>start('memory'));stage.append(again);setCoach('Luar biasa! Semua kartu cocok!')}
+   if(matches===active.items.length){feedback.textContent='Selamat! Semua pasangan berhasil kamu temukan. Ayo pilih game lainnya!';const other=node('button','puzzle-next','Pilih game lainnya');other.type='button';other.addEventListener('click',()=>{close();const list=document.querySelector('.game-section');if(list)list.scrollIntoView({behavior:'smooth',block:'start'})});const again=node('button','puzzle-reset','Main lagi');again.type='button';again.addEventListener('click',()=>start('memory'));stage.append(other,again);setCoach('Selamat! Semua kartu cocok. Ayo pilih permainan lainnya!')}
    return;
   }
   playTone('wrong');memoryLock=true;const first=memoryFirst;memoryFirst=null;
