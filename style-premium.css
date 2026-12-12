@@ -4546,3 +4546,32 @@ main#main-content{
 @media(min-width:701px) and (max-width:1050px){
   #kontak .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* PREMIUM INTERACTION SYSTEM — tactile, accessible 3D controls */
+:where(.button,.button-primary,.button-enroll,.nav-cta,.menu-toggle,.app-install-button,#tkPlayBtn,#tkPauseBtn){
+  position:relative!important;isolation:isolate;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 4px 0 #155b3a,0 9px 18px rgba(24,91,59,.17),inset 0 1px 0 rgba(255,255,255,.38)!important;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+:where(.button,.button-primary,.button-enroll,.nav-cta,.app-install-button,#tkPlayBtn,#tkPauseBtn):hover{
+  transform:translateY(-2px)!important;filter:brightness(1.045) saturate(1.04);
+  box-shadow:0 6px 0 #155b3a,0 13px 23px rgba(24,91,59,.2),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+:where(.button,.button-primary,.button-enroll,.nav-cta,.app-install-button,#tkPlayBtn,#tkPauseBtn):active{
+  transform:translateY(3px) scale(.985)!important;filter:brightness(.98);
+  box-shadow:0 1px 0 #155b3a,0 4px 9px rgba(24,91,59,.14),inset 0 1px 2px rgba(0,0,0,.08)!important;
+}
+:where(.button-soft){
+  box-shadow:0 4px 0 #c8dfca,0 9px 17px rgba(38,100,54,.10),inset 0 1px 0 #fff!important;
+}
+:where(.button-soft):hover{box-shadow:0 6px 0 #c8dfca,0 12px 21px rgba(38,100,54,.14)!important}
+:where(.button-soft):active{transform:translateY(3px) scale(.985)!important;box-shadow:0 1px 0 #c8dfca,0 4px 9px rgba(38,100,54,.10)!important}
+:where(a,button,input,select,textarea):focus-visible{
+  outline:3px solid #e8c75d!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.button,.button-primary,.button-enroll,.nav-cta,.menu-toggle,.app-install-button,#tkPlayBtn,#tkPauseBtn){transition:none!important}
+}
