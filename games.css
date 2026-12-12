@@ -47,3 +47,11 @@
 .hero-art img[src$="games-teacher.webp"]{width:auto;height:clamp(245px,31vw,355px);max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(33,83,48,.15));z-index:2}
 .teacher-note img[src$="games-teacher.webp"],.game-coach img[src$="games-teacher.webp"]{object-fit:contain;border-radius:12px;background:#edf7ed}
 @media(max-width:600px){.hero-art img[src$="games-teacher.webp"]{height:220px;width:auto}}
+
+
+/* ORIGINAL GAME ILLUSTRATIONS — eight individual child-friendly artworks */
+.card-art{overflow:hidden;position:relative}
+.card-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:transform .28s ease}
+.game-card{isolation:isolate}
+.game-card:hover .card-art img{transform:scale(1.035)}
+@media(prefers-reduced-motion:reduce){.card-art img{transition:none}}
