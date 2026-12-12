@@ -1,6 +1,6 @@
 /* TK ISLAM BINA TAQWA — lightweight PWA service worker.
    Keeps the app shell available while leaving Supabase and live content online. */
-const CACHE_NAME = 'tk-bina-taqwa-app-v40';
+const CACHE_NAME = 'tk-bina-taqwa-app-v41';
 const APP_SHELL = [
  '/',
  '/index.html',
@@ -8,6 +8,7 @@ const APP_SHELL = [
  '/games.css',
  '/games.js',
  '/games-teacher.svg',
+ '/games-artwork.png',
  '/games-teacher.webp',
  '/game-memory.svg',
  '/game-habits.svg',
