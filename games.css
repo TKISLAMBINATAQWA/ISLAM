@@ -30,3 +30,10 @@
 .teacher-audio-card small{font-size:9px;color:#789080;line-height:1.35}
 .teacher-audio-card audio{width:190px;height:36px;max-width:48%;}
 @media(max-width:600px){.teacher-audio-card{max-width:100%;margin-top:11px;padding:9px 10px;gap:8px}.teacher-audio-card b{font-size:10px}.teacher-audio-card small{font-size:8px}.teacher-audio-card audio{width:145px;max-width:50%;height:34px}}
+
+/* GAME SOUND CONTROL */
+.game-coach{flex-wrap:wrap}
+.game-coach p{flex:1;min-width:120px}
+.game-sound-toggle{flex:0 0 auto;border:1px solid #d6e8d9;border-radius:999px;padding:7px 10px;background:#fff;color:#34764b;font:800 10px 'Nunito',sans-serif;cursor:pointer}
+.game-sound-toggle:focus-visible{outline:3px solid #e4b64f;outline-offset:2px}
+@media(max-width:600px){.game-sound-toggle{font-size:9px;padding:6px 8px}}
