@@ -56,7 +56,7 @@
         if (section !== 'profil') {
           // Halaman Visi, Misi, dan Tujuan menampilkan panel terpilih sahaja,
           // tanpa tajuk umum "Profil Sekolah" di atasnya.
-          content.querySelector('.school-info-heading')?.remove();
+          content.querySelectorAll('.school-info-heading, #profilSekolah > .section-heading').forEach(heading => heading.remove());
           const selected = content.querySelector('#' + section + 'SekolahPanel');
           if (!selected) throw new Error('Konten ' + title + ' tidak ditemukan.');
           content.querySelectorAll('.school-info-disclosure').forEach(item => {
