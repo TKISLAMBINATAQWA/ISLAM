@@ -1631,3 +1631,65 @@ img,svg,video{max-width:100%}
   .school-page-main #profilSekolah .school-info-disclosure{transition:none!important}
   .school-page-main #profilSekolah .school-info-disclosure:hover{transform:none!important}
 }
+
+
+/* CONTENT WIDTH REFINEMENT — remove unnecessary nested width constraints */
+.school-page-main,
+.school-page-main .school-app-hub{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+}
+.school-page-main .school-app-hub{
+  display:flex!important;flex-direction:column!important;gap:clamp(16px,2vw,24px)!important;
+  margin:0!important;padding:0!important;
+}
+.school-page-main .school-app-hub>section,
+.school-page-main .school-info-section{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+}
+.school-page-main .school-app-hub>section>.section-wrap,
+.school-page-main .school-app-hub>section .section-wrap,
+.school-page-main .school-app-hub>section .daily-layout,
+.school-page-main .school-info-section>.school-info-list,
+.school-page-main .school-info-section>.section-heading{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  margin-left:0!important;margin-right:0!important;
+}
+.school-page-main .school-app-hub>section>.section-wrap,
+.school-page-main .school-app-hub>section .daily-layout{
+  padding-left:0!important;padding-right:0!important;
+}
+.school-page-main .school-app-hub>section .section-heading{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+}
+.school-page-main .school-app-hub>section .org-disclosure,
+.school-page-main .school-app-hub>section .daily-disclosure,
+.school-page-main .school-app-hub>section .moments-disclosure,
+.school-page-main .school-app-hub>section .story-disclosure{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  margin-left:0!important;margin-right:0!important;
+}
+.school-page-main .school-app-hub>section .org-disclosure-panel,
+.school-page-main .school-app-hub>section .story-disclosure-panel{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+}
+.school-page-main .school-app-hub>section .daily-copy,
+.school-page-main .school-app-hub>section .photo-room,
+.school-page-main .school-app-hub>section .org-chart,
+.school-page-main .school-app-hub>section .program-content,
+.school-page-main .school-app-hub>section .program-feature-grid{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+}
+.school-page-main .school-app-hub>section .gallery-grid,
+.school-page-main .school-app-hub>section .org-team-grid{
+  width:100%!important;max-width:none!important;
+}
+@media(max-width:700px){
+  .school-page-main .school-app-hub{gap:12px!important}
+  .school-page-main .school-app-hub>section>.section-wrap,
+  .school-page-main .school-app-hub>section .section-wrap,
+  .school-page-main .school-app-hub>section .daily-layout{
+    padding-left:0!important;padding-right:0!important;
+  }
+  .school-page-main .school-app-hub>section,
+  .school-page-main .school-info-section{padding-left:10px!important;padding-right:10px!important}
+}
