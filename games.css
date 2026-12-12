@@ -212,3 +212,8 @@
 .abc-answer-choice.correct{background:#e7f7eb;border-color:#70b887}
 .abc-answer-choice.wrong{background:#fff0ec;border-color:#e8a18e}
 @media(max-width:600px){.abc-question-visual{min-height:130px}.abc-letter-art{width:155px;height:138px}.abc-answer-choice{min-height:76px}.abc-answer-choice .abc-letter-art-small{width:72px;height:64px}}
+
+/* PUZZLE OBJECT ILLUSTRATIONS — custom SVG art matched to each word */
+.puzzle-illustration{min-height:145px;margin:0 auto 12px;padding:7px 12px;background:radial-gradient(circle at 50% 48%,#fff 0,#f4faf3 72%);border:1px solid #e2eee2;border-radius:22px;max-width:270px}
+.puzzle-illustration svg{display:block;width:190px;height:138px;overflow:visible;filter:drop-shadow(0 8px 9px rgba(41,83,51,.10))}
+@media(max-width:600px){.puzzle-illustration{min-height:126px;max-width:230px}.puzzle-illustration svg{width:165px;height:120px}}
