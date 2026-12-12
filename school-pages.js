@@ -116,7 +116,9 @@
             const panel = disclosure.querySelector('.org-disclosure-panel');
             if (panel) disclosure.replaceWith(...panel.childNodes);
           }
-          content.querySelectorAll('.organization-mascot, .category-motif').forEach(item => item.remove());
+          content.querySelectorAll('.organization-mascot, .category-motif, .organization-category-heading .section-kicker').forEach(item => item.remove());
+          const organizationTitle = content.querySelector('.organization-category-heading h2');
+          if (organizationTitle) organizationTitle.innerHTML = 'Struktur <span>Organisasi Sekolah</span>';
         }
       }
 
