@@ -124,3 +124,25 @@
  .memory-card{border-radius:12px}
  .teacher-note{padding:12px 13px}
 }
+
+
+/* FINAL GAME PRESENTATION — stronger illustration presence and tactile play controls */
+.game-card{position:relative;overflow:hidden;background-image:linear-gradient(145deg,rgba(255,255,255,.32),transparent 58%);border-color:rgba(255,255,255,.95);box-shadow:0 10px 26px rgba(34,75,46,.09),inset 0 1px 0 rgba(255,255,255,.85)}
+.game-card:before{content:"";position:absolute;inset:auto -25px -48px auto;width:125px;height:125px;border-radius:50%;background:rgba(255,255,255,.24);pointer-events:none;z-index:-1}
+.card-art{height:166px;border:1px solid rgba(255,255,255,.9);background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.98),rgba(255,255,255,.55) 72%);box-shadow:inset 0 2px 12px rgba(53,91,60,.045)}
+.card-art img{padding:3px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(40,76,48,.12))}
+.card-copy>b{letter-spacing:-.25px}
+.play-label{padding-top:2px}
+.game-card:focus-visible{outline:3px solid #d5a83f;outline-offset:3px}
+.game-dialog{border-radius:29px}
+.game-stage{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(47,83,53,.035)}
+.answer-choice{font-weight:900}
+.answer-choice:disabled{cursor:default;opacity:.92}
+.game-coach{box-shadow:0 5px 16px rgba(42,82,50,.045)}
+@media(max-width:900px){.card-art{height:145px}}
+@media(max-width:600px){
+ .card-art{height:118px}
+ .game-card{min-height:224px}
+ .card-copy>b{font-size:15px}
+ .game-dialog{border-radius:21px}
+}
