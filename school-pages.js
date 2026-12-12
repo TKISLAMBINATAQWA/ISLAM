@@ -57,25 +57,21 @@
     const intro = document.createElement('aside');
     intro.className = 'school-visual-intro school-visual-' + section;
     intro.setAttribute('aria-label', 'Ilustrasi ' + title);
-    const copy = document.createElement('div');
-    copy.className = 'school-visual-copy';
     const eyebrow = document.createElement('span');
     eyebrow.className = 'school-visual-eyebrow';
     eyebrow.textContent = 'TK ISLAM BINA TAQWA';
     const caption = document.createElement('p');
+    caption.className = 'school-visual-caption';
     caption.textContent = detail[1];
-    copy.append(eyebrow, caption);
-    const art = document.createElement('div');
-    art.className = 'school-visual-art';
     const img = document.createElement('img');
+    img.className = 'school-visual-image';
     img.src = detail[0];
     img.alt = '';
     img.width = 180;
     img.height = 150;
     img.loading = 'eager';
     img.decoding = 'async';
-    art.appendChild(img);
-    intro.append(copy, art);
+    intro.append(eyebrow, caption, img);
     main.prepend(intro);
   }
 
