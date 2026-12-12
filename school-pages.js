@@ -50,8 +50,6 @@
   };
 
   function addVisualIntro() {
-    // Struktur sudah memiliki judul halaman sendiri; jangan menambahkan banner pengantar kedua.
-    if (section === 'struktur') return;
     const detail = visualDetails[section];
     if (!detail) return;
     const intro = document.createElement('aside');
