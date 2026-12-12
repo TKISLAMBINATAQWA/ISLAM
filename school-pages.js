@@ -50,6 +50,8 @@
   };
 
   function addVisualIntro() {
+    // Struktur sudah memiliki judul halaman sendiri; jangan menambahkan banner pengantar kedua.
+    if (section === 'struktur') return;
     const detail = visualDetails[section];
     if (!detail) return;
     const intro = document.createElement('aside');
@@ -106,6 +108,16 @@
         if (!content) throw new Error('Konten ' + title + ' tidak ditemukan.');
         content = content.cloneNode(true);
         content.querySelectorAll('details').forEach(item => { item.open = true; });
+        if (section === 'struktur') {
+          // Tampilkan bagan langsung: hilangkan tombol judul kedua dan pembungkus disclosure yang tidak diperlukan.
+          const disclosure = content.querySelector('.org-disclosure');
+          if (disclosure) {
+            disclosure.querySelector('summary')?.remove();
+            const panel = disclosure.querySelector('.org-disclosure-panel');
+            if (panel) disclosure.replaceWith(...panel.childNodes);
+          }
+          content.querySelectorAll('.organization-mascot, .category-motif').forEach(item => item.remove());
+        }
       }
 
       if (['struktur','kegiatan','galeri','program'].includes(section)) {
