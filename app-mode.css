@@ -704,3 +704,123 @@ html.splash-leaving .app-splash{opacity:0;visibility:hidden}
 .school-page-return{width:min(1120px,calc(100% - 32px));margin:18px auto 0}
 .school-page-return .school-page-back{width:max-content;max-width:100%}
 @media(max-width:700px){.school-page-return{width:calc(100% - 20px);margin:13px auto 0}.school-page-return .school-page-back{min-height:38px}}
+
+
+/* =========================================================
+   APP SPACING SYSTEM — consistent rhythm across all screens
+   ========================================================= */
+:root{
+  --app-content-width:1160px;
+  --app-section-gap:clamp(28px,4vw,48px);
+  --app-card-gap:clamp(12px,1.8vw,18px);
+}
+html{scroll-padding-top:88px}
+body{overflow-x:hidden}
+img,svg,video{max-width:100%}
+.school-page-body .site-header{position:relative;z-index:60}
+.school-page-return{
+  box-sizing:border-box;
+  width:min(var(--app-content-width),calc(100% - 40px));
+  margin:clamp(16px,2.4vw,25px) auto 0;
+}
+.school-page-return .school-page-back{
+  min-height:42px;padding:10px 15px;border-radius:14px;
+  font-size:12px;gap:9px;
+}
+.school-page-main{
+  box-sizing:border-box;
+  width:min(var(--app-content-width),calc(100% - 40px));
+  margin:clamp(20px,3vw,34px) auto clamp(42px,5vw,62px);
+}
+.school-page-main>.school-info-section,
+.school-page-main>.school-app-hub,
+.school-page-main>.school-app-hub>section{
+  box-sizing:border-box;
+  width:100%;
+}
+.school-page-main .school-app-hub{
+  display:flex;flex-direction:column;gap:var(--app-section-gap);
+  padding:0!important;margin:0!important;
+}
+.school-page-main .school-app-hub>section{
+  margin:0!important;
+  padding:clamp(18px,2.8vw,30px)!important;
+  border-radius:26px;
+}
+.school-page-main .school-app-hub>section>.section-wrap{
+  width:100%;max-width:100%;margin:0 auto;
+}
+.school-page-main .section-heading{
+  max-width:790px;margin:0 auto clamp(20px,2.8vw,30px)!important;
+}
+.school-page-main .section-heading h2{
+  line-height:1.2!important;
+  text-wrap:balance;
+}
+.school-page-main .section-heading p{
+  max-width:650px;margin-left:auto!important;margin-right:auto!important;
+  line-height:1.7!important;
+}
+.school-page-main .school-info-section{
+  padding:clamp(20px,3vw,34px)!important;
+  border-radius:26px!important;
+}
+.school-page-main .school-info-section .school-info-heading{
+  margin-bottom:clamp(20px,2.6vw,28px)!important;
+}
+.school-page-main .school-info-section .school-info-list{
+  gap:var(--app-card-gap)!important;
+}
+.school-page-main .school-info-section .school-info-disclosure{
+  border-radius:18px!important;
+}
+.school-page-main .school-info-section .school-info-disclosure .org-disclosure-panel{
+  padding-bottom:clamp(14px,2vw,22px)!important;
+}
+.school-page-main .organization-section .org-grid,
+.school-page-main .daily-section .activity-grid,
+.school-page-main .gallery-section .gallery-grid,
+.school-page-main .program-section .program-feature-grid{
+  gap:var(--app-card-gap)!important;
+}
+.school-page-main .organization-section .org-card,
+.school-page-main .daily-section .activity-card,
+.school-page-main .gallery-section .gallery-card,
+.school-page-main .program-section .program-feature-card{
+  min-width:0;
+}
+.school-page-main .school-page-error,
+.school-page-main .school-page-loading{
+  max-width:760px;margin:0 auto;padding:clamp(24px,4vw,42px);
+}
+.school-page-body .footer{margin-top:0}
+.school-page-body .app-bottom-nav{z-index:120}
+@media(max-width:700px){
+  :root{--app-section-gap:18px;--app-card-gap:10px}
+  .school-page-return{width:calc(100% - 24px);margin:13px auto 0}
+  .school-page-return .school-page-back{min-height:40px;padding:9px 12px;font-size:11px}
+  .school-page-main{
+    width:calc(100% - 24px);
+    margin:17px auto 34px;
+  }
+  .school-page-main .school-app-hub{gap:18px}
+  .school-page-main .school-app-hub>section{
+    padding:17px 12px!important;border-radius:20px;
+  }
+  .school-page-main .section-heading{margin-bottom:17px!important;padding-inline:3px}
+  .school-page-main .section-heading h2{font-size:clamp(22px,6vw,27px)!important;line-height:1.2!important}
+  .school-page-main .section-heading p{font-size:12px!important;line-height:1.65!important}
+  .school-page-main .school-info-section{
+    width:100%!important;padding:17px 12px!important;border-radius:20px!important;
+  }
+  .school-page-main .school-info-section .school-info-heading{margin-bottom:17px!important}
+  .school-page-main .school-info-section .school-info-list{gap:10px!important}
+  .school-page-main .school-info-section .school-info-disclosure{border-radius:15px!important}
+  .school-page-body .footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+}
+@media(min-width:701px){
+  .school-page-main .school-app-hub>section{padding:30px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .school-page-body *{scroll-behavior:auto!important}
+}
