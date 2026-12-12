@@ -4383,3 +4383,61 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
     pointer-events:auto!important;
   }
 }
+
+
+/* CONTACT + SOCIAL — two clearly separated, wider app cards */
+#kontak.contact-section{
+  box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:min(1160px,calc(100% - 40px))!important;max-width:1160px!important;
+  margin:clamp(28px,4vw,48px) auto!important;
+  padding:0!important;gap:clamp(18px,2.4vw,26px)!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+#kontak .contact-intro-card,
+#kontak .social-standalone-card{
+  box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;
+  flex:0 0 auto!important;margin:0!important;
+}
+#kontak .contact-intro-card{
+  padding:clamp(22px,3.2vw,38px)!important;
+  border:1px solid #d5e7da!important;border-radius:26px!important;
+  background:linear-gradient(145deg,#f8fcf9 0%,#eaf4ed 100%)!important;
+  box-shadow:0 12px 30px rgba(28,78,47,.075)!important;
+}
+#kontak .contact-intro-card>.contact-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(12px,1.7vw,18px)!important;
+}
+#kontak .contact-intro-card .contact-item{min-height:118px!important}
+#kontak .social-standalone-card{
+  padding:clamp(22px,3vw,34px)!important;
+  border:1px solid #cfe2d4!important;border-radius:26px!important;
+  background:linear-gradient(135deg,#e5f1e8 0%,#f4faf5 52%,#e8f3eb 100%)!important;
+  box-shadow:0 12px 30px rgba(28,78,47,.065)!important;
+}
+#kontak .social-standalone-card .social-links{
+  max-width:900px!important;gap:clamp(12px,1.8vw,18px)!important;
+}
+#kontak .social-standalone-card .social-links>a{
+  min-height:78px!important;padding:14px 18px!important;
+  border-radius:18px!important;
+}
+@media(max-width:700px){
+  #kontak.contact-section{
+    width:calc(100% - 24px)!important;
+    margin:26px auto 32px!important;gap:14px!important;
+  }
+  #kontak .contact-intro-card{
+    padding:19px 13px!important;border-radius:20px!important;
+  }
+  #kontak .contact-intro-card>.contact-grid{
+    grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+  }
+  #kontak .contact-intro-card .contact-item{min-height:78px!important}
+  #kontak .social-standalone-card{
+    padding:21px 13px!important;border-radius:20px!important;
+  }
+}
