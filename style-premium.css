@@ -4496,3 +4496,23 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
     margin-bottom:12px!important;
   }
 }
+
+
+/* FINAL GAP FIX — remove main bottom padding and footer top margin */
+main#main-content{
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+#kontak.contact-section{
+  margin-bottom:8px!important;
+  padding-bottom:0!important;
+}
+#kontak.contact-section + .footer,
+.footer{
+  margin-top:0!important;
+}
+@media(max-width:700px){
+  main#main-content{padding-bottom:0!important}
+  #kontak.contact-section{margin-bottom:6px!important;padding-bottom:0!important}
+  #kontak.contact-section + .footer{margin-top:0!important}
+}
