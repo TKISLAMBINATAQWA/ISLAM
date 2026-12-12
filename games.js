@@ -119,9 +119,7 @@
   animals:{title:'Tebak Hewan',kind:'quiz',items:[
    ['Kucing mengeong “meong”. Hewan manakah yang mengeong?','Kucing',['Kucing','Ayam','Sapi','Bebek'],'🐱'],['Hewan besar dengan belalai panjang adalah…','Gajah',['Kelinci','Gajah','Kuda','Kambing'],'🐘'],['Saat pagi terdengar “kukuruyuk”. Itu suara…','Ayam',['Bebek','Sapi','Ayam','Kucing'],'🐓'],['Hewan bertelinga panjang yang suka makan wortel adalah…','Kelinci',['Kelinci','Harimau','Ikan','Burung'],'🐰'],['Susu yang kita minum dapat berasal dari…','Sapi',['Kuda','Sapi','Ayam','Kucing'],'🐄']]
   },
-  hijaiyah:{title:'Huruf Hijaiyah',kind:'quiz',items:[
-   ['Manakah huruf Alif? Perhatikan bentuknya.','ا',['ا','ب','ت','ث'],'ا'],['Cari huruf Ba yang memiliki satu titik di bawah.','ب',['ت','ب','ا','ج'],'ب'],['Manakah huruf Ta yang memiliki dua titik di atas?','ت',['ث','ا','ت','ب'],'ت'],['Pilih huruf Tsa yang memiliki tiga titik di atas.','ث',['ث','ج','ح','ت'],'ث'],['Huruf apakah yang disebut Jim?','ج',['ح','خ','ج','د'],'ج'],['Pilih huruf Ha tanpa titik.','ح',['ح','خ','ج','د'],'ح']]
-  },
+  hijaiyah:{title:'Huruf Hijaiyah',kind:'hijaiyah',items:['ا','ب','ت','ث','ج','ح']},
   shapes:{title:'Bentuk & Warna',kind:'quiz',items:[
    ['Daun yang sehat biasanya berwarna…','Hijau',['Merah','Biru','Hijau','Ungu'],'🌿'],['Bangun datar dengan tiga sisi disebut…','Segitiga',['Lingkaran','Persegi','Segitiga','Bintang'],'🔺'],['Pisang yang sudah matang biasanya berwarna…','Kuning',['Ungu','Kuning','Biru','Hijau'],'🍌'],['Bentuk roda dan jam dinding umumnya…','Lingkaran',['Persegi','Segitiga','Lingkaran','Persegi panjang'],'🛞'],['Langit cerah pada siang hari tampak berwarna…','Biru',['Merah','Biru','Cokelat','Hitam'],'🌤️']]
   },
@@ -200,6 +198,43 @@
   updateProgress(index,active.items.length);
   next.hidden=true;
   next.disabled=true;
+ }
+ function makeHijaiyahLetterSvg(letter){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  const id='hijaiyah-letter-gradient-'+(++abcSvgCount);
+  svg.setAttribute('viewBox','0 0 180 160');svg.setAttribute('role','img');svg.setAttribute('aria-label','Huruf hijaiyah '+letter);
+  svg.classList.add('abc-letter-art','abc-letter-art-small');
+  const defs=document.createElementNS(ns,'defs'),grad=document.createElementNS(ns,'linearGradient');
+  grad.setAttribute('id',id);grad.setAttribute('x1','0');grad.setAttribute('y1','0');grad.setAttribute('x2','1');grad.setAttribute('y2','1');
+  [['0%','#72cfa2'],['52%','#56b9c8'],['100%','#638de0']].forEach(([offset,color])=>{const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);grad.append(stop)});
+  defs.append(grad);svg.append(defs);
+  const shadow=document.createElementNS(ns,'rect');shadow.setAttribute('x','25');shadow.setAttribute('y','22');shadow.setAttribute('width','130');shadow.setAttribute('height','118');shadow.setAttribute('rx','27');shadow.setAttribute('fill','#174d38');shadow.setAttribute('opacity','.12');shadow.setAttribute('transform','translate(0 5)');svg.append(shadow);
+  const tile=document.createElementNS(ns,'rect');tile.setAttribute('x','23');tile.setAttribute('y','17');tile.setAttribute('width','130');tile.setAttribute('height','118');tile.setAttribute('rx','27');tile.setAttribute('fill','url(#'+id+')');svg.append(tile);
+  const shine=document.createElementNS(ns,'path');shine.setAttribute('d','M43 31 Q55 20 76 28');shine.setAttribute('fill','none');shine.setAttribute('stroke','#fff');shine.setAttribute('stroke-width','7');shine.setAttribute('stroke-linecap','round');shine.setAttribute('opacity','.55');svg.append(shine);
+  const glyph=document.createElementNS(ns,'text');glyph.setAttribute('x','88');glyph.setAttribute('y','108');glyph.setAttribute('text-anchor','middle');glyph.setAttribute('font-family','Amiri, Noto Naskh Arabic, serif');glyph.setAttribute('font-size','91');glyph.setAttribute('font-weight','700');glyph.setAttribute('fill','#fff');glyph.setAttribute('stroke','#397c91');glyph.setAttribute('stroke-width','1.5');glyph.setAttribute('paint-order','stroke');glyph.setAttribute('direction','rtl');glyph.textContent=letter;svg.append(glyph);
+  [['★','151','24','#f5c84d','17'],['●','17','125','#65c9a1','12'],['✦','151','132','#f6d16c','16']].forEach(([shape,x,y,color,size])=>{const deco=document.createElementNS(ns,'text');deco.setAttribute('x',x);deco.setAttribute('y',y);deco.setAttribute('fill',color);deco.setAttribute('font-size',size);deco.setAttribute('font-weight','900');deco.textContent=shape;svg.append(deco)});
+  return svg;
+ }
+ function renderHijaiyah(){
+  const target=active.items[index];
+  playTone('prompt');
+  playTeacherSegment('hijaiyah',index);
+  const letters=['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','و','ه','ء','ي'];
+  const distractors=shuffle(letters.filter(letter=>letter!==target)).slice(0,3);
+  const choices=node('div','answer-grid abc-answer-grid hijaiyah-answer-grid');
+  stage.replaceChildren();
+  stage.setAttribute('aria-label','Pilihan huruf hijaiyah');
+  setCoach('Dengarkan Bu Guru, lalu pilih huruf hijaiyah yang disebutkan.');
+  shuffle([target,...distractors]).forEach(choice=>{
+   const btn=node('button','answer-choice abc-answer-choice hijaiyah-answer-choice','');
+   btn.type='button';btn.setAttribute('aria-label','Pilih huruf '+choice);
+   btn.append(makeHijaiyahLetterSvg(choice));
+   btn.addEventListener('click',()=>chooseQuiz(btn,choice,target,choices));
+   choices.append(btn);
+  });
+  stage.append(choices);
+  const feedback=node('p','feedback','');feedback.id='gameFeedback';feedback.setAttribute('aria-live','polite');stage.append(feedback);
+  updateProgress(index,active.items.length);next.hidden=true;next.disabled=true;
  }
  function renderQuiz(){
   const item=active.items[index];playTone('prompt');playTeacherSegment(activeKey,index);
@@ -286,7 +321,7 @@
   setCoach('Belum cocok. Ingat letak gambar dan coba lagi, ya.');
   setTimeout(()=>{[first,btn].forEach(card=>{card.classList.remove('revealed');card.textContent='?';card.setAttribute('aria-label','Kartu tertutup')});memoryLock=false;},1100);
  }
- function render(){answered=false;if(active.kind==='abc')renderABC();else if(active.kind==='quiz')renderQuiz();else if(active.kind==='puzzle')renderPuzzle();else renderMemory();scoreText.textContent=active.kind==='memory'?'Pasangan: '+matches+' / '+active.items.length+' • ★ '+score:'Bintang: '+score+' ★';}
+ function render(){answered=false;if(active.kind==='abc')renderABC();else if(active.kind==='hijaiyah')renderHijaiyah();else if(active.kind==='quiz')renderQuiz();else if(active.kind==='puzzle')renderPuzzle();else renderMemory();scoreText.textContent=active.kind==='memory'?'Pasangan: '+matches+' / '+active.items.length+' • ★ '+score:'Bintang: '+score+' ★';}
  function advanceSpecial(){if(index<active.items.length-1){index++;render()}else showResults()}
  function showResults(){
   stopTeacherSegment();teacherFeedbackAudio.pause();teacherFeedbackAudio.onended=null;
