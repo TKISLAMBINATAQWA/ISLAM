@@ -130,6 +130,93 @@
   window.addEventListener('storage', event => {
     if (event.key === READ_KEY) { readIds = loadReadIds(); updateBadge(); }
   });
+
+  // PUSH NOTIFICATION — opt-in yang diminta langsung oleh pengunjung.
+  const pushButton = document.getElementById('enablePushNotifications');
+  const pushStatus = document.getElementById('pushNotificationStatus');
+  const pushPublicKey = window.TK_PUSH_VAPID_PUBLIC_KEY || '';
+
+  function pushMessage(text, error = false) {
+    if (!pushStatus) return;
+    pushStatus.textContent = text;
+    pushStatus.classList.toggle('is-error', error);
+  }
+
+  function decodeVapidKey(value) {
+    const padding = '='.repeat((4 - value.length % 4) % 4);
+    const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
+    const raw = atob(base64);
+    return Uint8Array.from(raw, character => character.charCodeAt(0));
+  }
+
+  async function savePushSubscription(subscription) {
+    const value = subscription.toJSON();
+    const { error } = await client.rpc('register_school_push_subscription', {
+      p_endpoint: value.endpoint,
+      p_p256dh: value.keys?.p256dh,
+      p_auth: value.keys?.auth
+    });
+    if (error) throw error;
+  }
+
+  async function syncExistingPushSubscription() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !pushPublicKey || pushPublicKey.includes('GANTI_DENGAN')) return;
+    if (Notification.permission !== 'granted') return;
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      const subscription = await registration.pushManager.getSubscription();
+      if (subscription) await savePushSubscription(subscription);
+      if (subscription && pushButton) {
+        pushButton.classList.add('is-enabled');
+        pushButton.querySelector('span').textContent = 'Notifikasi Aktif';
+        pushMessage('Perangkat ini sudah terdaftar untuk menerima pengumuman sekolah.');
+      }
+    } catch (error) {
+      console.warn('Sinkronisasi push subscription gagal:', error);
+    }
+  }
+
+  async function enablePushNotifications() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      pushMessage('Browser ini belum mendukung notifikasi push.', true);
+      return;
+    }
+    if (!pushPublicKey || pushPublicKey.includes('GANTI_DENGAN')) {
+      pushMessage('Notifikasi HP sedang menunggu konfigurasi kunci keamanan oleh pengelola sekolah.', true);
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      pushMessage('Izin notifikasi diblokir. Ubah izin situs ini melalui pengaturan browser HP.', true);
+      return;
+    }
+    if (pushButton) pushButton.disabled = true;
+    try {
+      const permission = Notification.permission === 'granted'
+        ? 'granted'
+        : await Notification.requestPermission();
+      if (permission !== 'granted') throw new Error('Izin notifikasi belum diberikan.');
+      const registration = await navigator.serviceWorker.ready;
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: decodeVapidKey(pushPublicKey)
+        });
+      }
+      await savePushSubscription(subscription);
+      pushButton?.classList.add('is-enabled');
+      if (pushButton) pushButton.querySelector('span').textContent = 'Notifikasi Aktif';
+      pushMessage('Berhasil! Perangkat ini akan menerima pengumuman dari sekolah.');
+    } catch (error) {
+      pushMessage(error.message || 'Notifikasi belum dapat diaktifkan. Silakan coba lagi.', true);
+    } finally {
+      if (pushButton) pushButton.disabled = false;
+    }
+  }
+
+  pushButton?.addEventListener('click', enablePushNotifications);
+  syncExistingPushSubscription();
+
   load();
   window.setInterval(load, 120000);
 })();
