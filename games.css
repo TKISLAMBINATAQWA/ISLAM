@@ -37,3 +37,7 @@
 .game-sound-toggle{flex:0 0 auto;border:1px solid #d6e8d9;border-radius:999px;padding:7px 10px;background:#fff;color:#34764b;font:800 10px 'Nunito',sans-serif;cursor:pointer}
 .game-sound-toggle:focus-visible{outline:3px solid #e4b64f;outline-offset:2px}
 @media(max-width:600px){.game-sound-toggle{font-size:9px;padding:6px 8px}}
+
+/* FREE AUDIO EXPERIENCE — auto greeting, gentle original Web Audio melody */
+.teacher-audio-card audio{width:150px;height:30px;opacity:.82}
+.game-sound-toggle[aria-pressed="true"]{background:#e8f5eb;border-color:#a9d2b3;color:#21643e}
