@@ -17,35 +17,43 @@
  };
  const teacherQuestionAudio=new Audio();
  teacherQuestionAudio.preload='auto';
- let voiceStopHandler=null,voiceRequestId=0;
- teacherQuestionAudio.playbackRate=.78;
+ let voiceRequestId=0;
+ teacherQuestionAudio.playbackRate=.68;
  teacherQuestionAudio.preservesPitch=true;
- teacherQuestionAudio.volume=.96;
- function playTeacherSegment(key,segmentIndex){
-  if(!soundEnabled)return;
-  const voice=teacherVoices[key],range=voice&&voice.segments[segmentIndex];
-  if(!range)return;
-  const requestId=++voiceRequestId;
-  if(voiceStopHandler){teacherQuestionAudio.removeEventListener('timeupdate',voiceStopHandler);voiceStopHandler=null;}
-  teacherQuestionAudio.pause();
-  if(teacherQuestionAudio.dataset.voiceKey!==key){teacherQuestionAudio.src=voice.url;teacherQuestionAudio.dataset.voiceKey=key;teacherQuestionAudio.load();}
-  const play=()=>{
-   if(requestId!==voiceRequestId||!soundEnabled)return;
-   try{
-    teacherQuestionAudio.playbackRate=.78;
-    teacherQuestionAudio.currentTime=range[0];
-    voiceStopHandler=()=>{if(teacherQuestionAudio.currentTime>=range[1]){teacherQuestionAudio.pause();teacherQuestionAudio.removeEventListener('timeupdate',voiceStopHandler);voiceStopHandler=null;}};
-    teacherQuestionAudio.addEventListener('timeupdate',voiceStopHandler);
-    const promise=teacherQuestionAudio.play();if(promise&&promise.catch)promise.catch(()=>{});
-   }catch(_){}
-  };
-  if(teacherQuestionAudio.readyState>=1)play();
-  else teacherQuestionAudio.addEventListener('loadedmetadata',play,{once:true});
- }
+ teacherQuestionAudio.volume=.9;
  function stopTeacherSegment(){
   voiceRequestId++;
-  if(voiceStopHandler){teacherQuestionAudio.removeEventListener('timeupdate',voiceStopHandler);voiceStopHandler=null;}
+  teacherQuestionAudio.onloadedmetadata=null;
+  teacherQuestionAudio.ontimeupdate=null;
   teacherQuestionAudio.pause();
+ }
+ function playTeacherSegment(key,segmentIndex){
+  const voice=teacherVoices[key],range=voice&&voice.segments[segmentIndex];
+  if(!soundEnabled||!range)return;
+  stopTeacherSegment();
+  const requestId=voiceRequestId;
+  if(teacherQuestionAudio.dataset.voiceKey!==key){
+   teacherQuestionAudio.src=voice.url;
+   teacherQuestionAudio.dataset.voiceKey=key;
+   teacherQuestionAudio.load();
+  }
+  const play=()=>{
+   if(requestId!==voiceRequestId||!soundEnabled)return;
+   teacherQuestionAudio.onloadedmetadata=null;
+   teacherQuestionAudio.playbackRate=.68;
+   teacherQuestionAudio.currentTime=range[0];
+   teacherQuestionAudio.ontimeupdate=()=>{
+    if(requestId!==voiceRequestId)return;
+    if(teacherQuestionAudio.currentTime>=range[1]){
+     teacherQuestionAudio.pause();
+     teacherQuestionAudio.ontimeupdate=null;
+    }
+   };
+   const result=teacherQuestionAudio.play();
+   if(result&&result.catch)result.catch(()=>{});
+  };
+  if(teacherQuestionAudio.readyState>=1)play();
+  else teacherQuestionAudio.onloadedmetadata=play;
  }
  function playTone(type='correct'){
   if(!soundEnabled)return;
