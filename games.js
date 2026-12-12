@@ -183,7 +183,7 @@
    const visual=node('div','question-visual visual-'+activeKey);
    if(activeKey==='abc'){visual.classList.add('abc-question-visual');visual.append(makeABCLetterSvg(item[3]));}
    else{
-    const tokens=activeKey==='count'?item[3].trim().split(/\\s+/u):[item[3]];
+    const tokens=activeKey==='count'?item[3].trim().split(/\s+/u):[item[3]];
     tokens.forEach(value=>{const token=node('span','visual-token',value);if(activeKey==='hijaiyah')token.dir='rtl';visual.append(token)});
     visual.setAttribute('aria-label',activeKey==='count'?'Gambar untuk dihitung: '+tokens.length+' benda':'Ilustrasi soal');
    }
