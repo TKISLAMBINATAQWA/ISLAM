@@ -40,6 +40,9 @@
         const profile = parsed.querySelector('#profilSekolah');
         if (!profile) throw new Error('Bagian profil sekolah tidak ditemukan.');
         content = profile.cloneNode(true);
+        if (section === 'profil') {
+          content.querySelectorAll('.school-info-disclosure').forEach(item => { item.open = true; });
+        }
         if (section !== 'profil') {
           const selected = content.querySelector('#' + section + 'SekolahPanel');
           if (!selected) throw new Error('Konten ' + title + ' tidak ditemukan.');
@@ -55,7 +58,15 @@
         content.querySelectorAll('details').forEach(item => { item.open = true; });
       }
 
-      main.replaceChildren(content);
+      if (['struktur','kegiatan','galeri','program'].includes(section)) {
+        const panel = document.createElement('div');
+        panel.className = 'school-app-hub';
+        panel.setAttribute('aria-label', title);
+        panel.appendChild(content);
+        main.replaceChildren(panel);
+      } else {
+        main.replaceChildren(content);
+      }
       if (section === 'struktur' || section === 'kegiatan' || section === 'galeri') {
         await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
         await loadScript('supabase-config.js');
