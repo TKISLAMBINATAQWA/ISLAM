@@ -658,6 +658,13 @@
     busy(announcementSaveButton, true, 'Menyimpan pengumuman...');
     message(announcementMessage, 'Menyimpan informasi pengumuman...');
     try {
+      let wasPublished = false;
+      if (id) {
+        const { data: previous, error: previousError } = await client
+          .from('school_announcements').select('is_published').eq('id', id).single();
+        if (previousError) throw previousError;
+        wasPublished = Boolean(previous?.is_published);
+      }
       const payload = {
         title, body, is_published: isPublished,
         published_at: isPublished ? new Date().toISOString() : null
@@ -666,8 +673,20 @@
         ? await client.from('school_announcements').update(payload).eq('id', id)
         : await client.from('school_announcements').insert(payload);
       if (result.error) throw result.error;
+
+      let publishMessage = isPublished ? 'Pengumuman berhasil diterbitkan.' : 'Draft pengumuman berhasil disimpan.';
+      if (isPublished && (!id || !wasPublished)) {
+        const { data: pushResult, error: pushError } = await client.functions.invoke('send-announcement', {
+          body: { title, body, url: '/#announcementBell' }
+        });
+        if (pushError) {
+          publishMessage += ' Push HP belum terkirim: ' + pushError.message;
+        } else {
+          publishMessage += ' Notifikasi HP dikirim ke ' + (pushResult?.sent || 0) + ' perangkat.';
+        }
+      }
       resetAnnouncementForm();
-      message(announcementMessage, isPublished ? 'Pengumuman berhasil diterbitkan dan akan tampil di website.' : 'Draft pengumuman berhasil disimpan.');
+      message(announcementMessage, publishMessage);
       await loadAnnouncements();
     } catch (error) {
       message(announcementMessage, 'Gagal menyimpan pengumuman: ' + error.message, true);
