@@ -824,3 +824,206 @@ img,svg,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .school-page-body *{scroll-behavior:auto!important}
 }
+
+
+
+/* SCHOOL PAGES — illustrated children background with clean app-style reading cards */
+.school-page-main{
+  position:relative!important;isolation:isolate!important;
+  padding:clamp(16px,2.8vw,30px)!important;
+  border:1px solid #dcebe1!important;border-radius:30px!important;
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(255,255,255,.95),transparent 38%),
+    linear-gradient(145deg,#eef8f1 0%,#f4f9ff 52%,#f8fbf2 100%)!important;
+  box-shadow:0 16px 38px rgba(37,91,59,.075),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  overflow:hidden!important;
+}
+.school-page-main:before{
+  content:"";position:absolute;z-index:0;right:clamp(8px,2vw,24px);bottom:8px;
+  width:clamp(150px,23vw,270px);height:160px;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20190%22%3E%3Cellipse%20cx%3D%22160%22%20cy%3D%22177%22%20rx%3D%22145%22%20ry%3D%229%22%20fill%3D%22%23b9d9b7%22%2F%3E%3Cpath%20d%3D%22M8%20169c28-34%2051-32%2075-8%2020-30%2047-29%2066%203%2026-28%2053-26%2072%203%2028-29%2059-24%2091%202v13H8Z%22%20fill%3D%22%23a9d8a7%22%2F%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2265%22%20r%3D%2229%22%20fill%3D%22%23f3c59e%22%2F%3E%3Cpath%20d%3D%22M63%2064c-1-26%2014-43%2033-43%2020%200%2031%2016%2026%2038-10-10-23-14-38-11-6%207-12%2012-21%2016Z%22%20fill%3D%22%234a352d%22%2F%3E%3Ccircle%20cx%3D%2283%22%20cy%3D%2268%22%20r%3D%223%22%20fill%3D%22%2349352d%22%2F%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%2268%22%20r%3D%223%22%20fill%3D%22%2349352d%22%2F%3E%3Cpath%20d%3D%22M84%2081q9%209%2018%200%22%20fill%3D%22none%22%20stroke%3D%22%23a95c50%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M61%20105q31-19%2062%200l13%2055H49Z%22%20fill%3D%22%2354a978%22%2F%3E%3Cpath%20d%3D%22m73%20111%2019%2023%2019-23%22%20fill%3D%22none%22%20stroke%3D%22%23fff4d8%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M71%20157%2058%20179m49-22%2013%2022%22%20stroke%3D%22%23315d49%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2268%22%20r%3D%2227%22%20fill%3D%22%23d99e75%22%2F%3E%3Cpath%20d%3D%22M195%2065c1-24%2015-39%2032-37%2018%201%2027%2016%2023%2037-8-8-19-12-33-10-7%206-13%209-22%2010Z%22%20fill%3D%22%23302c2a%22%2F%3E%3Ccircle%20cx%3D%22213%22%20cy%3D%2270%22%20r%3D%223%22%20fill%3D%22%23302c2a%22%2F%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%2270%22%20r%3D%223%22%20fill%3D%22%23302c2a%22%2F%3E%3Cpath%20d%3D%22M214%2082q8%208%2016%200%22%20fill%3D%22none%22%20stroke%3D%22%23985347%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M194%20106q28-18%2056%200l13%2054h-83Z%22%20fill%3D%22%2376b9d3%22%2F%3E%3Cpath%20d%3D%22m204%20114%2018%2021%2018-21%22%20fill%3D%22none%22%20stroke%3D%22%23fff4d8%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22m205%20157-10%2022m45-22%2012%2022%22%20stroke%3D%22%23315d49%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M153%20115h30v26h-30z%22%20rx%3D%223%22%20fill%3D%22%23f5d16b%22%20stroke%3D%22%23b88b36%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M158%20122h20m-20%207h15%22%20stroke%3D%22%239c7836%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M25%2038q9-18%2018%200-9%2012-18%200Zm257%204q8-16%2016%200-8%2011-16%200Z%22%20fill%3D%22%23f1c95d%22%2F%3E%3Cpath%20d%3D%22M25%2038v-9m257%2013v-9%22%20stroke%3D%22%23f1c95d%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:center bottom;background-size:contain;
+  opacity:.16;pointer-events:none;
+}
+.school-page-main>*{position:relative;z-index:1}
+.school-page-main .school-info-section,
+.school-page-main .school-app-hub>section{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid #d8e9dc!important;border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(216,239,222,.78),transparent 38%),
+    linear-gradient(145deg,rgba(255,255,255,.97) 0%,rgba(246,251,247,.97) 58%,rgba(239,248,242,.97) 100%)!important;
+  box-shadow:0 12px 30px rgba(34,83,52,.075),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.school-page-main .school-info-section:after,
+.school-page-main .school-app-hub>section:after{
+  content:"";position:absolute;z-index:-1;right:12px;bottom:8px;
+  width:clamp(110px,17vw,190px);height:112px;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20190%22%3E%3Cellipse%20cx%3D%22160%22%20cy%3D%22177%22%20rx%3D%22145%22%20ry%3D%229%22%20fill%3D%22%23b9d9b7%22%2F%3E%3Cpath%20d%3D%22M8%20169c28-34%2051-32%2075-8%2020-30%2047-29%2066%203%2026-28%2053-26%2072%203%2028-29%2059-24%2091%202v13H8Z%22%20fill%3D%22%23a9d8a7%22%2F%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2265%22%20r%3D%2229%22%20fill%3D%22%23f3c59e%22%2F%3E%3Cpath%20d%3D%22M63%2064c-1-26%2014-43%2033-43%2020%200%2031%2016%2026%2038-10-10-23-14-38-11-6%207-12%2012-21%2016Z%22%20fill%3D%22%234a352d%22%2F%3E%3Ccircle%20cx%3D%2283%22%20cy%3D%2268%22%20r%3D%223%22%20fill%3D%22%2349352d%22%2F%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%2268%22%20r%3D%223%22%20fill%3D%22%2349352d%22%2F%3E%3Cpath%20d%3D%22M84%2081q9%209%2018%200%22%20fill%3D%22none%22%20stroke%3D%22%23a95c50%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M61%20105q31-19%2062%200l13%2055H49Z%22%20fill%3D%22%2354a978%22%2F%3E%3Cpath%20d%3D%22m73%20111%2019%2023%2019-23%22%20fill%3D%22none%22%20stroke%3D%22%23fff4d8%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M71%20157%2058%20179m49-22%2013%2022%22%20stroke%3D%22%23315d49%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2268%22%20r%3D%2227%22%20fill%3D%22%23d99e75%22%2F%3E%3Cpath%20d%3D%22M195%2065c1-24%2015-39%2032-37%2018%201%2027%2016%2023%2037-8-8-19-12-33-10-7%206-13%209-22%2010Z%22%20fill%3D%22%23302c2a%22%2F%3E%3Ccircle%20cx%3D%22213%22%20cy%3D%2270%22%20r%3D%223%22%20fill%3D%22%23302c2a%22%2F%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%2270%22%20r%3D%223%22%20fill%3D%22%23302c2a%22%2F%3E%3Cpath%20d%3D%22M214%2082q8%208%2016%200%22%20fill%3D%22none%22%20stroke%3D%22%23985347%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M194%20106q28-18%2056%200l13%2054h-83Z%22%20fill%3D%22%2376b9d3%22%2F%3E%3Cpath%20d%3D%22m204%20114%2018%2021%2018-21%22%20fill%3D%22none%22%20stroke%3D%22%23fff4d8%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22m205%20157-10%2022m45-22%2012%2022%22%20stroke%3D%22%23315d49%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M153%20115h30v26h-30z%22%20rx%3D%223%22%20fill%3D%22%23f5d16b%22%20stroke%3D%22%23b88b36%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M158%20122h20m-20%207h15%22%20stroke%3D%22%239c7836%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M25%2038q9-18%2018%200-9%2012-18%200Zm257%204q8-16%2016%200-8%2011-16%200Z%22%20fill%3D%22%23f1c95d%22%2F%3E%3Cpath%20d%3D%22M25%2038v-9m257%2013v-9%22%20stroke%3D%22%23f1c95d%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E");background-repeat:no-repeat;background-position:center;background-size:contain;
+  opacity:.10;pointer-events:none;
+}
+.school-page-main .section-heading{
+  position:relative;max-width:820px!important;
+  margin:0 auto clamp(20px,3vw,30px)!important;padding:4px 10px 20px!important;
+  text-align:center!important;border-bottom:1px solid #e0ece3!important;
+}
+.school-page-main .section-heading .section-kicker{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  padding:7px 13px!important;border:1px solid #d6e9dc!important;border-radius:999px!important;
+  background:linear-gradient(120deg,#eaf6ed,#edf6ff)!important;
+  color:#4b805e!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.15px!important;
+}
+.school-page-main .section-heading h2{
+  margin:12px 0 9px!important;color:#205b3b!important;
+  font-size:clamp(26px,3.8vw,39px)!important;font-weight:950!important;
+  line-height:1.18!important;letter-spacing:-.65px!important;
+}
+.school-page-main .section-heading h2 span{color:#39885a!important}
+.school-page-main .section-heading p{
+  max-width:650px!important;margin:0 auto!important;color:#6b8273!important;
+  font-size:clamp(12px,1.35vw,14px)!important;line-height:1.8!important;
+}
+.school-page-main .school-info-section{padding:clamp(20px,3vw,34px)!important}
+.school-page-main .school-info-list{width:100%!important;max-width:940px!important;margin:0 auto!important;gap:15px!important}
+.school-page-main .school-info-disclosure{
+  border:1px solid #dcebe0!important;border-radius:20px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 8px 22px rgba(36,86,54,.065)!important;overflow:hidden!important;
+}
+.school-page-main .school-info-disclosure>.org-disclosure-toggle{
+  min-height:86px!important;padding:17px 20px!important;
+  background:linear-gradient(110deg,#fff 0%,#f2f9f3 100%)!important;
+}
+.school-page-main .school-info-disclosure[open]>.org-disclosure-toggle{
+  background:linear-gradient(110deg,#edf7ef 0%,#f3f8ff 100%)!important;
+}
+.school-page-main .school-info-disclosure .org-toggle-copy strong{
+  color:#245d3d!important;font-size:clamp(14px,1.5vw,16px)!important;letter-spacing:.35px!important;
+}
+.school-page-main .school-info-disclosure .org-toggle-copy small{
+  color:#718779!important;font-size:12px!important;line-height:1.55!important;
+}
+.school-page-main .school-info-disclosure .org-disclosure-panel{
+  padding:clamp(14px,2.5vw,24px)!important;
+  background:linear-gradient(145deg,#f8fcf8,#f1f7fb)!important;
+  border-top:1px solid #e0ece3!important;
+}
+.school-page-main .school-direction{width:100%!important;max-width:860px!important;margin:0 auto!important}
+.school-page-main .direction-block{
+  position:relative!important;box-sizing:border-box!important;width:100%!important;
+  margin:0!important;padding:clamp(18px,2.6vw,28px)!important;
+  border:1px solid #dcebe0!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#fff 0%,#f7fbf7 100%)!important;
+  box-shadow:0 7px 20px rgba(36,86,54,.055)!important;
+}
+.school-page-main .direction-label{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  margin:0 0 15px!important;padding:7px 12px!important;
+  border:1px solid #d8eadc!important;border-radius:999px!important;
+  background:#edf7ef!important;color:#34764e!important;
+  font-size:10px!important;font-weight:950!important;letter-spacing:1px!important;
+}
+.school-page-main .direction-icon{
+  display:inline-grid!important;place-items:center!important;width:23px!important;height:23px!important;
+  border-radius:8px!important;background:#dcefe1!important;color:#267348!important;
+}
+.school-page-main .direction-icon svg{width:15px!important;height:15px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important}
+.school-page-main .direction-block h3{
+  max-width:760px!important;margin:0!important;color:#294f3b!important;
+  font-size:clamp(19px,2.4vw,25px)!important;font-weight:850!important;
+  line-height:1.65!important;letter-spacing:-.2px!important;text-wrap:pretty;
+}
+.school-page-main .direction-block>p{
+  max-width:760px!important;margin:0 0 18px!important;color:#607868!important;
+  font-size:14px!important;line-height:1.85!important;
+}
+.school-page-main .letter-list{
+  display:grid!important;gap:10px!important;margin:0!important;padding:0!important;
+  list-style:none!important;counter-reset:school-point!important;
+}
+.school-page-main .letter-list li{
+  position:relative!important;display:flex!important;align-items:flex-start!important;
+  gap:13px!important;min-width:0!important;margin:0!important;padding:13px 15px!important;
+  border:1px solid #e1ece3!important;border-radius:14px!important;
+  background:linear-gradient(110deg,#fff 0%,#f7fbf8 100%)!important;
+  color:#425f4c!important;font-size:clamp(12px,1.35vw,14px)!important;
+  font-weight:650!important;line-height:1.75!important;
+  counter-increment:school-point!important;
+}
+.school-page-main .letter-list li:before{
+  content:counter(school-point)!important;display:grid!important;place-items:center!important;
+  flex:0 0 27px!important;width:27px!important;height:27px!important;
+  margin-top:1px!important;border-radius:9px!important;
+  background:linear-gradient(145deg,#dff1e3,#e7f2fb)!important;color:#2d7650!important;
+  font-size:11px!important;font-weight:950!important;
+}
+.school-page-main .school-app-hub{display:flex!important;flex-direction:column!important;gap:18px!important}
+.school-page-main .school-app-hub>section{padding:clamp(18px,2.8vw,30px)!important}
+.school-page-main .school-app-hub .section-heading{margin-bottom:20px!important}
+.school-page-main .org-disclosure,
+.school-page-main .daily-disclosure,
+.school-page-main .moments-disclosure,
+.school-page-main .story-disclosure{
+  border:1px solid #dcebe0!important;border-radius:20px!important;
+  background:rgba(255,255,255,.96)!important;box-shadow:0 8px 22px rgba(36,86,54,.06)!important;
+}
+.school-page-main .org-disclosure-panel,
+.school-page-main .story-disclosure-panel{
+  background:linear-gradient(145deg,#f8fcf8,#f1f7fb)!important;
+}
+.school-page-main .daily-copy,
+.school-page-main .story-disclosure-description,
+.school-page-main .program-feature-copy,
+.school-page-main .org-toggle-copy{
+  color:#536f5d!important;line-height:1.8!important;
+}
+.school-page-main .daily-copy,
+.school-page-main .program-feature-copy{
+  padding:clamp(14px,2vw,20px)!important;border:1px solid #e0ebe3!important;
+  border-radius:16px!important;background:rgba(255,255,255,.9)!important;
+}
+.school-page-main .program-feature-card,
+.school-page-main .gallery-card,
+.school-page-main .photo-room,
+.school-page-main .org-person-card{
+  border:1px solid #dcebe0!important;border-radius:18px!important;
+  background:rgba(255,255,255,.96)!important;box-shadow:0 7px 20px rgba(36,86,54,.055)!important;
+}
+.school-page-main .program-feature-copy h3,
+.school-page-main .daily-copy h3,
+.school-page-main .story-disclosure-panel h3{
+  color:#245d3d!important;line-height:1.35!important;
+}
+@media(max-width:700px){
+  .school-page-main{width:calc(100% - 18px)!important;padding:12px!important;border-radius:21px!important}
+  .school-page-main:before{right:-10px;bottom:4px;width:145px;height:100px;opacity:.11}
+  .school-page-main .school-info-section,
+  .school-page-main .school-app-hub>section{padding:17px 12px!important;border-radius:19px!important}
+  .school-page-main .school-info-section:after,
+  .school-page-main .school-app-hub>section:after{right:3px;bottom:3px;width:112px;height:84px;opacity:.075}
+  .school-page-main .section-heading{padding:0 3px 15px!important;margin-bottom:17px!important}
+  .school-page-main .section-heading .section-kicker{font-size:8px!important;padding:6px 10px!important}
+  .school-page-main .section-heading h2{font-size:clamp(22px,6vw,28px)!important}
+  .school-page-main .section-heading p{font-size:11px!important;line-height:1.7!important}
+  .school-page-main .school-info-list{gap:10px!important}
+  .school-page-main .school-info-disclosure>.org-disclosure-toggle{min-height:75px!important;padding:13px 11px!important;gap:9px!important}
+  .school-page-main .school-info-disclosure .org-toggle-copy strong{font-size:12px!important}
+  .school-page-main .school-info-disclosure .org-toggle-copy small{font-size:10px!important}
+  .school-page-main .school-info-disclosure .org-disclosure-panel{padding:10px!important}
+  .school-page-main .direction-block{padding:16px 13px!important;border-radius:16px!important}
+  .school-page-main .direction-label{font-size:8px!important;margin-bottom:11px!important}
+  .school-page-main .direction-block h3{font-size:17px!important;line-height:1.6!important}
+  .school-page-main .direction-block>p{font-size:11px!important;line-height:1.75!important}
+  .school-page-main .letter-list{gap:8px!important}
+  .school-page-main .letter-list li{gap:9px!important;padding:11px 10px!important;border-radius:12px!important;font-size:11px!important;line-height:1.65!important}
+  .school-page-main .letter-list li:before{flex-basis:24px!important;width:24px!important;height:24px!important;font-size:10px!important}
+  .school-page-main .school-app-hub{gap:12px!important}
+  .school-page-main .school-app-hub>section{padding:16px 11px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .school-page-main .school-info-disclosure,
+  .school-page-main .org-disclosure,
+  .school-page-main .story-disclosure{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease!important}
+  .school-page-main .school-info-disclosure:focus-within,
+  .school-page-main .org-disclosure:focus-within,
+  .school-page-main .story-disclosure:focus-within{border-color:#b9d9c0!important;box-shadow:0 12px 28px rgba(36,86,54,.10)!important}
+}
