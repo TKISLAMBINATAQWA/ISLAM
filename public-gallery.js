@@ -46,6 +46,7 @@
   }
 
   async function loadGallery(category, target) {
+    if (!target) return null;
     const { data, error } = await client.from('gallery_photos')
       .select('id, category, caption, event_date, file_path, created_at')
       .eq('category', category)
