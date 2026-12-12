@@ -112,9 +112,7 @@
   toggle.onclick=()=>{soundEnabled=!soundEnabled;bindSoundToggle();if(soundEnabled){playTone('start');startMusic()}else{stopMusic();stopTeacherSegment();teacherFeedbackAudio.pause();if(audioContext&&audioContext.state==='running')audioContext.suspend();}};
  }
  const games={
-  abc:{title:'Tebak Huruf ABC',kind:'quiz',items:[
-   ['Perhatikan huruf ini. Huruf apakah namanya?','A',['A','B','C','D'],'A'],['Huruf apakah yang berada di antara L dan N?','M',['L','M','N','O'],'M'],['Huruf apakah ini? Bunyi awalnya seperti pada kata “sapi”.','S',['S','Z','C','E'],'S'],['Pilih huruf B, seperti huruf awal kata “bola”.','B',['D','P','B','R'],'B'],['Huruf apakah yang berbunyi “ka”?','K',['K','H','X','A'],'K'],['Cari huruf U seperti pada kata “ular”.','U',['V','U','O','W'],'U'],['Pilih huruf E seperti pada kata “elang”.','E',['F','E','L','B'],'E']]
-  },
+  abc:{title:'Tebak Huruf ABC',kind:'abc',items:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')},
   count:{title:'Berhitung Ceria',kind:'quiz',items:[
    ['Ayo hitung bintang satu per satu. Ada berapa?','3',['2','3','4','5'],'⭐　⭐　⭐'],['Perhatikan gambar bola basket. Ada berapa bola basket?','4',['3','4','5','6'],'🏀　🏀　🏀　🏀'],['Ada dua bola. Angka berapakah yang menunjukkan jumlahnya?','2',['1','2','3','4'],'⚽　⚽'],['Hitung bunga dari kiri ke kanan. Ada berapa bunga?','5',['4','5','6','7'],'🌼　🌼　🌼　🌼　🌼'],['Di keranjang ada tiga apel. Berapa jumlah apel semuanya?','3',['2','3','4','5'],'🍎　🍎　🍎']]
   },
@@ -176,6 +174,31 @@
   [['★','151','24','#f5c84d','17'],['●','17','125','#65c9a1','12'],['✦','151','132','#7bb8ed','16']].forEach(([shape,x,y,color,size])=>{const deco=document.createElementNS(ns,'text');deco.setAttribute('x',x);deco.setAttribute('y',y);deco.setAttribute('fill',color);deco.setAttribute('font-size',size);deco.setAttribute('font-weight','900');deco.textContent=shape;svg.append(deco)});
   return svg;
  }
+ function renderABC(){
+  const target=active.items[index];
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const distractors=shuffle(letters.filter(letter=>letter!==target)).slice(0,3);
+  const choices=node('div','answer-grid abc-answer-grid');
+  stage.replaceChildren();
+  stage.setAttribute('aria-label','Pilihan huruf ABC');
+  setCoach('Dengarkan Bu Guru, lalu pilih huruf yang disebutkan.');
+  shuffle([target,...distractors]).forEach(choice=>{
+   const btn=node('button','answer-choice abc-answer-choice','');
+   btn.type='button';
+   btn.setAttribute('aria-label','Pilih huruf '+choice);
+   btn.append(makeABCLetterSvg(choice,true));
+   btn.addEventListener('click',()=>chooseQuiz(btn,choice,target,choices));
+   choices.append(btn);
+  });
+  stage.append(choices);
+  const feedback=node('p','feedback','');
+  feedback.id='gameFeedback';
+  feedback.setAttribute('aria-live','polite');
+  stage.append(feedback);
+  updateProgress(index,active.items.length);
+  next.hidden=true;
+  next.disabled=true;
+ }
  function renderQuiz(){
   const item=active.items[index];playTone('prompt');playTeacherSegment(activeKey,index);
   baseStage('PERTANYAAN '+(index+1)+' DARI '+active.items.length,item[0]);
@@ -213,7 +236,7 @@
    return;
   }
   answered=true;score++;playTone('correct');const finalQuestion=index===active.items.length-1;if(!finalQuestion)playTeacherFeedback('correct');else setCoach('Selamat! Kamu menjawab semua soal dengan benar. Ayo pilih game lainnya!');
-  container.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});
+  container.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b===button)b.classList.add('correct')});
   feedback.textContent=randomPraise();
   if(!finalQuestion)setCoach(randomPraise()+' Dengarkan Bu Guru, ya!');
   scoreText.textContent='Bintang: '+score+' ★';updateProgress(index+1,active.items.length);
@@ -261,7 +284,7 @@
   setCoach('Belum cocok. Ingat letak gambar dan coba lagi, ya.');
   setTimeout(()=>{[first,btn].forEach(card=>{card.classList.remove('revealed');card.textContent='?';card.setAttribute('aria-label','Kartu tertutup')});memoryLock=false;},1100);
  }
- function render(){answered=false;if(active.kind==='quiz')renderQuiz();else if(active.kind==='puzzle')renderPuzzle();else renderMemory();scoreText.textContent=active.kind==='memory'?'Pasangan: '+matches+' / '+active.items.length+' • ★ '+score:'Bintang: '+score+' ★';}
+ function render(){answered=false;if(active.kind==='abc')renderABC();else if(active.kind==='quiz')renderQuiz();else if(active.kind==='puzzle')renderPuzzle();else renderMemory();scoreText.textContent=active.kind==='memory'?'Pasangan: '+matches+' / '+active.items.length+' • ★ '+score:'Bintang: '+score+' ★';}
  function advanceSpecial(){if(index<active.items.length-1){index++;render()}else showResults()}
  function showResults(){
   stopTeacherSegment();teacherFeedbackAudio.pause();teacherFeedbackAudio.onended=null;
