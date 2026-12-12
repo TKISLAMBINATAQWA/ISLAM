@@ -176,6 +176,8 @@
  }
  function renderABC(){
   const target=active.items[index];
+  playTone('prompt');
+  playTeacherSegment('abc',index);
   const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const distractors=shuffle(letters.filter(letter=>letter!==target)).slice(0,3);
   const choices=node('div','answer-grid abc-answer-grid');
