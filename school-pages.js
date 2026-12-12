@@ -38,6 +38,45 @@
     });
   }
 
+  const visualDetails = {
+    profil: ['maskot-anak-tk.svg', 'Kenali lingkungan belajar yang hangat dan ramah anak.'],
+    visi: ['maskot-visi.svg', 'Menumbuhkan anak yang cerdas, peduli, dan berkarakter islami.'],
+    misi: ['maskot-misi.svg', 'Belajar melalui kebiasaan baik, kepedulian, dan kebersamaan.'],
+    tujuan: ['maskot-tujuan.svg', 'Mendampingi setiap anak tumbuh sehat, ceria, dan percaya diri.'],
+    struktur: ['maskot-anak-tk.svg', 'Berkenalan dengan keluarga besar pendidik dan pengelola sekolah.'],
+    kegiatan: ['maskot-kegiatan.svg', 'Setiap kegiatan menjadi pengalaman belajar yang menyenangkan.'],
+    galeri: ['maskot-galeri.svg', 'Dokumentasi foto asli menyimpan cerita setiap momen.'],
+    program: ['maskot-kreatif.svg', 'Belajar, bereksplorasi, dan mengembangkan kreativitas sejak dini.']
+  };
+
+  function addVisualIntro() {
+    const detail = visualDetails[section];
+    if (!detail) return;
+    const intro = document.createElement('aside');
+    intro.className = 'school-visual-intro school-visual-' + section;
+    intro.setAttribute('aria-label', 'Ilustrasi ' + title);
+    const copy = document.createElement('div');
+    copy.className = 'school-visual-copy';
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'school-visual-eyebrow';
+    eyebrow.textContent = 'TK ISLAM BINA TAQWA';
+    const caption = document.createElement('p');
+    caption.textContent = detail[1];
+    copy.append(eyebrow, caption);
+    const art = document.createElement('div');
+    art.className = 'school-visual-art';
+    const img = document.createElement('img');
+    img.src = detail[0];
+    img.alt = '';
+    img.width = 180;
+    img.height = 150;
+    img.loading = 'eager';
+    img.decoding = 'async';
+    art.appendChild(img);
+    intro.append(copy, art);
+    main.prepend(intro);
+  }
+
   async function render() {
     try {
       const response = await fetch('school-content.html', { cache: 'no-store' });
@@ -54,8 +93,6 @@
           content.querySelectorAll('.school-info-disclosure').forEach(item => { item.open = true; });
         }
         if (section !== 'profil') {
-          // Halaman Visi, Misi, dan Tujuan menampilkan panel terpilih sahaja,
-          // tanpa tajuk umum "Profil Sekolah" di atasnya.
           content.querySelectorAll('.school-info-heading, #profilSekolah > .section-heading').forEach(heading => heading.remove());
           const selected = content.querySelector('#' + section + 'SekolahPanel');
           if (!selected) throw new Error('Konten ' + title + ' tidak ditemukan.');
@@ -80,6 +117,8 @@
       } else {
         main.replaceChildren(content);
       }
+      addVisualIntro();
+
       if (section === 'struktur' || section === 'kegiatan' || section === 'galeri') {
         await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
         await loadScript('supabase-config.js');
