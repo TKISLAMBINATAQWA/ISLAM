@@ -1753,3 +1753,53 @@ img,svg,video{max-width:100%}
   .app-greeting-clock strong{font-size:11px!important}
   .app-greeting-mascot{width:44px!important;height:44px!important;padding:3px!important;border-radius:13px!important}
 }
+
+
+/* SCHOOL SUBPAGES — direct section layout without a redundant hub wrapper */
+.school-page-main>section{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:clamp(14px,2vw,22px)!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0 auto!important;
+}
+.school-page-main>section>.section-heading,
+.school-page-main>section>.org-disclosure,
+.school-page-main>section>.daily-disclosure,
+.school-page-main>section>.moments-disclosure,
+.school-page-main>section>.story-disclosure,
+.school-page-main>section>.school-info-list{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.school-page-main>section .org-disclosure-panel,
+.school-page-main>section .org-chart,
+.school-page-main>section .daily-copy,
+.school-page-main>section .gallery-grid,
+.school-page-main>section .photo-room,
+.school-page-main>section .program-content,
+.school-page-main>section .program-feature-grid{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+.school-page-main>section img,
+.school-page-main>section svg{max-width:100%}
+@media(max-width:700px){
+  .school-page-main>section{
+    gap:11px!important;
+    padding-left:10px!important;
+    padding-right:10px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .school-page-main>section *{scroll-behavior:auto!important}
+}
