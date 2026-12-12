@@ -1693,3 +1693,29 @@ img,svg,video{max-width:100%}
   .school-page-main .school-app-hub>section,
   .school-page-main .school-info-section{padding-left:10px!important;padding-right:10px!important}
 }
+
+
+/* CLEAN PAGE STRUCTURE — content sections no longer need nested width wrappers */
+.school-page-main .school-app-hub>section>.section-heading,
+.school-page-main .school-app-hub>section>details{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.school-page-main .school-app-hub>section>.section-heading{
+  margin-top:0!important;
+}
+.school-page-main .school-app-hub>section>details{
+  min-width:0!important;
+}
+.school-page-main .school-app-hub>section{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:clamp(16px,2.2vw,24px)!important;
+}
+@media(max-width:700px){
+  .school-page-main .school-app-hub>section{gap:12px!important}
+}
