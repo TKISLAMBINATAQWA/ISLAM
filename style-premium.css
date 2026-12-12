@@ -4482,3 +4482,17 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
     padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;
   }
 }
+
+
+/* CONTACT TO FOOTER — keep the transition compact and intentional */
+#kontak.contact-section{
+  margin-bottom:clamp(12px,1.8vw,20px)!important;
+}
+#kontak.contact-section + .footer{
+  margin-top:0!important;
+}
+@media(max-width:700px){
+  #kontak.contact-section{
+    margin-bottom:12px!important;
+  }
+}
