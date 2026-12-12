@@ -4649,3 +4649,16 @@ main#main-content{
  .announcement-panel-content{padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.notification-bell,.announcement-backdrop,.announcement-panel{transition:none!important}.announcement-loader{animation:none!important}}
+
+
+/* PUSH OPT-IN — premium, compact notification subscription card */
+.announcement-push-optin{margin:12px 13px 0;padding:14px 15px;border:1px solid #d7e9dc;border-radius:16px;background:linear-gradient(115deg,#edf7ef 0%,#f0f6fb 100%)}
+.announcement-push-optin-copy{display:grid;gap:4px}
+.announcement-push-optin-copy strong{color:#28583a;font:900 12px/1.4 'Nunito',sans-serif}
+.announcement-push-optin-copy span{color:#74877a;font-size:10px;line-height:1.6}
+.announcement-push-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:39px;margin-top:11px;padding:9px 13px;border:1px solid #28764a;border-radius:11px;background:linear-gradient(135deg,#328d53,#17653e);color:#fff;font:900 10px 'Nunito',sans-serif;box-shadow:0 5px 12px rgba(33,105,62,.14);cursor:pointer}
+.announcement-push-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.announcement-push-button:disabled{opacity:.6;cursor:wait}
+.announcement-push-button.is-enabled{border-color:#b9d8c0;background:#e6f3e8;color:#286a42;box-shadow:none}
+.announcement-push-status{margin:7px 1px 0;color:#688071;font-size:9px;line-height:1.55}
+.announcement-push-status.is-error{color:#b65c51}
