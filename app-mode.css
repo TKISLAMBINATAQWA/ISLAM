@@ -1321,3 +1321,67 @@ img,svg,video{max-width:100%}
 @media(min-width:701px) and (max-width:1050px){
   .school-page-main .letter-list{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* APP TOUCH — 3D quick tiles and refined expandable controls */
+.app-quick-grid{
+  border-color:#d5e8da!important;
+  background:linear-gradient(145deg,#ffffff,#f1f8f2)!important;
+  box-shadow:0 12px 26px rgba(25,82,48,.075),inset 0 1px 0 #fff!important;
+}
+.app-quick-tile{
+  min-height:88px!important;padding:8px 5px 9px!important;
+  border:1px solid #e0ece2!important;border-radius:17px!important;
+  background:linear-gradient(155deg,#fff 0%,#f4faf5 100%)!important;
+  box-shadow:0 4px 0 #dceade,0 7px 13px rgba(32,85,51,.055),inset 0 1px 0 #fff!important;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+.app-quick-tile .app-quick-icon{
+  width:49px!important;height:49px!important;border-radius:16px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 8px rgba(35,91,55,.08)!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.app-quick-tile:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 7px 0 #dceade,0 12px 18px rgba(32,85,51,.09),inset 0 1px 0 #fff!important;
+}
+.app-quick-tile:hover .app-quick-icon{transform:translateY(-2px) scale(1.035)!important}
+.app-quick-tile:active{
+  transform:translateY(3px) scale(.985)!important;
+  box-shadow:0 1px 0 #dceade,0 3px 7px rgba(32,85,51,.06)!important;
+}
+.school-page-main .school-info-disclosure,
+.school-page-main .org-disclosure,
+.school-page-main .daily-disclosure,
+.school-page-main .moments-disclosure,
+.school-page-main .story-disclosure{
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.school-page-main .school-info-disclosure:hover,
+.school-page-main .org-disclosure:hover,
+.school-page-main .daily-disclosure:hover,
+.school-page-main .moments-disclosure:hover,
+.school-page-main .story-disclosure:hover{
+  transform:translateY(-2px);
+  border-color:#b9d9c0!important;
+  box-shadow:0 12px 24px rgba(36,86,54,.09)!important;
+}
+.school-page-main .org-disclosure-toggle,
+.school-page-main .story-disclosure>summary{
+  cursor:pointer!important;-webkit-tap-highlight-color:transparent;
+}
+.school-page-main .org-disclosure-toggle:active,
+.school-page-main .story-disclosure>summary:active{filter:brightness(.985)}
+@media(max-width:700px){
+  .app-quick-tile{min-height:82px!important;padding:7px 3px!important}
+  .app-quick-tile .app-quick-icon{width:45px!important;height:45px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-quick-tile,.app-quick-tile .app-quick-icon,
+  .school-page-main .school-info-disclosure,.school-page-main .org-disclosure,
+  .school-page-main .daily-disclosure,.school-page-main .moments-disclosure,
+  .school-page-main .story-disclosure{transition:none!important}
+  .school-page-main .school-info-disclosure:hover,.school-page-main .org-disclosure:hover,
+  .school-page-main .daily-disclosure:hover,.school-page-main .moments-disclosure:hover,
+  .school-page-main .story-disclosure:hover{transform:none!important}
+}
