@@ -47,6 +47,21 @@ self.addEventListener('fetch', event => {
  if (url.origin !== self.location.origin) return;
  if (url.pathname.startsWith('/admin') || url.pathname.includes('supabase')) return;
 
+ if (url.pathname === '/school-content.html') {
+  event.respondWith(
+   fetch(request)
+    .then(response => {
+     if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+     }
+     return response;
+    })
+    .catch(() => caches.match('/school-content.html'))
+  );
+  return;
+ }
+
  if (request.mode === 'navigate') {
   event.respondWith(
    fetch(request)
