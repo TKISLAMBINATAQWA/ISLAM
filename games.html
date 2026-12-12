@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="games.css?v=world-games-20261212-01">
+  <link rel="stylesheet" href="games.css?v=complete-games-20261212-02">
 </head>
 <body>
   <header class="game-topbar">
@@ -58,13 +58,13 @@
 
   <div class="game-modal" id="gameModal" hidden>
     <div class="modal-backdrop" data-close-game></div>
-    <section class="game-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
-      <header class="dialog-header"><div><span class="dialog-kicker">WAKTUNYA BERMAIN</span><h2 id="gameTitle">Permainan</h2></div><button class="close-game" type="button" aria-label="Tutup permainan" data-close-game>×</button></header>
-      <div class="progress-track"><span id="gameProgress"></span></div>
+    <section class="game-dialog" id="gameDialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+      <header class="dialog-header"><div><span class="dialog-kicker">WAKTUNYA BERMAIN</span><h2 id="gameTitle">Permainan</h2></div><button class="close-game" id="gameClose" type="button" aria-label="Tutup permainan" data-close-game>×</button></header>
+      <div class="progress-track"><span id="gameProgress"></span></div><div class="game-coach"><img src="games-teacher.svg" alt="" width="42" height="42"><p id="gameCoach" aria-live="polite">Bu Guru siap menemanimu. Yuk, kita mulai!</p></div>
       <div class="game-stage" id="gameStage"></div>
       <div class="dialog-footer"><span id="gameScore">Bintang: 0 ★</span><button id="nextQuestion" type="button" disabled>Berikutnya <span>→</span></button></div>
     </section>
   </div>
-  <script src="games.js?v=first-games-20261212-01" defer></script>
+  <script src="games.js?v=complete-games-20261212-02" defer></script>
 </body>
 </html>
