@@ -114,7 +114,7 @@
    ['Perhatikan huruf ini. Huruf apakah namanya?','A',['A','B','C','D'],'A'],['Huruf apakah yang berada di antara L dan N?','M',['L','M','N','O'],'M'],['Huruf apakah ini? Bunyi awalnya seperti pada kata “sapi”.','S',['S','Z','C','E'],'S'],['Pilih huruf B, seperti huruf awal kata “bola”.','B',['D','P','B','R'],'B'],['Huruf apakah yang berbunyi “ka”?','K',['K','H','X','A'],'K'],['Cari huruf U seperti pada kata “ular”.','U',['V','U','O','W'],'U'],['Pilih huruf E seperti pada kata “elang”.','E',['F','E','L','B'],'E']]
   },
   count:{title:'Berhitung Ceria',kind:'quiz',items:[
-   ['Ayo hitung bintang satu per satu. Ada berapa?','3',['2','3','4','5'],'⭐　⭐　⭐'],['Hitung semua bola ini. Berapa jumlahnya?','4',['3','4','5','6'],'🏀　🏀　🏀　🏀'],['Ada dua bola. Angka berapakah yang menunjukkan jumlahnya?','2',['1','2','3','4'],'⚽　⚽'],['Hitung bunga dari kiri ke kanan. Ada berapa bunga?','5',['4','5','6','7'],'🌼　🌼　🌼　🌼　🌼'],['Di keranjang ada tiga apel. Berapa jumlah apel semuanya?','3',['2','3','4','5'],'🍎　🍎　🍎']]
+   ['Ayo hitung bintang satu per satu. Ada berapa?','3',['2','3','4','5'],'⭐　⭐　⭐'],['Perhatikan gambar bola basket. Ada berapa bola basket?','4',['3','4','5','6'],'🏀　🏀　🏀　🏀'],['Ada dua bola. Angka berapakah yang menunjukkan jumlahnya?','2',['1','2','3','4'],'⚽　⚽'],['Hitung bunga dari kiri ke kanan. Ada berapa bunga?','5',['4','5','6','7'],'🌼　🌼　🌼　🌼　🌼'],['Di keranjang ada tiga apel. Berapa jumlah apel semuanya?','3',['2','3','4','5'],'🍎　🍎　🍎']]
   },
   animals:{title:'Tebak Hewan',kind:'quiz',items:[
    ['Kucing mengeong “meong”. Hewan manakah yang mengeong?','Kucing',['Kucing','Ayam','Sapi','Bebek'],'🐱'],['Hewan besar dengan belalai panjang adalah…','Gajah',['Kelinci','Gajah','Kuda','Kambing'],'🐘'],['Saat pagi terdengar “kukuruyuk”. Itu suara…','Ayam',['Bebek','Sapi','Ayam','Kucing'],'🐓'],['Hewan bertelinga panjang yang suka makan wortel adalah…','Kelinci',['Kelinci','Harimau','Ikan','Burung'],'🐰'],['Susu yang kita minum dapat berasal dari…','Sapi',['Kuda','Sapi','Ayam','Kucing'],'🐄']]
@@ -173,7 +173,7 @@
   answered=true;score++;playTone('correct');const finalQuestion=index===active.items.length-1;if(!finalQuestion)playTeacherFeedback('correct');else setCoach('Selamat! Kamu menjawab semua soal dengan benar. Ayo pilih game lainnya!');
   container.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct')});
   feedback.textContent='Masya Allah! Jawabanmu benar. Hebat!';
-  setCoach('Hebat! Dengarkan Bu Guru, setelah itu kita lanjutkan.');
+  if(!finalQuestion)setCoach('Hebat! Dengarkan Bu Guru, setelah itu kita lanjutkan.');
   scoreText.textContent='Bintang: '+score+' ★';updateProgress(index+1,active.items.length);
   next.hidden=true;next.disabled=true;
   const advance=()=>{if(!active||!answered)return;if(index<active.items.length-1){index++;render()}else showResults()};
@@ -188,7 +188,7 @@
   if(answer===item.word){
    stopTeacherSegment();score++;playTone('correct');const finalPuzzle=index===active.items.length-1;if(!finalPuzzle)playTeacherFeedback('correct');else setCoach('Selamat! Semua susunan kata berhasil kamu selesaikan. Ayo pilih game lainnya!');
    feedback.textContent='Masya Allah! Kata '+item.word+' benar. Hebat!';
-   setCoach('Dengarkan Bu Guru. Setelah itu kita lanjutkan.');
+   if(!finalPuzzle)setCoach('Dengarkan Bu Guru. Setelah itu kita lanjutkan.');
    slots.classList.add('solved');bank.querySelectorAll('button').forEach(b=>b.disabled=true);
    scoreText.textContent='Bintang: '+score+' ★';
    if(finalPuzzle)window.setTimeout(()=>{if(active&&active.kind==='puzzle'&&slots.classList.contains('solved'))showResults()},650);
