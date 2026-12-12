@@ -4,32 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#12412D">
-  <meta name="description" content="Informasi TK Islam Bina Taqwa: profil, visi, misi, tujuan, struktur organisasi, kegiatan, galeri, dan program pembelajaran.">
+  <meta name="description" content="Informasi resmi TK Islam Bina Taqwa: profil, visi, misi, tujuan, struktur organisasi, kegiatan, galeri, dan program pembelajaran.">
   <title>Informasi Sekolah | TK Islam Bina Taqwa</title>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="manifest" href="/tk-islam-bina-taqwa.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=desktop-bottom-nav-hidden-20261212-01">
-  <link rel="stylesheet" href="app-mode.css?v=school-pages-method2-20261212-01">
+  <link rel="stylesheet" href="app-mode.css?v=school-pages-main-shell-20261212-01">
 </head>
 <body class="school-page-body">
-  <header class="school-page-topbar">
-    <a class="school-page-back" href="index.html#menuSekolah" aria-label="Kembali ke Menu Sekolah">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
-      <span>Kembali ke menu</span>
+<div class="top-strip">
+    <span>Belajar dengan gembira, tumbuh menjadi generasi berakhlak mulia</span>
+    <span class="top-note">✦ Sekolah ramah anak ✦</span>
+    <span class="live-clock" aria-label="Waktu Indonesia Tengah"> <span class="clock-date" id="schoolClockDate">Memuat tanggal...</span><strong class="clock-time" id="schoolClockTime">--:--:--</strong></span>
+  </div>
+<header class="site-header" id="top">
+    <a class="brand" href="index.html#top" aria-label="TK ISLAM BINA TAQWA - Beranda">
+      <span class="brand-mark">
+        <img src="logo.png" alt="Logo resmi TK Islam Bina Taqwa" width="64" height="64" fetchpriority="high" decoding="async">
+      </span>
+      <span class="brand-name">
+        <span class="brand-name-top">TK ISLAM</span>
+        <strong>BINA TAQWA</strong>
+        <small>Tumbuh Ceria <span aria-hidden="true">•</span> Berakhlak Mulia</small>
+      </span>
     </a>
-    <div class="school-page-brand">
-      <strong>TK ISLAM BINA TAQWA</strong>
-      <small>Tumbuh Ceria • Berakhlak Mulia</small>
-    </div>
+    <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav">
+      <svg class="menu-icon-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>
+      <svg class="menu-icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="nav-links" id="mainNav" aria-label="Navigasi utama">
+      <span class="nav-sheet-handle" aria-hidden="true"></span>
+      <span class="nav-sheet-title">Menu Sekolah</span>
+      <a href="index.html#top">Beranda</a>
+      <a href="index.html#tentang">Tentang</a>
+      <a href="school-page.html?section=struktur">Struktur</a>
+      <a href="school-page.html?section=program">Program</a>
+      <a href="school-page.html?section=kegiatan">Kegiatan</a>
+      <a href="school-page.html?section=galeri">Galeri</a>
+      <a href="index.html#kontak">Kontak</a>
+      <a class="nav-admin" href="admin.html">Panel Admin</a>
+      <a class="nav-cta" href="index.html#daftar">Daftar Sekarang <span>↗</span></a>
+    </nav>
   </header>
+<div class="app-sheet-backdrop" id="appSheetBackdrop" hidden></div>
   <main class="school-page-main" id="schoolPageContent">
     <div class="school-page-loading">Memuat informasi sekolah...</div>
   </main>
-  <footer class="school-page-footer">
-    <strong>TK ISLAM BINA TAQWA</strong>
-    Tumbuh Ceria • Berakhlak Mulia
+<footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo resmi TK Islam Bina Taqwa" width="68" height="68" loading="lazy" decoding="async">
+        <div class="footer-brand-copy">
+          <b>TK ISLAM BINA TAQWA</b>
+          <small>Tumbuh Ceria • Berakhlak Mulia</small>
+          <p>Mendampingi langkah kecil anak untuk tumbuh, belajar, dan mengenal kebaikan setiap hari.</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Jelajahi website">
+        <b>Jelajahi Website</b>
+        <a href="index.html#tentang">Tentang Sekolah</a>
+        <a href="school-page.html?section=struktur">Struktur Organisasi</a>
+        <a href="school-page.html?section=program">Program</a>
+        <a href="school-page.html?section=kegiatan">Kegiatan</a>
+        <a href="school-page.html?section=galeri">Galeri</a>
+        <a href="index.html#kontak">Hubungi Kami</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Informasi sekolah">
+        <b>Informasi</b>
+        <a href="index.html#daftar">Informasi Pendaftaran</a>
+        <a href="admin.html">Panel Admin</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copyright">© <span id="year"></span> TK Islam Bina Taqwa. Hak cipta dilindungi.</span>
+      <span class="footer-note">Dirancang dengan kasih sayang untuk generasi masa depan.</span>
+    </div>
   </footer>
-  <script src="school-pages.js?v=school-pages-method2-20261212-01" defer></script>
+  <script src="school-pages.js?v=school-pages-source-20261212-01" defer></script>
+  <script src="script.js"></script>
+  <script src="app-shell.js?v=install-button-20261211-01" defer></script>
 </body>
 </html>
