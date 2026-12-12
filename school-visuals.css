@@ -5,7 +5,8 @@
   align-items:center;
   justify-content:space-between;
   gap:clamp(14px,3vw,34px);
-  width:min(100% - 32px,1080px);
+  width:calc(100% - 32px);
+  max-width:1080px;
   min-height:142px;
   margin:10px auto 22px;
   padding:18px clamp(18px,3vw,30px);
