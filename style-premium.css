@@ -4470,3 +4470,15 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
   #kontak .contact-intro-card{padding:20px 14px!important}
   #kontak .social-standalone-card{padding:22px 14px!important}
 }
+
+
+/* BOTTOM NAV SPACING — remove the oversized blank area after the footer */
+@media screen and (max-width:700px){
+  body{
+    padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .footer{margin-bottom:0!important}
+  .school-page-body .footer{
+    padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
