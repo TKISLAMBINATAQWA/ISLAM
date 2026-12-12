@@ -31,3 +31,26 @@
 .admin-auth-panel>h2{text-align:center}
 .admin-auth-panel>.muted{text-align:center}
 .admin-auth-panel[hidden],.admin-panel[hidden]{display:none!important}
+
+
+/* ADMIN PANEL — matching premium app controls */
+.admin-body{background:linear-gradient(145deg,#edf7ef 0%,#f4f8fc 55%,#f9fbf2 100%)}
+.admin-header{border-bottom:1px solid #dcebe0;box-shadow:0 8px 24px rgba(28,78,48,.07)}
+.admin-panel{
+  border:1px solid #d7e8dc!important;
+  background:linear-gradient(145deg,#fff 0%,#f7fbf7 100%)!important;
+  box-shadow:0 16px 38px rgba(31,83,51,.09),inset 0 1px 0 #fff!important;
+}
+.admin-body :where(button,.admin-text-button,.back-site){
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.admin-body button:not(.admin-text-button){
+  border-radius:13px;
+  box-shadow:0 4px 0 #d0e4d3,0 8px 16px rgba(30,85,52,.09),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.admin-body button:not(.admin-text-button):hover{transform:translateY(-2px);filter:brightness(1.035)}
+.admin-body button:not(.admin-text-button):active{transform:translateY(2px);box-shadow:0 1px 0 #d0e4d3,0 3px 7px rgba(30,85,52,.08)}
+.admin-body :where(input,select,textarea){border-radius:12px}
+.admin-body :where(input,select,textarea):focus-visible{outline:3px solid #e8c75d;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.admin-body :where(button,.admin-text-button,.back-site){transition:none!important}}
