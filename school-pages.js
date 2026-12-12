@@ -39,7 +39,7 @@
   }
 
   const visualDetails = {
-    profil: ['maskot-anak-tk.svg', 'Kenali lingkungan belajar yang hangat dan ramah anak.'],
+    profil: ['school-teacher-fatmawati.svg', 'Kenali lingkungan belajar yang hangat dan ramah anak.'],
     visi: ['maskot-visi.svg', 'Menumbuhkan anak yang cerdas, peduli, dan berkarakter islami.'],
     misi: ['maskot-misi.svg', 'Belajar melalui kebiasaan baik, kepedulian, dan kebersamaan.'],
     tujuan: ['maskot-tujuan.svg', 'Mendampingi setiap anak tumbuh sehat, ceria, dan percaya diri.'],
