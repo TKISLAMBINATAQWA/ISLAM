@@ -122,15 +122,9 @@
         }
       }
 
-      if (['struktur','kegiatan','galeri','program'].includes(section)) {
-        const panel = document.createElement('div');
-        panel.className = 'school-app-hub';
-        panel.setAttribute('aria-label', title);
-        panel.appendChild(content);
-        main.replaceChildren(panel);
-      } else {
-        main.replaceChildren(content);
-      }
+      // Satu section konten langsung di dalam main: hindari wrapper .school-app-hub
+      // yang sebelumnya hanya membungkus satu elemen dan tidak menambah fungsi.
+      main.replaceChildren(content);
       addVisualIntro();
 
       if (section === 'struktur' || section === 'kegiatan' || section === 'galeri') {
