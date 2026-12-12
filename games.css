@@ -201,3 +201,14 @@
 .visual-shapes .visual-token{font-size:clamp(54px,9vw,76px)}
 .visual-habits .visual-token{font-size:clamp(42px,7vw,62px)}
 @media(max-width:600px){.question-visual{min-height:88px;margin:4px auto 13px;padding:8px 5px;gap:4px}.visual-token{font-size:clamp(27px,8vw,43px);padding:1px}.visual-abc .visual-token,.visual-hijaiyah .visual-token{min-width:68px;min-height:68px;border-radius:17px;font-size:48px}.visual-shapes .visual-token{font-size:52px}}
+
+/* ABC GAME — colorful custom SVG letter blocks */
+.abc-question-visual{min-height:150px;margin:2px auto 18px}
+.abc-letter-art{display:block;width:180px;height:160px;overflow:visible;filter:drop-shadow(0 9px 12px rgba(39,91,56,.12))}
+.abc-answer-grid{max-width:390px;gap:12px}
+.abc-answer-choice{min-height:86px;display:grid;place-items:center;padding:5px;border:2px solid #e2eee4;background:linear-gradient(145deg,#fff,#f5faf5);transition:transform .18s,border-color .18s,box-shadow .18s}
+.abc-answer-choice:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(39,91,56,.1)}
+.abc-answer-choice .abc-letter-art-small{width:82px;height:73px;filter:drop-shadow(0 3px 5px rgba(39,91,56,.1))}
+.abc-answer-choice.correct{background:#e7f7eb;border-color:#70b887}
+.abc-answer-choice.wrong{background:#fff0ec;border-color:#e8a18e}
+@media(max-width:600px){.abc-question-visual{min-height:130px}.abc-letter-art{width:155px;height:138px}.abc-answer-choice{min-height:76px}.abc-answer-choice .abc-letter-art-small{width:72px;height:64px}}
