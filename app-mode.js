@@ -46,23 +46,76 @@
 
 
 
-  // Menu Profil harus berhenti tepat di kartu Profil Sekolah, bukan di Sambutan.
-  const profileTile = document.querySelector('.app-quick-tile[data-scroll-profile]');
-  profileTile?.addEventListener('click', (event) => {
-    const section = document.getElementById('profilSekolah');
-    if (!section) return;
-    event.preventDefault();
-    history.replaceState(null, '', '#profilSekolah');
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  // Menu Sekolah menampilkan bagian asli di area konten khusus, tanpa menggandakan isi.
+  const contentView = document.getElementById('schoolContentView');
+  const contentSlot = document.getElementById('schoolContentSlot');
+  const contentTitle = document.getElementById('schoolContentTitle');
+  const contentClose = document.getElementById('schoolContentClose');
+  const originalSchoolHub = document.querySelector('.school-app-hub[aria-label="Menu utama sekolah"]');
+  const sectionPlaceholders = new WeakMap();
+  let activeSchoolSection = null;
+  let activeSchoolTile = null;
 
-  document.querySelectorAll('.app-quick-tile[data-open-details]').forEach((tile) => {
-    tile.addEventListener('click', () => {
+  const restoreSchoolSection = () => {
+    if (!activeSchoolSection) return;
+    const placeholder = sectionPlaceholders.get(activeSchoolSection);
+    if (placeholder?.parentNode) {
+      placeholder.parentNode.insertBefore(activeSchoolSection, placeholder);
+      placeholder.remove();
+    }
+    sectionPlaceholders.delete(activeSchoolSection);
+    activeSchoolSection = null;
+    if (originalSchoolHub) originalSchoolHub.hidden = false;
+  };
+
+  const closeSchoolContent = () => {
+    restoreSchoolSection();
+    if (contentView) contentView.hidden = true;
+    if (activeSchoolTile) {
+      activeSchoolTile.classList.remove('is-content-open');
+      activeSchoolTile.setAttribute('aria-expanded', 'false');
+      activeSchoolTile = null;
+    }
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  };
+
+  document.querySelectorAll('.app-quick-tile[data-open-details], .app-quick-tile[data-scroll-profile]').forEach((tile) => {
+    tile.setAttribute('aria-expanded', 'false');
+    tile.addEventListener('click', (event) => {
       const target = document.querySelector(tile.getAttribute('href'));
-      const details = target?.matches('details') ? target : target?.querySelector('details');
-      if (details) details.open = true;
+      const section = target?.closest('section');
+      if (!target || !section || !contentView || !contentSlot) return;
+      event.preventDefault();
+
+      if (activeSchoolSection !== section) {
+        restoreSchoolSection();
+        const placeholder = document.createComment('school-section-original-position');
+        section.parentNode.insertBefore(placeholder, section);
+        sectionPlaceholders.set(section, placeholder);
+        contentSlot.appendChild(section);
+        activeSchoolSection = section;
+      }
+
+      if (originalSchoolHub) originalSchoolHub.hidden = true;
+      const label = tile.querySelector('span:last-child')?.textContent?.trim() || 'Konten Sekolah';
+      const heading = section.querySelector('.section-heading h2')?.textContent?.trim();
+      if (contentTitle) contentTitle.textContent = heading || label;
+      section.querySelectorAll('details').forEach((item) => { item.open = !target.matches('details') || item === target; });
+      contentView.hidden = false;
+
+      if (activeSchoolTile && activeSchoolTile !== tile) {
+        activeSchoolTile.classList.remove('is-content-open');
+        activeSchoolTile.setAttribute('aria-expanded', 'false');
+      }
+      activeSchoolTile = tile;
+      tile.classList.add('is-content-open');
+      tile.setAttribute('aria-expanded', 'true');
+      history.replaceState(null, '', tile.getAttribute('href'));
+      contentView.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+
+  contentClose?.addEventListener('click', closeSchoolContent);
 
   const poemTile = document.querySelector('.app-quick-tile[data-play-poem]');
   poemTile?.addEventListener('click', () => {
