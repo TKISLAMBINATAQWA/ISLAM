@@ -30,7 +30,7 @@
 
   async function render() {
     try {
-      const response = await fetch('index.html', { cache: 'no-store' });
+      const response = await fetch('school-content.html', { cache: 'no-store' });
       if (!response.ok) throw new Error('Konten sekolah belum dapat dimuat.');
       const source = await response.text();
       const parsed = new DOMParser().parseFromString(source, 'text/html');
