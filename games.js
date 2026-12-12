@@ -148,7 +148,7 @@
   baseStage('PERTANYAAN '+(index+1)+' DARI '+active.items.length,item[0]);
   if(item[3]){
    const visual=node('div','question-visual visual-'+activeKey);
-   const tokens=activeKey==='count'?item[3].trim().split(/\\s+/u):[item[3]];
+   const tokens=activeKey==='count'?item[3].trim().split(/\s+/u):[item[3]];
    tokens.forEach(value=>{const token=node('span','visual-token',value);if(activeKey==='hijaiyah')token.dir='rtl';visual.append(token)});
    visual.setAttribute('aria-label',activeKey==='count'?'Gambar untuk dihitung: '+tokens.length+' benda':'Ilustrasi soal');
    stage.append(visual);
