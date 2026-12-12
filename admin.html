@@ -5,7 +5,7 @@
   <title>Admin Galeri | TK Islam Bina Taqwa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css?v=premium-admin-interactions-20261212-01">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css?v=announcement-manager-20261212-01">
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -86,8 +86,24 @@
         <p id="orgMessage" class="form-message" role="status"></p>
         <div id="adminOrganization" class="admin-photo-grid"></div>
       </section>
+
+      <section class="admin-announcement-manager" id="announcementManager">
+        <div class="admin-announcement-heading"><div><span class="section-kicker">INFORMASI SEKOLAH</span><h3>Kelola Pengumuman</h3><p class="muted">Buat pengumuman yang akan tampil pada lonceng notifikasi di beranda website.</p></div><span class="admin-announcement-icon" aria-hidden="true">⌁</span></div>
+        <form id="announcementForm" class="admin-form announcement-form">
+          <input id="announcementId" type="hidden">
+          <label for="announcementTitle">Judul pengumuman</label>
+          <input id="announcementTitle" type="text" maxlength="120" required placeholder="Contoh: Informasi Libur Sekolah">
+          <label for="announcementBody">Isi pengumuman</label>
+          <textarea id="announcementBody" rows="5" maxlength="5000" required placeholder="Tuliskan informasi yang ingin disampaikan kepada Ayah dan Bunda..."></textarea>
+          <label class="announcement-publish-option"><input id="announcementPublish" type="checkbox" checked> Terbitkan langsung setelah disimpan</label>
+          <div class="announcement-form-actions"><button class="button button-primary" id="saveAnnouncementButton" type="submit">Terbitkan Pengumuman</button><button class="button button-soft" id="cancelAnnouncementEdit" type="button" hidden>Batalkan Edit</button></div>
+        </form>
+        <p id="announcementMessage" class="form-message" role="status"></p>
+        <div class="admin-announcement-list-head"><h4>Daftar Pengumuman</h4><span id="announcementTotal" class="admin-announcement-total">0 pengumuman</span></div>
+        <div id="adminAnnouncements" class="admin-announcement-list"><div class="admin-empty">Belum ada pengumuman.</div></div>
+      </section>
     </section>
     <p class="admin-footnote">Akses admin dilindungi autentikasi Supabase dan kebijakan database. Jangan bagikan akun admin kepada pengunjung.</p>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js?v=announcement-manager-20261212-01"></script>
 </body></html>
