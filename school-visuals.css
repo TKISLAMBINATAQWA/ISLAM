@@ -105,3 +105,135 @@
     50%{transform:translateY(-4px)}
   }
 }
+
+
+/* SCHOOL PAGES — unified soft 3D visual language */
+.school-page-body{
+  background:
+    radial-gradient(ellipse at 4% 12%,rgba(218,241,222,.48),transparent 30%),
+    radial-gradient(ellipse at 96% 36%,rgba(255,235,213,.38),transparent 27%),
+    linear-gradient(180deg,#f7fbf7 0%,#f2f8f3 55%,#f8faf7 100%)!important;
+}
+.school-page-main{position:relative;isolation:isolate}
+.school-page-main .school-visual-intro{
+  border:1px solid #d5e8d9!important;
+  background:linear-gradient(145deg,#fff 0%,#f2faf3 55%,#fff8f1 100%)!important;
+  box-shadow:0 7px 0 #e1eee3,0 16px 34px rgba(27,76,46,.10),inset 0 1px 0 #fff!important;
+}
+.school-page-main .school-visual-image{
+  border:1px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 5px 0 rgba(53,119,72,.10),0 10px 20px rgba(28,78,47,.13),inset 0 1px 0 #fff!important;
+}
+.school-page-main .school-app-hub>section,
+.school-page-main .school-info-section{
+  position:relative!important;
+  border:1px solid #dcebe0!important;
+  border-radius:25px!important;
+  background:linear-gradient(150deg,#fff 0%,#f6fbf6 68%,#eef7f0 100%)!important;
+  box-shadow:0 7px 0 #e3eee5,0 15px 32px rgba(29,76,46,.075),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+.school-page-main .section-heading{
+  position:relative!important;
+}
+.school-page-main .section-heading .section-kicker,
+.school-page-main .school-info-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;
+  padding:7px 12px!important;border:1px solid #d9eadc!important;
+  border-radius:999px!important;background:linear-gradient(145deg,#fff,#eaf5ec)!important;
+  box-shadow:0 3px 0 #dceade,0 5px 10px rgba(32,85,50,.06)!important;
+}
+.school-page-main .section-heading h2,
+.school-page-main .school-info-heading h2{
+  text-shadow:0 1px 0 #fff;
+}
+.school-page-main .org-disclosure,
+.school-page-main .school-info-disclosure,
+.school-page-main .moments-disclosure{
+  overflow:hidden!important;
+  border:1px solid #d9e9dc!important;border-radius:19px!important;
+  background:linear-gradient(150deg,#fff 0%,#f7fbf7 100%)!important;
+  box-shadow:0 4px 0 #e3eee4,0 8px 18px rgba(28,78,47,.07),inset 0 1px 0 #fff!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.school-page-main .org-disclosure-toggle{
+  min-height:82px!important;
+  background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(243,249,244,.96))!important;
+}
+.school-page-main .org-toggle-icon{
+  border:1px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 4px 0 rgba(39,105,61,.10),0 7px 12px rgba(39,105,61,.10),inset 0 1px 0 #fff!important;
+}
+.school-page-main .org-disclosure[open]{
+  border-color:#b9d9c1!important;
+  box-shadow:0 3px 0 #d5e8d9,0 12px 23px rgba(28,78,47,.10),inset 0 1px 0 #fff!important;
+}
+.school-page-main .org-disclosure-panel{
+  background:linear-gradient(180deg,#f6fbf6 0%,#fff 100%)!important;
+}
+.school-page-main .direction-block,
+.school-page-main .org-person-card,
+.school-page-main .program-feature-card,
+.school-page-main .activity-card,
+.school-page-main .gallery-card{
+  border:1px solid #deebe0!important;border-radius:18px!important;
+  background:linear-gradient(150deg,#fff 0%,#f7fbf7 100%)!important;
+  box-shadow:0 4px 0 #e5efe6,0 9px 18px rgba(28,78,47,.065),inset 0 1px 0 #fff!important;
+}
+.school-page-main .direction-icon,
+.school-page-main .program-feature-photo,
+.school-page-main .org-person-photo{
+  box-shadow:0 4px 0 rgba(38,100,58,.10),0 8px 15px rgba(38,100,58,.10)!important;
+}
+.school-page-main .letter-list li{
+  border:1px solid #e1ede3!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#fff,#f4faf5)!important;
+  box-shadow:0 3px 0 #e8f0e9!important;
+}
+.school-page-main .gallery-grid,
+.school-page-main .program-feature-list,
+.school-page-main .org-team-grid{
+  gap:15px!important;
+}
+.school-page-main img{
+  max-width:100%;
+}
+.school-page-main .school-page-error,
+.school-page-main .school-page-loading{
+  border:1px solid #d6e8da!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fff,#f2f8f3)!important;
+  box-shadow:0 6px 0 #e2eee4,0 14px 28px rgba(29,76,46,.08)!important;
+}
+.school-page-return .school-page-back{
+  border:1px solid #d8e9dc!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#fff,#f0f7f1)!important;
+  box-shadow:0 4px 0 #dfebe1,0 7px 14px rgba(29,76,46,.07)!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .school-page-main .org-disclosure:hover,
+ .school-page-main .school-info-disclosure:hover,
+ .school-page-main .moments-disclosure:hover,
+ .school-page-main .org-person-card:hover,
+ .school-page-main .program-feature-card:hover,
+ .school-page-main .activity-card:hover,
+ .school-page-main .gallery-card:hover{
+   transform:translateY(-3px)!important;
+   border-color:#c3dfca!important;
+   box-shadow:0 7px 0 #dceade,0 14px 23px rgba(28,78,47,.10),inset 0 1px 0 #fff!important;
+ }
+}
+.school-page-main .org-disclosure:active,
+.school-page-main .school-info-disclosure:active,
+.school-page-main .moments-disclosure:active{
+ transform:translateY(2px)!important;
+}
+@media(max-width:700px){
+ .school-page-main .school-app-hub>section,
+ .school-page-main .school-info-section{border-radius:20px!important;box-shadow:0 5px 0 #e3eee5,0 10px 21px rgba(29,76,46,.07),inset 0 1px 0 #fff!important}
+ .school-page-main .org-disclosure-toggle{min-height:72px!important}
+ .school-page-main .gallery-grid,
+ .school-page-main .program-feature-list,
+ .school-page-main .org-team-grid{gap:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .school-page-main *{scroll-behavior:auto!important;transition:none!important}
+}
