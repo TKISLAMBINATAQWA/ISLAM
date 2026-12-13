@@ -892,3 +892,187 @@
 @media(prefers-reduced-motion:reduce){
   .school-page-main *, .school-page-body .footer *{transition:none!important}
 }
+
+
+/* HIGH-VISIBILITY 3D treatment for the actual dynamically injected school sections */
+.school-page-main{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:24px!important;padding:14px 0 34px!important;
+}
+.school-page-main > #profilSekolah,
+.school-page-main > #struktur,
+.school-page-main > #kegiatan,
+.school-page-main > #galeri,
+.school-page-main > #program{
+  display:block!important;position:relative!important;isolation:isolate!important;
+  box-sizing:border-box!important;width:min(1120px,calc(100% - 34px))!important;
+  max-width:1120px!important;margin:0 auto!important;padding:32px!important;
+  overflow:hidden!important;border:1px solid #fff!important;border-radius:28px!important;
+  background:linear-gradient(145deg,#ffffff 0%,#f0fff4 58%,#edf6ff 100%)!important;
+  box-shadow:0 8px 0 #d5e8d9,0 16px 30px rgba(32,83,48,.13),inset 0 2px 0 #fff,inset 0 -1px 0 rgba(87,145,98,.10)!important;
+}
+.school-page-main > #struktur,
+.school-page-main > #galeri{
+  background:linear-gradient(145deg,#fff 0%,#f0f8ff 58%,#f5f0ff 100%)!important;
+  box-shadow:0 8px 0 #d9e5ef,0 16px 30px rgba(45,79,112,.12),inset 0 2px 0 #fff!important;
+}
+.school-page-main > #kegiatan,
+.school-page-main > #program{
+  background:linear-gradient(145deg,#fff 0%,#fff8e9 58%,#effaff 100%)!important;
+  box-shadow:0 8px 0 #eee1c8,0 16px 30px rgba(104,82,39,.11),inset 0 2px 0 #fff!important;
+}
+.school-page-main > #profilSekolah:before,
+.school-page-main > #struktur:before,
+.school-page-main > #kegiatan:before,
+.school-page-main > #galeri:before,
+.school-page-main > #program:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  width:190px!important;height:190px!important;right:-78px!important;top:-112px!important;
+  border:3px solid rgba(65,153,91,.13)!important;border-radius:50%!important;
+  box-shadow:0 0 0 16px rgba(65,153,91,.045),0 0 0 34px rgba(65,153,91,.025)!important;
+  pointer-events:none!important;
+}
+.school-page-main .section-heading{
+  position:relative!important;z-index:1!important;text-align:center!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:9px!important;margin:0 0 24px!important;padding:0 0 18px!important;
+  border-bottom:1px solid rgba(61,124,77,.14)!important;
+}
+.school-page-main .section-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:7px 14px!important;border-radius:999px!important;
+  border:1px solid #d5eadb!important;background:linear-gradient(145deg,#fff,#e5f6e9)!important;
+  color:#32784b!important;font-size:10px!important;font-weight:1000!important;letter-spacing:1.2px!important;
+  box-shadow:0 4px 0 #d5e9d9,0 7px 13px rgba(39,94,57,.09)!important;
+}
+.school-page-main .section-heading h2{
+  margin:0!important;color:#1f5132!important;font-family:'Baloo 2','Nunito',sans-serif!important;
+  font-size:clamp(26px,3vw,36px)!important;font-weight:900!important;line-height:1.15!important;
+  letter-spacing:-.6px!important;text-shadow:0 2px 0 #fff,0 5px 12px rgba(31,81,50,.12)!important;
+}
+.school-page-main .section-heading h2 span{color:#3f9460!important}
+.school-page-main .section-heading>p{
+  max-width:650px!important;margin:0 auto!important;color:#617968!important;
+  font-size:14px!important;font-weight:650!important;line-height:1.75!important;
+}
+.school-page-main .section-heading:after{
+  content:""!important;display:block!important;width:76px!important;height:5px!important;
+  margin:2px auto 0!important;border-radius:99px!important;
+  background:linear-gradient(90deg,#61b77a,#f0c66f,#61b77a)!important;
+  box-shadow:0 3px 0 rgba(56,121,72,.16)!important;
+}
+.school-page-main .school-info-list{display:grid!important;gap:16px!important}
+.school-page-main .school-info-disclosure,
+.school-page-main .org-disclosure,
+.school-page-main .moments-disclosure{
+  overflow:hidden!important;border:1px solid #fff!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#fff,#eff9f1)!important;
+  box-shadow:0 6px 0 #d7e9db,0 11px 20px rgba(34,83,49,.11),inset 0 1px 0 #fff!important;
+}
+.school-page-main .org-disclosure-toggle,
+.school-page-main .moments-disclosure-toggle{
+  min-height:82px!important;padding:16px 18px!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff 0%,#eaf7ed 100%)!important;
+}
+.school-page-main .org-toggle-icon{
+  width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#fff,#dff2e4)!important;
+  box-shadow:0 5px 0 #cfe5d4,0 8px 13px rgba(37,94,57,.12),inset 0 1px 0 #fff!important;
+}
+.school-page-main .org-toggle-copy strong{font-size:15px!important;color:#285d3b!important;font-weight:1000!important}
+.school-page-main .org-toggle-copy small{font-size:12px!important;color:#6b8271!important;line-height:1.5!important}
+.school-page-main .org-toggle-arrow{
+  width:36px!important;height:36px!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#fff,#e4f2e7)!important;
+  box-shadow:0 4px 0 #d2e5d6,0 6px 10px rgba(37,94,57,.09)!important;
+}
+.school-page-main .org-disclosure-panel{padding:18px!important;background:rgba(255,255,255,.62)!important}
+.school-page-main .direction-block{
+  padding:22px!important;border:1px solid #fff!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#fff,#f0faf2)!important;
+  box-shadow:0 5px 0 #dcebe0,0 9px 16px rgba(34,83,49,.09),inset 0 1px 0 #fff!important;
+}
+.school-page-main .direction-block h3,
+.school-page-main .direction-block p,
+.school-page-main .direction-block li{
+  color:#345d40!important;font-size:15px!important;line-height:1.85!important;font-weight:650!important;
+}
+.school-page-main .letter-list{display:grid!important;gap:10px!important;padding-left:24px!important}
+.school-page-main .letter-list li{
+  padding:10px 13px!important;border-radius:12px!important;
+  background:linear-gradient(100deg,#f0f9f2,#fff)!important;
+  box-shadow:0 3px 0 #e0eee3!important;
+}
+.school-page-main .org-person-card,
+.school-page-main .program-feature-card,
+.school-page-main .gallery-card{
+  overflow:hidden!important;border:1px solid #fff!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#f0f9f2)!important;
+  box-shadow:0 6px 0 #d8e9dc,0 12px 20px rgba(35,82,49,.12),inset 0 1px 0 #fff!important;
+}
+.school-page-main .org-person-photo,
+.school-page-main .program-feature-photo,
+.school-page-main .gallery-card img{
+  border:4px solid #fff!important;
+  box-shadow:0 5px 0 #d8e9dc,0 9px 16px rgba(35,82,49,.14)!important;
+}
+.school-page-main .program-feature-copy{padding:17px!important;background:linear-gradient(180deg,#fff,#f1faf3)!important}
+.school-page-main .program-feature-copy h3,
+.school-page-main .org-person-info h3{color:#245638!important;font-weight:900!important}
+.school-page-main .program-feature-copy p,
+.school-page-main p,
+.school-page-main li{color:#526b59!important;line-height:1.8!important}
+.school-page-main .gallery-grid{gap:17px!important}
+.school-page-main .gallery-card{padding:10px!important}
+.school-page-main .gallery-card:hover,
+.school-page-main .program-feature-card:hover,
+.school-page-main .org-person-card:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 8px 0 #d8e9dc,0 18px 25px rgba(35,82,49,.15),inset 0 1px 0 #fff!important;
+}
+.school-page-main > .school-visual-intro{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 170px!important;
+  grid-template-areas:"eyebrow image" "caption image"!important;
+  align-items:center!important;gap:7px 18px!important;
+  box-sizing:border-box!important;width:min(1120px,calc(100% - 34px))!important;
+  margin:0 auto 2px!important;padding:20px 25px!important;overflow:hidden!important;
+  border:1px solid #fff!important;border-radius:24px!important;
+  background:linear-gradient(110deg,#e8f8ec 0%,#fff 58%,#edf6ff 100%)!important;
+  box-shadow:0 7px 0 #d9eade,0 13px 23px rgba(36,83,51,.10),inset 0 1px 0 #fff!important;
+}
+.school-page-main .school-visual-eyebrow{grid-area:eyebrow!important;color:#398456!important;font-size:10px!important;font-weight:1000!important;letter-spacing:1.4px!important}
+.school-page-main .school-visual-caption{grid-area:caption!important;margin:0!important;color:#315d3e!important;font-size:15px!important;font-weight:800!important;line-height:1.6!important}
+.school-page-main .school-visual-image{grid-area:image!important;width:150px!important;height:125px!important;object-fit:contain!important;justify-self:center!important;filter:drop-shadow(0 8px 7px rgba(30,75,43,.13))!important}
+@media(min-width:761px){
+ .school-page-main > #profilSekolah,.school-page-main > #struktur,.school-page-main > #kegiatan,.school-page-main > #galeri,.school-page-main > #program{padding:36px 40px!important}
+}
+@media(max-width:760px){
+ .school-page-main{gap:17px!important;padding:10px 0 26px!important}
+ .school-page-main > #profilSekolah,.school-page-main > #struktur,.school-page-main > #kegiatan,.school-page-main > #galeri,.school-page-main > #program{
+  width:calc(100% - 22px)!important;padding:20px 14px!important;border-radius:21px!important;
+  box-shadow:0 6px 0 #d5e8d9,0 11px 20px rgba(32,83,48,.11),inset 0 2px 0 #fff!important;
+ }
+ .school-page-main .section-heading{gap:7px!important;margin-bottom:17px!important;padding-bottom:14px!important}
+ .school-page-main .section-heading h2{font-size:24px!important}
+ .school-page-main .section-heading>p{font-size:12px!important}
+ .school-page-main .org-disclosure-toggle,.school-page-main .moments-disclosure-toggle{min-height:72px!important;padding:12px!important}
+ .school-page-main .org-toggle-icon{width:43px!important;height:43px!important;flex-basis:43px!important}
+ .school-page-main .org-toggle-copy strong{font-size:13px!important}
+ .school-page-main .org-toggle-copy small{font-size:10px!important}
+ .school-page-main .direction-block{padding:15px!important}
+ .school-page-main .direction-block h3,.school-page-main .direction-block p,.school-page-main .direction-block li{font-size:12px!important}
+ .school-page-main > .school-visual-intro{
+  grid-template-columns:minmax(0,1fr) 92px!important;gap:5px 8px!important;
+  width:calc(100% - 22px)!important;padding:13px!important;border-radius:18px!important;
+ }
+ .school-page-main .school-visual-caption{font-size:11px!important}
+ .school-page-main .school-visual-image{width:88px!important;height:88px!important}
+ .school-page-main .gallery-grid{gap:10px!important}
+ .school-page-main .gallery-card{padding:7px!important;border-radius:14px!important}
+}
+@media(max-width:380px){
+ .school-page-main > #profilSekolah,.school-page-main > #struktur,.school-page-main > #kegiatan,.school-page-main > #galeri,.school-page-main > #program{padding:16px 11px!important}
+ .school-page-main .section-heading h2{font-size:21px!important}
+ .school-page-main > .school-visual-intro{grid-template-columns:minmax(0,1fr) 76px!important}
+ .school-page-main .school-visual-image{width:72px!important;height:76px!important}
+}
