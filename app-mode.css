@@ -3912,3 +3912,35 @@ body:not(.school-page-body) .footer-bottom>*{
  #mediaSosial{padding-right:86px}
  #mediaSosial .home-section-character{width:84px;height:106px;right:0}
 }
+
+
+/* Final PNG character system — balanced spacing, no overlap */
+.home-character-slot{position:relative;isolation:isolate}
+.home-section-character{
+ position:absolute;z-index:2;right:clamp(8px,2vw,24px);bottom:-3px;
+ width:clamp(96px,13vw,148px);height:clamp(112px,15vw,166px);
+ object-fit:contain;object-position:center bottom;pointer-events:none;
+ filter:drop-shadow(0 8px 12px rgba(24,78,43,.16));
+}
+#announcementPanel .announcement-panel-head{position:relative;min-height:120px;padding-right:112px}
+#announcementPanel .home-section-character{right:42px;bottom:0;width:90px;height:112px}
+.app-quick-head{position:relative;padding-right:112px!important;min-height:100px}
+.app-quick-head .home-section-character{right:8px;bottom:0;width:104px;height:112px}
+#tentang>.section-heading{position:relative;padding-right:clamp(104px,16vw,172px)}
+#daftar .enroll-content{position:relative;padding-right:clamp(104px,15vw,164px)}
+#daftar .home-section-character{right:8px;bottom:0;width:clamp(102px,15vw,156px);height:clamp(130px,18vw,190px)}
+#kontak .contact-intro-card{position:relative;padding-right:clamp(104px,15vw,164px)}
+#mediaSosial{position:relative;padding-right:clamp(104px,15vw,164px)}
+#mediaSosial .home-section-character{right:8px;top:50%;bottom:auto;transform:translateY(-50%)}
+@media(max-width:600px){
+ #announcementPanel .announcement-panel-head{min-height:100px;padding-right:84px}
+ #announcementPanel .home-section-character{right:28px;width:72px;height:90px}
+ .app-quick-head{min-height:82px;padding-right:88px!important}
+ .app-quick-head .home-section-character{width:82px;height:92px}
+ #tentang>.section-heading{padding-right:88px}
+ #daftar .enroll-content{padding-right:88px}
+ #daftar .home-section-character{right:0;width:90px;height:116px}
+ #kontak .contact-intro-card{padding-right:88px}
+ #mediaSosial{padding-right:88px}
+ #mediaSosial .home-section-character{right:0;width:84px;height:106px}
+}
