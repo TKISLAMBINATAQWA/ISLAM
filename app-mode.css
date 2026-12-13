@@ -3026,3 +3026,49 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
 @media(max-width:760px){
   .footer .footer-bottom{display:none!important}
 }
+
+
+/* Mobile footer compact layout: remove leftover vertical whitespace. */
+@media(max-width:760px){
+  .footer{
+    margin-top:12px!important;
+    padding:13px 14px calc(14px + env(safe-area-inset-bottom,0px))!important;
+    min-height:0!important;
+    height:auto!important;
+  }
+  .footer .footer-main{
+    min-height:0!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    gap:0!important;
+  }
+  .footer .footer-brand{
+    min-height:0!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    row-gap:0!important;
+    align-content:start!important;
+  }
+  .footer .footer-brand>img{
+    margin:0!important;
+  }
+  .footer .footer-brand-copy{
+    margin:0!important;
+    padding:0!important;
+    gap:2px!important;
+  }
+  .footer .footer-brand p{
+    margin:7px 0 0!important;
+    padding:0!important;
+    line-height:1.45!important;
+  }
+  .footer .footer-bottom{display:none!important}
+}
+@media(max-width:380px){
+  .footer{
+    padding:11px 12px calc(12px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .footer .footer-brand p{margin-top:6px!important}
+}
