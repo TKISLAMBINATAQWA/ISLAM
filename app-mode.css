@@ -2153,3 +2153,260 @@ img,svg,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  .welcome .value-card,.contact-section .contact-item{transition:none!important}
 }
+
+
+
+/* =========================================================
+   FINAL SOFT-3D POLISH — HEADER TO FOOTER + TEXT FIT FIX
+   Keep every text block readable, naturally wrapped and fully visible.
+   ========================================================= */
+:root{
+  --finish-ink:#214a34;
+  --finish-muted:#62796a;
+  --finish-line:#d8e9dc;
+  --finish-shadow:0 5px 0 #e3eee5,0 12px 24px rgba(27,76,46,.075),inset 0 1px 0 rgba(255,255,255,.92);
+}
+html,body{max-width:100%;overflow-x:clip!important}
+body{color:var(--finish-ink)}
+.site-header{
+  min-height:82px!important;height:auto!important;
+  padding:10px clamp(14px,4.5vw,64px)!important;
+  border-bottom:1px solid #e1eee4!important;
+  background:linear-gradient(180deg,#fff 0%,#f8fcf8 100%)!important;
+  box-shadow:0 5px 0 rgba(220,236,223,.72),0 10px 24px rgba(28,78,47,.075)!important;
+}
+.brand{min-width:0!important;max-width:100%!important;gap:12px!important}
+.brand-mark{
+  flex:0 0 48px!important;width:48px!important;height:48px!important;
+  border:1px solid #d5e9da!important;
+  box-shadow:0 4px 0 #dcebe0,0 7px 13px rgba(32,89,51,.12),inset 0 1px 0 #fff!important;
+}
+.brand-mark img{display:block;width:100%!important;height:100%!important;object-fit:contain!important}
+.brand-name{min-width:0!important;line-height:1.16!important}
+.brand-name-top,.brand-name strong,.brand-name small{display:block!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.brand-name strong{color:#2e8050!important}
+.brand-name small{line-height:1.35!important;letter-spacing:.25px!important}
+.nav-links{min-width:0!important;gap:clamp(10px,1.7vw,23px)!important}
+.nav-links>a{
+  min-width:0!important;max-width:100%!important;
+  line-height:1.35!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.nav-links>a:not(.nav-cta){padding:9px 0!important}
+.nav-links .nav-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:43px!important;padding:10px 17px!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  background:linear-gradient(145deg,#55a96e,#287b4b)!important;
+  box-shadow:0 4px 0 #1d653c,0 8px 16px rgba(29,102,60,.18),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  line-height:1.25!important;text-align:center!important;
+}
+.top-strip{
+  min-height:36px!important;height:auto!important;
+  align-items:center!important;flex-wrap:wrap!important;
+  padding:7px clamp(12px,4vw,58px)!important;
+  line-height:1.45!important;overflow:visible!important;
+}
+.top-strip>span{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.live-clock{flex:0 0 auto!important;white-space:normal!important}
+.menu-toggle{
+  flex:0 0 auto!important;
+  border:1px solid #d8e9dc!important;
+  background:linear-gradient(145deg,#fff,#edf7ef)!important;
+  box-shadow:0 3px 0 #dfebe1,0 6px 12px rgba(30,80,48,.09)!important;
+}
+.app-sheet-backdrop{z-index:39!important}
+.nav-links.open{
+  border:1px solid #dcebe0!important;border-top:0!important;
+  border-radius:0 0 22px 22px!important;
+  background:linear-gradient(155deg,#fff 0%,#f2f8f3 100%)!important;
+  box-shadow:0 8px 0 #e1ede3,0 18px 30px rgba(24,70,42,.16)!important;
+}
+.nav-links.open>a{min-height:44px!important;padding:11px 8px!important;border-bottom:1px solid #edf3ee!important}
+.nav-links.open>a:last-child{border-bottom:0!important}
+
+/* Universal text containment: no fixed-height text cards or clipped paragraphs. */
+:where(h1,h2,h3,h4,h5,h6,p,small,b,strong,span,a,li,label,figcaption){
+  min-width:0;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+:where(p,li){line-height:1.7}
+:where(h1,h2,h3,h4){line-height:1.22}
+img,svg,video{max-width:100%}
+.welcome,.program-section,.daily-section,.enroll-section,.contact-section,
+.school-page-main,.school-page-main>section{min-width:0!important;max-width:100%!important}
+.welcome :where(.section-heading,.value-card),
+.program-section :where(.section-heading,.program-card),
+.daily-section :where(.daily-copy,.activity),
+.enroll-section :where(.enroll-card,.enroll-content),
+.contact-section :where(.section-heading,.contact-item,.social-app-card),
+.school-page-main :where(.section-heading,.school-info-heading,.direction-block,
+.org-person-card,.program-feature-card,.activity-card,.gallery-card,
+.school-info-disclosure,.org-disclosure,.moments-disclosure,.school-page-loading,.school-page-error){
+  box-sizing:border-box!important;
+  min-width:0!important;min-height:0!important;
+  height:auto!important;max-height:none!important;
+}
+.welcome :where(.value-card p,.value-card h3),
+.program-section :where(.program-card p,.program-card h3),
+.daily-section :where(.daily-copy p,.activity b,.activity small),
+.enroll-section .enroll-content :where(h2,p),
+.contact-section :where(.contact-item b,.contact-item p),
+.school-page-main :where(p,li,h1,h2,h3,h4,.org-person-card,.direction-block,.program-feature-copy){
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+.welcome .value-card,.program-section .program-card,
+.daily-section .activity,.contact-section .contact-item,
+.school-page-main .direction-block,.school-page-main .org-person-card,
+.school-page-main .program-feature-card,.school-page-main .activity-card,
+.school-page-main .gallery-card{
+  padding-bottom:clamp(16px,2.4vw,25px)!important;
+}
+.welcome .value-card p,.program-section .program-card p,
+.contact-section .contact-item p{line-height:1.75!important}
+.school-page-main{padding-top:clamp(12px,2vw,22px)!important;padding-bottom:clamp(18px,3vw,34px)!important}
+.school-page-main .section-heading,
+.school-page-main .school-info-heading{
+  width:100%!important;max-width:900px!important;
+  margin-left:auto!important;margin-right:auto!important;
+  padding:clamp(17px,3vw,27px)!important;
+  border:1px solid var(--finish-line)!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fff 0%,#f1f8f3 100%)!important;
+  box-shadow:var(--finish-shadow)!important;
+  text-align:center!important;
+}
+.school-page-main .section-heading h1,
+.school-page-main .section-heading h2,
+.school-page-main .school-info-heading h1,
+.school-page-main .school-info-heading h2{
+  margin:5px auto 10px!important;
+  font-size:clamp(25px,4vw,39px)!important;
+  line-height:1.2!important;letter-spacing:-.35px!important;
+}
+.school-page-main .section-heading p,
+.school-page-main .school-info-heading p{
+  width:100%!important;max-width:680px!important;
+  margin:0 auto!important;font-size:clamp(12px,1.5vw,15px)!important;
+  line-height:1.75!important;
+}
+.school-page-main .org-disclosure,
+.school-page-main .school-info-disclosure,
+.school-page-main .moments-disclosure{
+  height:auto!important;max-height:none!important;overflow:visible!important;
+}
+.school-page-main .org-disclosure-toggle,
+.school-page-main .org-disclosure-toggle :where(span,b,strong){
+  min-width:0!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;line-height:1.4!important;
+}
+.school-page-main .org-disclosure-panel,
+.school-page-main .school-info-disclosure>div,
+.school-page-main .moments-disclosure>div{
+  min-width:0!important;max-width:100%!important;
+  overflow:visible!important;
+}
+.school-page-main .org-person-info,
+.school-page-main .program-feature-copy,
+.school-page-main .gallery-card :where(div,p,span),
+.school-page-main .activity-card :where(div,p,span){min-width:0!important;max-width:100%!important}
+.school-page-main .org-person-card h3,
+.school-page-main .program-feature-copy h3{white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important}
+.school-page-main .letter-list{padding-left:22px!important}
+.school-page-main .letter-list li{padding-top:5px!important;padding-bottom:5px!important;line-height:1.7!important}
+.school-page-main .school-visual-intro{
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+  overflow:visible!important;
+}
+.school-page-main .school-visual-caption{
+  max-width:100%!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;line-height:1.6!important;
+}
+
+/* Footer as a unified raised 3D base; every link and description remains readable. */
+.footer{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  overflow:visible!important;
+  background:linear-gradient(155deg,#1d563b 0%,#15432f 55%,#103728 100%)!important;
+  border-top:1px solid #8fc6a0!important;
+  box-shadow:0 -5px 0 #dcebe0,0 -13px 28px rgba(26,76,45,.11),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.footer-main,.footer-brand,.footer-brand-copy,.footer-nav,.footer-bottom{
+  min-width:0!important;max-width:100%!important;
+}
+.footer-brand{align-items:flex-start!important}
+.footer-brand>img{flex:0 0 auto!important;object-fit:contain!important;background:#fff!important}
+.footer-brand-copy{display:block!important}
+.footer-brand b,.footer-brand small,.footer-brand p,
+.footer-nav>b,.footer-nav>a,.footer-bottom span{
+  display:block!important;max-width:100%!important;
+  white-space:normal!important;overflow:visible!important;
+  overflow-wrap:anywhere!important;line-height:1.6!important;
+}
+.footer-brand p{margin-bottom:0!important}
+.footer-nav>a{min-height:0!important;padding:5px 0!important}
+.footer-bottom{display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;align-items:flex-start!important}
+.footer-bottom>*{flex:1 1 240px!important;min-width:0!important}
+
+/* Mobile/tablet: keep logo, navigation and all card copy inside the screen. */
+@media(max-width:900px){
+ .site-header{padding:9px 16px!important}
+ .nav-links{gap:10px!important}
+ .footer-main{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,.75fr)!important}
+}
+@media(max-width:700px){
+ .top-strip{gap:6px 10px!important;padding:7px 12px!important}
+ .top-strip>span:first-child{max-width:100%!important;flex:1 1 190px!important}
+ .live-clock{margin-left:auto!important}
+ .site-header{min-height:68px!important;height:auto!important;padding:8px 13px!important}
+ .brand{gap:9px!important;max-width:calc(100% - 54px)!important}
+ .brand-mark{flex-basis:42px!important;width:42px!important;height:42px!important;border-radius:13px!important}
+ .brand-name{font-size:14px!important}
+ .brand-name small{font-size:8px!important;letter-spacing:.1px!important}
+ .nav-links{top:100%!important;left:8px!important;right:8px!important;width:auto!important;max-height:calc(100dvh - 100px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:13px 16px 18px!important}
+ .nav-links.open>a{font-size:13px!important;line-height:1.45!important}
+ .nav-links .nav-cta{margin-top:9px!important;white-space:normal!important}
+ .school-page-main{padding-left:10px!important;padding-right:10px!important}
+ .school-page-main>section{padding-left:12px!important;padding-right:12px!important}
+ .school-page-main .section-heading,
+ .school-page-main .school-info-heading{padding:17px 13px!important;border-radius:18px!important}
+ .school-page-main .section-heading h1,
+ .school-page-main .section-heading h2,
+ .school-page-main .school-info-heading h1,
+ .school-page-main .school-info-heading h2{font-size:clamp(23px,7vw,31px)!important}
+ .school-page-main .section-heading p,
+ .school-page-main .school-info-heading p{font-size:12px!important;line-height:1.7!important}
+ .school-page-main .org-disclosure-toggle{align-items:flex-start!important;padding:13px 12px!important;gap:9px!important}
+ .school-page-main .org-disclosure-toggle :where(span,b,strong){font-size:12px!important}
+ .school-page-main .org-person-card h3{font-size:12px!important;line-height:1.35!important}
+ .school-page-main .org-person-card p{font-size:10px!important;line-height:1.5!important}
+ .school-page-main .program-feature-card{grid-template-columns:minmax(82px,30%) minmax(0,1fr)!important}
+ .school-page-main .program-feature-photo{width:100%!important;min-width:0!important}
+ .school-page-main .program-feature-copy{padding:11px!important}
+ .school-page-main .program-feature-copy p{font-size:11px!important;line-height:1.6!important}
+ .footer{padding:24px 14px calc(16px + env(safe-area-inset-bottom,0px))!important}
+ .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:19px 13px!important}
+ .footer-brand{grid-column:1/-1!important;display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;align-items:start!important;gap:11px!important}
+ .footer-brand>img{width:46px!important;height:46px!important}
+ .footer-brand b{font-size:12px!important;line-height:1.4!important}
+ .footer-brand small{font-size:9px!important}
+ .footer-brand p{font-size:10px!important;line-height:1.65!important}
+ .footer-nav>b{font-size:9px!important;line-height:1.45!important}
+ .footer-nav>a{font-size:10px!important;line-height:1.5!important}
+ .footer-bottom{gap:8px!important;text-align:left!important}
+ .footer-bottom>*{flex-basis:100%!important;font-size:9px!important;line-height:1.55!important}
+}
+@media(max-width:370px){
+ .brand-name{font-size:12px!important}
+ .brand-name small{font-size:7px!important}
+ .footer-main{gap:16px 9px!important}
+ .footer-nav>a{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header,.menu-toggle,.nav-links,.footer{transition:none!important}
+}
