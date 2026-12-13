@@ -118,27 +118,13 @@
         }
       }
 
-      // Satu section konten langsung di dalam main: hindari wrapper .school-app-hub
-      // yang sebelumnya hanya membungkus satu elemen dan tidak menambah fungsi.
+      // Buang maskot SVG besar yang menabrak judul atau isi halaman.
+      // Setiap halaman memakai satu ilustrasi PNG konsisten di banner pengantar.
+      content.querySelectorAll('.category-mascot, .category-motif, .organization-teacher-visual').forEach(item => item.remove());
+
+      // Satu section konten langsung di dalam main agar struktur tetap sederhana.
       main.replaceChildren(content);
-      if (section === 'struktur') {
-        const heading = content.querySelector('.organization-category-heading');
-        const detail = visualDetails.struktur;
-        if (heading && detail) {
-          const image = document.createElement('img');
-          image.className = 'organization-teacher-visual';
-          image.src = detail[0];
-          image.alt = 'Ilustrasi Bu Guru Fatmawati';
-          image.width = 180;
-          image.height = 190;
-          image.loading = 'eager';
-          image.decoding = 'async';
-          image.onerror = () => image.remove();
-          heading.append(image);
-        }
-      } else {
-        addVisualIntro();
-      }
+      addVisualIntro();
 
       if (section === 'struktur' || section === 'kegiatan' || section === 'galeri') {
         await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
