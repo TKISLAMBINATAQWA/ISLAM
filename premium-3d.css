@@ -1,0 +1,249 @@
+
+/* =========================================================
+   TK ISLAM BINA TAQWA — SIGNATURE 3D SCHOOL EXPERIENCE
+   Shared visual layer for home, school, learning games and admin.
+   Visual-only: preserves content, links, IDs and JavaScript behavior.
+   ========================================================= */
+:root{
+  --lux-forest:#12462f;
+  --lux-green:#278451;
+  --lux-leaf:#64b77a;
+  --lux-mint:#e9f6ec;
+  --lux-cream:#fbfcf6;
+  --lux-gold:#e9bd62;
+  --lux-ink:#234735;
+  --lux-muted:#718579;
+  --lux-line:#dcebe0;
+  --lux-shadow:0 16px 38px rgba(23,75,46,.10);
+  --lux-shadow-deep:0 22px 48px rgba(19,70,42,.16);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  color:var(--lux-ink);
+  background:
+    radial-gradient(ellipse at 4% 12%,rgba(221,242,224,.54),transparent 31%),
+    radial-gradient(ellipse at 96% 28%,rgba(244,239,218,.40),transparent 29%),
+    var(--lux-cream);
+  -webkit-font-smoothing:antialiased;
+}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(button,a):focus-visible{outline:3px solid rgba(233,189,98,.85);outline-offset:3px}
+::selection{background:#d7eedc;color:#12462f}
+
+/* Shared glass header and brand */
+.site-header,.game-topbar,.admin-header{
+  background:rgba(255,255,251,.88)!important;
+  border-bottom:1px solid rgba(210,231,214,.9)!important;
+  box-shadow:0 9px 28px rgba(25,75,45,.075)!important;
+  backdrop-filter:blur(18px) saturate(1.15);
+}
+.brand-mark{
+  background:linear-gradient(145deg,#fff 0%,#e6f4e8 100%)!important;
+  border:1px solid #d6ead9!important;
+  box-shadow:0 5px 0 #cfe4d2,0 10px 20px rgba(28,92,52,.12)!important;
+}
+.brand-name,.mini-brand{color:var(--lux-forest)!important}
+.brand-name strong{color:var(--lux-green)!important}
+.nav-links>a:not(.nav-cta):hover{border-radius:12px}
+
+/* Main visual banner — dimensional frame without changing the source photo */
+.hero-welcome-banner{
+  border:1px solid rgba(255,255,255,.92)!important;
+  border-radius:0 0 34px 34px!important;
+  box-shadow:0 22px 50px rgba(22,76,45,.14),inset 0 1px 0 rgba(255,255,255,.7)!important;
+  isolation:isolate;
+}
+.hero-welcome-banner:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,50,31,.02),rgba(13,50,31,.10));
+}
+.hero-banner-actions{z-index:2!important}
+.hero-banner-actions .button{
+  border-radius:16px!important;
+  box-shadow:0 5px 0 rgba(16,77,44,.20),0 12px 24px rgba(16,77,44,.16)!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.hero-banner-actions .button:hover{transform:translateY(-3px)!important}
+
+/* App greeting and learning strips */
+.app-greeting{
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:24px!important;
+  background:linear-gradient(135deg,#fff 0%,#f0f8ef 68%,#f9f4e7 100%)!important;
+  box-shadow:0 12px 30px rgba(25,77,46,.09),inset 0 1px 0 #fff!important;
+}
+.abc-learning,.number-learning{
+  border:1px solid rgba(218,235,220,.95)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#fff 0%,#f2f9f2 100%)!important;
+  box-shadow:0 10px 24px rgba(28,81,48,.07),inset 0 1px 0 #fff!important;
+}
+.abc-learning-heading,.number-learning-heading{color:var(--lux-forest)!important}
+.abc-marquee span,.number-marquee span{
+  box-shadow:0 4px 0 rgba(35,104,61,.10),0 7px 13px rgba(35,104,61,.08)!important;
+}
+
+/* Menu tiles: sculpted buttons with a clear hierarchy */
+.app-quick-grid{gap:14px!important}
+.app-quick-tile{
+  position:relative!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#fff 0%,#f1f8f1 100%)!important;
+  box-shadow:0 7px 0 rgba(37,111,63,.10),0 13px 25px rgba(24,78,46,.085),inset 0 1px 0 #fff!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.app-quick-tile:before{
+  content:"";position:absolute;right:-24px;top:-29px;width:86px;height:86px;
+  border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.82),rgba(255,255,255,0));
+  pointer-events:none;
+}
+.app-quick-tile:hover{transform:translateY(-4px)!important;box-shadow:0 10px 0 rgba(37,111,63,.08),0 19px 30px rgba(24,78,46,.12)!important}
+.app-quick-icon{
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 5px 0 rgba(38,113,65,.10),0 9px 16px rgba(35,93,53,.11),inset 0 1px 0 #fff!important;
+}
+
+/* Music and content panels */
+.tk-music-card,.welcome-card,.welcome.section-wrap,.contact-intro-card,
+.enroll-card,.social-app-card,.social-standalone-card{
+  border:1px solid rgba(255,255,255,.94)!important;
+  box-shadow:0 14px 34px rgba(23,77,46,.09),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.tk-music-card{border-radius:24px!important;background:linear-gradient(145deg,#fff,#edf7ef)!important}
+.welcome.section-wrap{
+  border-radius:28px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(245,250,242,.98))!important;
+}
+.section-heading h1,.section-heading h2,.section-heading h3{
+  color:var(--lux-forest);
+  text-wrap:balance;
+}
+.section-heading h2 span,.section-heading h1 span{color:var(--lux-green)}
+.enroll-card{
+  border-radius:30px!important;
+  background:linear-gradient(125deg,#e9f6e9 0%,#f8f9ec 52%,#fff5df 100%)!important;
+  box-shadow:0 18px 42px rgba(25,83,48,.12),inset 0 1px 0 #fff!important;
+}
+.enroll-card .button,.contact-section .button,.social-links a{
+  box-shadow:0 4px 0 rgba(19,82,47,.13),0 9px 18px rgba(20,83,47,.10)!important;
+}
+.contact-intro-card{
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#fff 0%,#eef8ef 100%)!important;
+}
+.contact-item,.contact-card,.social-link,.social-links a{
+  border-radius:17px!important;
+  box-shadow:0 6px 0 rgba(35,106,61,.07),0 11px 22px rgba(30,82,49,.07)!important;
+}
+.social-app-card,.social-standalone-card{
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#fff 0%,#f0f8f0 100%)!important;
+}
+.footer{
+  background:linear-gradient(145deg,#103f2c 0%,#185b3b 65%,#226b46 100%)!important;
+  box-shadow:0 -12px 34px rgba(16,68,39,.10)!important;
+}
+
+/* School information pages */
+.school-page-body{background:linear-gradient(145deg,#f8fbf6,#f3f8f1 60%,#fbfaf3)!important}
+.school-page-main{width:min(1160px,calc(100% - 28px))!important;margin-inline:auto!important}
+.school-visual-intro{
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:28px!important;
+  background:linear-gradient(135deg,#fff 0%,#f0f8ef 58%,#fff7e8 100%)!important;
+  box-shadow:0 18px 42px rgba(23,78,46,.10),inset 0 1px 0 #fff!important;
+}
+.school-info-section,.organization-section,.daily-section,.gallery-section{
+  border-radius:28px!important;
+}
+.org-disclosure,.organization-card,.org-card,.gallery-card,.activity-card,.program-card,
+.school-page-main .school-content-card{
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,#fff 0%,#f7fbf6 100%)!important;
+  box-shadow:0 8px 0 rgba(40,112,65,.045),0 14px 28px rgba(25,79,47,.075),inset 0 1px 0 #fff!important;
+}
+.org-disclosure-toggle{
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fff,#eef7ef)!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+.org-toggle-icon{
+  box-shadow:0 4px 0 rgba(36,111,62,.10),0 8px 15px rgba(36,111,62,.10)!important;
+}
+.school-page-return a{
+  border:1px solid #d9eadd!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#fff,#edf7ef)!important;
+  box-shadow:0 4px 0 #dcebdd,0 8px 16px rgba(24,76,44,.08)!important;
+}
+
+/* Learning games: toy-like 3D cards, accessible touch targets */
+.game-shell{width:min(1180px,calc(100% - 34px))!important}
+.welcome-hero{
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:34px!important;
+  box-shadow:0 22px 48px rgba(23,78,46,.12),inset 0 1px 0 #fff!important;
+}
+.game-card{
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:24px!important;
+  box-shadow:0 7px 0 rgba(35,104,61,.10),0 15px 28px rgba(25,76,45,.10),inset 0 1px 0 #fff!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.game-card:hover{transform:translateY(-5px)!important;box-shadow:0 10px 0 rgba(35,104,61,.08),0 22px 34px rgba(25,76,45,.14)!important}
+.card-art{border-radius:20px!important;overflow:hidden!important}
+.game-dialog{border:1px solid rgba(255,255,255,.96)!important;box-shadow:0 25px 70px rgba(15,55,33,.25)!important}
+.answer-choice,.abc-answer-choice{
+  box-shadow:0 5px 0 rgba(37,106,61,.09),0 9px 16px rgba(34,84,49,.07)!important;
+}
+.answer-choice:active,.abc-answer-choice:active{transform:translateY(2px)!important;box-shadow:0 2px 0 rgba(37,106,61,.08)!important}
+
+/* Admin workspace */
+.admin-body{background:radial-gradient(ellipse at 5% 0%,#e2f2e5,transparent 36%),radial-gradient(ellipse at 95% 35%,#f8f0df,transparent 30%),#f7faf6!important}
+.admin-main{width:min(1040px,100%);padding-top:42px!important}
+.admin-intro{padding:10px 16px 22px}
+.admin-panel{
+  border:1px solid rgba(255,255,255,.98)!important;
+  border-radius:26px!important;
+  box-shadow:0 18px 42px rgba(23,78,46,.11),inset 0 1px 0 #fff!important;
+}
+.admin-panel h2,.admin-panel h3{color:var(--lux-forest)!important}
+.upload-form,.announcement-form,.admin-announcement-manager,.admin-structure-manager{
+  border-radius:21px!important;
+}
+.admin-form :where(input,select,textarea){
+  border:1px solid #d7e8da!important;
+  background:linear-gradient(145deg,#fff,#f8fcf8)!important;
+  box-shadow:inset 0 2px 5px rgba(25,77,46,.035)!important;
+}
+.admin-body .button-primary{
+  background:linear-gradient(135deg,#36965c,#155b39)!important;
+  box-shadow:0 5px 0 #104b30,0 12px 22px rgba(23,89,51,.18)!important;
+}
+.admin-photo,.admin-announcement-item{
+  border-radius:18px!important;
+  box-shadow:0 7px 18px rgba(25,77,46,.07)!important;
+}
+
+/* Motion remains subtle and respects accessibility preferences */
+@media(hover:hover){
+  .contact-item,.social-links a,.org-disclosure,.admin-photo{transition:transform .2s ease,box-shadow .2s ease}
+  .contact-item:hover,.social-links a:hover,.org-disclosure:hover,.admin-photo:hover{transform:translateY(-2px)}
+}
+@media(max-width:700px){
+  .hero-welcome-banner{border-radius:0 0 23px 23px!important}
+  .app-quick-grid{gap:10px!important}
+  .app-quick-tile{border-radius:18px!important}
+  .school-page-main{width:calc(100% - 20px)!important}
+  .school-visual-intro{border-radius:21px!important}
+  .welcome-hero{border-radius:24px!important}
+  .game-shell{width:calc(100% - 22px)!important}
+  .admin-main{padding:28px 5% 58px!important}
+  .admin-panel{border-radius:21px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
