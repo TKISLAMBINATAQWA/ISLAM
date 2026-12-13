@@ -113,13 +113,15 @@
           content.querySelectorAll('.organization-mascot, .category-motif, .organization-category-heading .section-kicker').forEach(item => item.remove());
           const organizationTitle = content.querySelector('.organization-category-heading h2');
           if (organizationTitle) organizationTitle.innerHTML = 'Struktur <span>Organisasi Sekolah</span>';
+          organizationTitle.setAttribute('aria-label', 'Struktur Organisasi Sekolah');
         }
       }
 
       // Satu section konten langsung di dalam main: hindari wrapper .school-app-hub
       // yang sebelumnya hanya membungkus satu elemen dan tidak menambah fungsi.
       main.replaceChildren(content);
-      addVisualIntro();
+      // Struktur Organisasi sudah memiliki judul utama sendiri; hindari banner/label tambahan di atasnya.
+      if (section !== 'struktur') addVisualIntro();
 
       if (section === 'struktur' || section === 'kegiatan' || section === 'galeri') {
         await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
