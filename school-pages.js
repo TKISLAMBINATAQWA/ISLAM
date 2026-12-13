@@ -39,14 +39,14 @@
   }
 
   const visualDetails = {
-    profil: ['school-teacher-fatmawati.svg', 'Kenali lingkungan belajar yang hangat dan ramah anak.'],
-    visi: ['maskot-visi.svg', 'Menumbuhkan anak yang cerdas, peduli, dan berkarakter islami.'],
-    misi: ['maskot-misi.svg', 'Belajar melalui kebiasaan baik, kepedulian, dan kebersamaan.'],
-    tujuan: ['maskot-tujuan.svg', 'Mendampingi setiap anak tumbuh sehat, ceria, dan percaya diri.'],
-    struktur: ['school-teacher-fatmawati.svg', 'Mengenal guru dan keluarga besar TK Islam Bina Taqwa.'],
-    kegiatan: ['maskot-kegiatan.svg', 'Setiap kegiatan menjadi pengalaman belajar yang menyenangkan.'],
-    galeri: ['maskot-galeri.svg', 'Dokumentasi foto asli menyimpan cerita setiap momen.'],
-    program: ['maskot-kreatif.svg', 'Belajar, bereksplorasi, dan mengembangkan kreativitas sejak dini.']
+    profil: ['assets/characters/profil.png', 'Kenali lingkungan belajar yang hangat dan ramah anak.'],
+    visi: ['assets/characters/visi-misi-tujuan.png', 'Menumbuhkan anak yang cerdas, peduli, dan berkarakter islami.'],
+    misi: ['assets/characters/visi-misi-tujuan.png', 'Belajar melalui kebiasaan baik, kepedulian, dan kebersamaan.'],
+    tujuan: ['assets/characters/visi-misi-tujuan.png', 'Mendampingi setiap anak tumbuh sehat, ceria, dan percaya diri.'],
+    struktur: ['assets/characters/struktur.png', 'Mengenal guru dan keluarga besar TK Islam Bina Taqwa.'],
+    kegiatan: ['assets/characters/kegiatan.png', 'Setiap kegiatan menjadi pengalaman belajar yang menyenangkan.'],
+    galeri: ['assets/characters/galeri.png', 'Dokumentasi foto asli menyimpan cerita setiap momen.'],
+    program: ['assets/characters/program.png', 'Belajar, bereksplorasi, dan mengembangkan kreativitas sejak dini.']
   };
 
   function addVisualIntro() {
@@ -69,6 +69,7 @@
     img.height = 150;
     img.loading = 'eager';
     img.decoding = 'async';
+    img.onerror = () => intro.remove();
     intro.append(eyebrow, caption, img);
     main.prepend(intro);
   }
@@ -132,6 +133,7 @@
           image.height = 190;
           image.loading = 'eager';
           image.decoding = 'async';
+          image.onerror = () => image.remove();
           heading.append(image);
         }
       } else {
