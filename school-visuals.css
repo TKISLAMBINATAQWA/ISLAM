@@ -1300,3 +1300,17 @@
   .school-visual-image{animation:schoolCharacterFloat 5s ease-in-out infinite}
   @keyframes schoolCharacterFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 }
+
+
+/* Organization section: teacher-only illustration, no child mascot */
+.organization-category-heading{position:relative;padding-right:clamp(120px,20vw,205px)!important;min-height:170px}
+.organization-teacher-visual{
+  position:absolute;right:clamp(4px,2vw,24px);bottom:-4px;
+  width:clamp(112px,17vw,184px);height:clamp(142px,20vw,190px);
+  object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 10px 12px rgba(27,74,43,.14));
+}
+@media(max-width:600px){
+ .organization-category-heading{padding-right:104px!important;min-height:142px}
+ .organization-teacher-visual{right:0;width:108px;height:138px}
+}
