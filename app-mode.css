@@ -2084,3 +2084,72 @@ img,svg,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .app-home #menuSekolah .app-quick-tile,.app-home #menuSekolah .app-quick-icon{transition:none!important;animation:none!important}
 }
+
+
+/* HOMEPAGE — soft 3D cards to match the school menu */
+.app-home .app-greeting{
+  border:1px solid rgba(255,255,255,.2)!important;
+  box-shadow:0 6px 0 rgba(10,55,33,.20),0 15px 30px rgba(13,54,34,.18),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.app-home .abc-learning,
+.app-home .app-quick-grid{
+  border:1px solid #d9e9dc!important;
+  background:linear-gradient(150deg,#fff 0%,#f3f9f4 100%)!important;
+  box-shadow:0 6px 0 #e1ede3,0 13px 25px rgba(27,76,46,.075),inset 0 1px 0 #fff!important;
+}
+.app-home .abc-learning-heading{
+  text-shadow:0 1px 0 #fff;
+}
+.welcome.section-wrap,
+.contact-section.section-wrap{
+  position:relative;
+}
+.welcome .section-heading,
+.contact-section>.section-heading,
+.enroll-section .enroll-card{
+  border:1px solid #dcebe0!important;
+  background:linear-gradient(145deg,#fff 0%,#f2f8f3 100%)!important;
+  box-shadow:0 6px 0 #e4eee5,0 13px 27px rgba(29,76,46,.075),inset 0 1px 0 #fff!important;
+}
+.welcome .value-card{
+  overflow:hidden!important;
+  border:1px solid rgba(218,234,221,.98)!important;
+  border-radius:21px!important;
+  box-shadow:0 5px 0 rgba(52,113,68,.13),0 12px 22px rgba(30,75,45,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.welcome .value-video-frame{
+  overflow:hidden!important;
+  border-radius:15px!important;
+  box-shadow:0 4px 0 rgba(35,91,51,.10),0 8px 16px rgba(35,91,51,.10)!important;
+}
+.contact-section .contact-item{
+  border:1px solid #dcebe0!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff,#f5faf6)!important;
+  box-shadow:0 4px 0 #e4eee5,0 8px 16px rgba(29,76,46,.06),inset 0 1px 0 #fff!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.contact-section .contact-icon{
+  box-shadow:0 4px 0 rgba(35,91,51,.10),0 7px 12px rgba(35,91,51,.09)!important;
+}
+.enroll-section .enroll-card{
+  overflow:hidden!important;
+  box-shadow:0 7px 0 #dfebe1,0 16px 30px rgba(29,76,46,.09),inset 0 1px 0 #fff!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .welcome .value-card:hover,
+ .contact-section .contact-item:hover{
+   transform:translateY(-3px)!important;
+   box-shadow:0 8px 0 rgba(52,113,68,.12),0 16px 25px rgba(30,75,45,.12),inset 0 1px 0 #fff!important;
+ }
+}
+.welcome .value-card:active,
+.contact-section .contact-item:active{transform:translateY(2px)!important}
+@media(max-width:700px){
+ .welcome .value-card{border-radius:17px!important}
+ .contact-section .contact-item{border-radius:14px!important}
+ .enroll-section .enroll-card{border-radius:21px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome .value-card,.contact-section .contact-item{transition:none!important}
+}
