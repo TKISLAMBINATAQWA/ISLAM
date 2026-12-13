@@ -3267,3 +3267,25 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
   .footer .footer-brand>img{width:48px!important;height:48px!important}
   .footer .footer-brand-copy b{font-size:13px!important}
 }
+
+
+/* LAPTOP: show the app home section, including the full Menu Sekolah grid. */
+@media(min-width:761px){
+  .app-home{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  .app-home .app-quick-head,
+  .app-home #menuSekolah{
+    display:grid!important;
+  }
+  .app-home #menuSekolah{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+@media(min-width:761px) and (max-width:1050px){
+  .app-home #menuSekolah{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
