@@ -3880,3 +3880,35 @@ body:not(.school-page-body) .footer-bottom>*{
     box-shadow:0 6px 0 rgba(7,42,25,.22),0 10px 18px rgba(5,35,20,.15),inset 0 2px 0 rgba(255,255,255,.2)!important;
   }
 }
+
+/* Consistent school character placements across the six home content areas */
+.home-character-slot{position:relative;isolation:isolate}
+.home-section-character{
+ position:absolute;z-index:2;right:clamp(8px,2vw,24px);bottom:-7px;
+ width:clamp(88px,13vw,148px);height:clamp(104px,15vw,164px);
+ object-fit:contain;object-position:center bottom;pointer-events:none;
+ filter:drop-shadow(0 8px 10px rgba(24,78,43,.16));
+}
+#announcementPanel .announcement-panel-head>div:first-child{padding-right:104px}
+#announcementPanel .home-section-character{right:42px;bottom:2px;width:86px;height:112px}
+.app-quick-head{padding-right:112px!important;min-height:86px}
+.app-quick-head .home-section-character{right:8px;bottom:0;width:102px;height:112px}
+#tentang>.section-heading{padding-right:clamp(100px,16vw,170px)}
+#daftar .enroll-content{position:relative;padding-right:clamp(100px,15vw,160px)}
+#daftar .home-section-character{right:10px;bottom:0;width:clamp(100px,15vw,160px);height:clamp(130px,18vw,190px)}
+#kontak .contact-intro-card{padding-right:clamp(100px,15vw,160px)}
+#mediaSosial{position:relative;padding-right:clamp(100px,15vw,160px)}
+#mediaSosial .home-section-character{right:10px;top:50%;bottom:auto;transform:translateY(-50%)}
+@media(max-width:600px){
+ .home-section-character{width:88px;height:108px;right:4px;bottom:0}
+ #announcementPanel .announcement-panel-head>div:first-child{padding-right:84px}
+ #announcementPanel .home-section-character{right:34px;width:74px;height:94px}
+ .app-quick-head{padding-right:88px!important;min-height:76px}
+ .app-quick-head .home-section-character{width:80px;height:92px}
+ #tentang>.section-heading{padding-right:88px}
+ #daftar .enroll-content{padding-right:86px}
+ #daftar .home-section-character{width:90px;height:116px;right:0}
+ #kontak .contact-intro-card{padding-right:86px}
+ #mediaSosial{padding-right:86px}
+ #mediaSosial .home-section-character{width:84px;height:106px;right:0}
+}
