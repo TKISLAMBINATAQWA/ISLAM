@@ -3333,3 +3333,120 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
     background:rgba(255,255,255,.11)!important;
   }
 }
+
+
+/* LAPTOP APP HOME — tidy content hierarchy and consistent soft 3D finish. */
+@media(min-width:761px){
+  .app-home{
+    gap:15px!important;
+    width:calc(100% - 64px)!important;
+    max-width:1080px!important;
+    margin:20px auto 16px!important;
+  }
+  .app-home .app-greeting{
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:22px!important;
+    min-height:116px!important;
+    padding:19px 24px!important;
+    border-radius:24px!important;
+    box-shadow:0 7px 0 #174b32,0 16px 30px rgba(19,70,43,.18),inset 0 2px 0 rgba(255,255,255,.18)!important;
+  }
+  .app-home .app-greeting-copy{
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    gap:7px!important;
+  }
+  .app-home .app-greeting-salam{
+    display:block!important;
+    font-size:13px!important;
+    line-height:1.35!important;
+    letter-spacing:.65px!important;
+  }
+  .app-home .app-greeting-copy>strong,
+  .app-home .app-greeting-copy>strong#appGreetingText{
+    display:block!important;
+    max-width:100%!important;
+    margin:0!important;
+    font-size:23px!important;
+    line-height:1.2!important;
+    letter-spacing:-.25px!important;
+    overflow-wrap:anywhere!important;
+  }
+  .app-home .app-greeting-copy .app-greeting-date{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:max-content!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:7px 11px!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    border-radius:11px!important;
+    background:rgba(255,255,255,.09)!important;
+    color:rgba(255,255,255,.92)!important;
+    font-size:12px!important;
+    line-height:1.4!important;
+  }
+  .app-home .app-greeting-clock{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:8px!important;
+    width:max-content!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:8px 12px!important;
+    border:1px solid rgba(255,255,255,.18)!important;
+    border-radius:12px!important;
+    background:rgba(255,255,255,.12)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.06)!important;
+  }
+  .app-home .app-greeting-clock svg{width:17px!important;height:17px!important}
+  .app-home .app-greeting-clock strong{font-size:16px!important;letter-spacing:1px!important}
+  .app-home .app-greeting-clock>span{font-size:10px!important}
+  .app-home .app-greeting-mascot{
+    flex:0 0 76px!important;
+    width:76px!important;height:76px!important;
+    padding:8px!important;
+    border-radius:22px!important;
+    box-shadow:0 5px 0 rgba(8,48,29,.14),0 9px 18px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  }
+  .app-home .abc-learning,
+  .app-home #menuSekolah{
+    border:1px solid #dcebe0!important;
+    border-radius:24px!important;
+    box-shadow:0 6px 0 #e1ede3,0 13px 25px rgba(27,76,46,.075),inset 0 1px 0 #fff!important;
+  }
+  .app-home .app-quick-head{
+    align-items:center!important;
+    padding:4px 5px 0!important;
+  }
+  .app-home .app-quick-head h2{
+    font-size:21px!important;
+    letter-spacing:-.2px!important;
+  }
+  .app-home .app-quick-head span{font-size:12px!important}
+  .app-home #menuSekolah.app-quick-grid{
+    gap:16px!important;
+    padding:20px!important;
+  }
+  .app-home #menuSekolah .app-quick-tile{
+    min-height:116px!important;
+    padding:14px 8px!important;
+    border-radius:20px!important;
+  }
+}
+@media(min-width:761px) and (max-width:1050px){
+  .app-home{width:calc(100% - 36px)!important}
+  .app-home .app-greeting{min-height:104px!important;padding:16px 18px!important;gap:15px!important}
+  .app-home .app-greeting-copy>strong,
+  .app-home .app-greeting-copy>strong#appGreetingText{font-size:20px!important}
+  .app-home .app-greeting-mascot{flex-basis:64px!important;width:64px!important;height:64px!important}
+  .app-home #menuSekolah.app-quick-grid{gap:13px!important;padding:16px!important}
+}
