@@ -78,7 +78,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=push-notification-premium-20261212-01">
-  <link rel="stylesheet" href="app-mode.css?v=section-characters-20261214-01">
+  <link rel="stylesheet" href="app-mode.css?v=png-character-system-20261214-02">
 
   <style id="contact-social-final-app-style">
     /* Final override: contact area and social media app cards */
@@ -388,7 +388,7 @@
             <span>WITA</span>
           </span>
         </div>
-        <img class="app-greeting-mascot" src="maskot-anak-tk.svg" alt="" width="72" height="72" aria-hidden="true">
+        <img class="app-greeting-mascot" src="assets/characters/pengumuman.png" alt="" width="72" height="72" aria-hidden="true">
       </div>
 
       <section class="abc-learning" aria-label="Belajar huruf alfabet">
@@ -709,12 +709,12 @@
 /* Section character illustrations */
 (function(){
  const placements=[
-  ['#announcementPanel .announcement-panel-head','maskot-anak-tk.svg','Ilustrasi keluarga sekolah'],
-  ['.app-quick-head','maskot-kreatif.svg','Anak memilih menu sekolah'],
-  ['#tentang>.section-heading','maskot-anak-tk.svg','Guru bersama murid'],
-  ['#daftar .enroll-content','maskot-anak-tk.svg','Guru menyambut murid baru'],
-  ['#kontak .contact-intro-card','school-teacher-fatmawati.svg','Bu Guru Fatmawati menyapa'],
-  ['#mediaSosial','maskot-galeri.svg','Anak-anak berbagi momen']
+  ['#announcementPanel .announcement-panel-head','assets/characters/pengumuman.png','Ilustrasi keluarga sekolah'],
+  ['.app-quick-head','assets/characters/menu-sekolah.png','Anak memilih menu sekolah'],
+  ['#tentang>.section-heading','assets/characters/tentang.png','Guru bersama murid'],
+  ['#daftar .enroll-content','assets/characters/pendaftaran.png','Guru menyambut murid baru'],
+  ['#kontak .contact-intro-card','assets/characters/kontak.png','Bu Guru Fatmawati menyapa'],
+  ['#mediaSosial','assets/characters/media-sosial.png','Anak-anak berbagi momen']
  ];
  function add(){
   placements.forEach(([selector,src,alt])=>{
@@ -724,7 +724,7 @@
    const img=document.createElement('img');
    img.className='home-section-character';
    img.src=src;img.alt=alt;img.width=180;img.height=190;
-   img.loading='lazy';img.decoding='async';
+   img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();
    host.appendChild(img);
   });
  }
