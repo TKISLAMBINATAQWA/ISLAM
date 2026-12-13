@@ -4216,6 +4216,12 @@ body:not(.school-page-body) #mediaSosial .home-section-character{right:10px!impo
  body:not(.school-page-body) #mediaSosial .home-section-character{
   right:0!important;width:78px!important;height:96px!important;
  }
+ body:not(.school-page-body) #tentang .home-section-character{
+  right:0!important;width:76px!important;height:94px!important;
+ }
+ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+  right:0!important;width:78px!important;height:96px!important;
+ }
  body:not(.school-page-body) .home-section-character{right:0!important}
 }
 @media(max-width:380px){
