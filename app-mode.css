@@ -3560,3 +3560,95 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
     min-width:38px!important;height:42px!important;font-size:20px!important;
   }
 }
+
+
+/* MOBILE: bring the same colorful soft-3D ABC and 123 learning look to phones. */
+@media(max-width:760px){
+  .app-home .abc-learning,
+  .app-home .number-learning{
+    position:relative!important;isolation:isolate!important;overflow:hidden!important;
+    box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+    padding:16px 13px 17px!important;
+    border:1px solid rgba(255,255,255,.95)!important;border-radius:20px!important;
+    background:linear-gradient(140deg,#fff 0%,#f0fff4 55%,#eef8ff 100%)!important;
+    box-shadow:0 5px 0 #dcebe0,0 10px 20px rgba(34,91,54,.09),inset 0 2px 0 #fff!important;
+  }
+  .app-home .number-learning{
+    background:linear-gradient(140deg,#fffdf5 0%,#fff7e7 55%,#effaff 100%)!important;
+    box-shadow:0 5px 0 #eee4cc,0 10px 20px rgba(91,76,34,.08),inset 0 2px 0 #fff!important;
+  }
+  .app-home .abc-learning:before,
+  .app-home .number-learning:before{
+    content:""!important;position:absolute!important;z-index:-1!important;
+    width:120px!important;height:120px!important;right:-48px!important;top:-72px!important;
+    border:2px solid rgba(69,163,105,.10)!important;border-radius:50%!important;
+    box-shadow:0 0 0 13px rgba(69,163,105,.04),0 0 0 27px rgba(69,163,105,.025)!important;
+    pointer-events:none!important;
+  }
+  .app-home .number-learning:before{
+    border-color:rgba(238,164,54,.13)!important;
+    box-shadow:0 0 0 13px rgba(238,164,54,.045),0 0 0 27px rgba(238,164,54,.025)!important;
+  }
+  .app-home .abc-learning-heading,
+  .app-home .number-learning-heading{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    gap:4px!important;margin:0 0 12px!important;
+  }
+  .app-home .abc-learning-kicker,
+  .app-home .number-learning-kicker{
+    color:#38865a!important;font-size:9px!important;font-weight:900!important;
+    letter-spacing:1.15px!important;
+  }
+  .app-home .number-learning-kicker{color:#bd8730!important}
+  .app-home .abc-learning-heading strong,
+  .app-home .number-learning-heading strong{
+    color:#204b32!important;font-size:19px!important;line-height:1.2!important;
+    letter-spacing:-.2px!important;text-shadow:0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee,
+  .app-home .number-marquee{
+    position:relative!important;overflow:hidden!important;
+    padding:7px 3px 10px!important;border-radius:14px!important;
+    background:rgba(224,243,229,.48)!important;
+    box-shadow:inset 0 2px 5px rgba(35,90,54,.07)!important;
+  }
+  .app-home .number-marquee{background:rgba(255,239,205,.48)!important}
+  .app-home .abc-marquee-group,
+  .app-home .number-marquee-group{
+    align-items:center!important;gap:7px!important;padding:3px 5px!important;
+  }
+  .app-home .abc-marquee-group span,
+  .app-home .number-marquee-group span{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;min-width:34px!important;height:38px!important;padding:0 7px!important;
+    border:1px solid rgba(255,255,255,.96)!important;border-radius:11px!important;
+    background:linear-gradient(145deg,#fff 0%,#e8f7ed 100%)!important;
+    color:#287447!important;font-family:'Baloo 2','Nunito',sans-serif!important;
+    font-size:19px!important;font-weight:900!important;line-height:1!important;
+    text-shadow:0 1px 0 #fff!important;
+    box-shadow:0 3px 0 #cfe5d4,0 5px 9px rgba(39,94,57,.09),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group span:nth-child(4n+2),
+  .app-home .number-marquee-group span:nth-child(4n+2){
+    background:linear-gradient(145deg,#fff 0%,#e8f4ff 100%)!important;color:#3478a7!important;
+    box-shadow:0 3px 0 #cbdff0,0 5px 9px rgba(48,103,145,.09),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group span:nth-child(4n+3),
+  .app-home .number-marquee-group span:nth-child(4n+3){
+    background:linear-gradient(145deg,#fff 0%,#fff2dc 100%)!important;color:#b87925!important;
+    box-shadow:0 3px 0 #f0dfc1,0 5px 9px rgba(145,102,39,.09),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group span:nth-child(4n),
+  .app-home .number-marquee-group span:nth-child(4n){
+    background:linear-gradient(145deg,#fff 0%,#f5eefe 100%)!important;color:#8261a8!important;
+    box-shadow:0 3px 0 #e1d4ef,0 5px 9px rgba(103,77,137,.09),inset 0 1px 0 #fff!important;
+  }
+}
+@media(max-width:380px){
+  .app-home .abc-learning,.app-home .number-learning{padding:14px 11px 15px!important}
+  .app-home .abc-learning-heading strong,.app-home .number-learning-heading strong{font-size:18px!important}
+  .app-home .abc-marquee-group,.app-home .number-marquee-group{gap:6px!important}
+  .app-home .abc-marquee-group span,.app-home .number-marquee-group span{
+    min-width:31px!important;height:35px!important;font-size:17px!important;
+  }
+}
