@@ -1245,3 +1245,58 @@
  .school-page-main .school-app-hub > #galeri,
  .school-page-main .school-app-hub > #program{padding:17px 11px!important}
 }
+
+
+/* Character-led section introductions: refined placement and responsive balance */
+.school-visual-intro{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(128px,220px);
+  align-items:center;
+  gap:clamp(12px,2.4vw,28px);
+  min-height:clamp(150px,22vw,210px);
+  overflow:hidden;
+  padding:clamp(18px,3vw,30px) clamp(18px,3.2vw,34px);
+  border:1px solid rgba(33,112,69,.13);
+  border-radius:26px;
+  background:linear-gradient(112deg,#f5fff7 0%,#e8f7e9 58%,#dff1df 100%);
+  box-shadow:0 12px 28px rgba(27,83,48,.10),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.school-visual-intro:before{
+  content:"";
+  position:absolute;z-index:-1;
+  width:210px;height:210px;right:5%;top:-105px;
+  border-radius:50%;
+  background:rgba(255,255,255,.42);
+}
+.school-visual-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-bottom:8px;color:#267347;
+  font-size:.72rem;font-weight:900;letter-spacing:.13em;
+}
+.school-visual-caption{
+  max-width:540px;margin:0;color:#315b43;
+  font-size:clamp(.95rem,1.35vw,1.08rem);
+  line-height:1.65;font-weight:700;
+}
+.school-visual-image{
+  display:block;width:100%;height:clamp(126px,18vw,190px);
+  max-width:220px;object-fit:contain;object-position:center bottom;
+  justify-self:end;align-self:end;
+  filter:drop-shadow(0 9px 10px rgba(27,74,43,.13));
+}
+.school-visual-struktur{display:none!important}
+@media(max-width:600px){
+  .school-visual-intro{
+    grid-template-columns:minmax(0,1fr) 112px;
+    min-height:138px;gap:8px;padding:16px 14px;border-radius:20px;
+  }
+  .school-visual-eyebrow{font-size:.62rem;letter-spacing:.09em}
+  .school-visual-caption{font-size:.84rem;line-height:1.48}
+  .school-visual-image{height:120px;width:112px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .school-visual-image{animation:schoolCharacterFloat 5s ease-in-out infinite}
+  @keyframes schoolCharacterFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+}
