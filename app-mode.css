@@ -3456,3 +3456,107 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
 @media(min-width:761px){
   .hero-welcome-banner .hero-banner-actions{display:none!important}
 }
+
+
+/* LAPTOP: lively 3D learning panels for ABC and 123. */
+@media(min-width:761px){
+  .app-home .abc-learning,
+  .app-home .number-learning{
+    position:relative!important;
+    isolation:isolate!important;
+    box-sizing:border-box!important;
+    display:block!important;
+    overflow:hidden!important;
+    padding:22px 24px 24px!important;
+    border:1px solid rgba(255,255,255,.92)!important;
+    border-radius:25px!important;
+    background:linear-gradient(135deg,#fff 0%,#f2fff5 48%,#eef8ff 100%)!important;
+    box-shadow:0 7px 0 #dcebe0,0 15px 28px rgba(34,91,54,.10),inset 0 2px 0 #fff!important;
+  }
+  .app-home .number-learning{
+    background:linear-gradient(135deg,#fffdf4 0%,#fff8e9 48%,#f0fbff 100%)!important;
+    box-shadow:0 7px 0 #eee4cc,0 15px 28px rgba(91,76,34,.09),inset 0 2px 0 #fff!important;
+  }
+  .app-home .abc-learning:before,
+  .app-home .number-learning:before{
+    content:""!important;position:absolute!important;z-index:-1!important;
+    width:190px!important;height:190px!important;right:-65px!important;top:-105px!important;
+    border:2px solid rgba(69,163,105,.10)!important;border-radius:50%!important;
+    box-shadow:0 0 0 18px rgba(69,163,105,.045),0 0 0 38px rgba(69,163,105,.025)!important;
+    pointer-events:none!important;
+  }
+  .app-home .number-learning:before{
+    border-color:rgba(238,164,54,.14)!important;
+    box-shadow:0 0 0 18px rgba(238,164,54,.05),0 0 0 38px rgba(238,164,54,.025)!important;
+  }
+  .app-home .abc-learning-heading,
+  .app-home .number-learning-heading{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    gap:4px!important;margin:0 0 16px!important;
+  }
+  .app-home .abc-learning-kicker,
+  .app-home .number-learning-kicker{
+    color:#38865a!important;font-size:10px!important;font-weight:900!important;
+    letter-spacing:1.6px!important;
+  }
+  .app-home .number-learning-kicker{color:#bd8730!important}
+  .app-home .abc-learning-heading strong,
+  .app-home .number-learning-heading strong{
+    color:#204b32!important;font-size:23px!important;line-height:1.2!important;
+    letter-spacing:-.3px!important;text-shadow:0 2px 0 rgba(255,255,255,.9)!important;
+  }
+  .app-home .abc-marquee,
+  .app-home .number-marquee{
+    position:relative!important;overflow:hidden!important;
+    padding:9px 5px 13px!important;border-radius:17px!important;
+    background:rgba(224,243,229,.48)!important;
+    box-shadow:inset 0 2px 5px rgba(35,90,54,.07)!important;
+  }
+  .app-home .number-marquee{background:rgba(255,239,205,.48)!important}
+  .app-home .abc-marquee-track,
+  .app-home .number-marquee-track{align-items:center!important}
+  .app-home .abc-marquee-group,
+  .app-home .number-marquee-group{
+    align-items:center!important;gap:10px!important;padding:3px 7px!important;
+  }
+  .app-home .abc-marquee-group span,
+  .app-home .number-marquee-group span{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;min-width:43px!important;height:47px!important;padding:0 9px!important;
+    border:1px solid rgba(255,255,255,.95)!important;border-radius:13px!important;
+    background:linear-gradient(145deg,#fff 0%,#e8f7ed 100%)!important;
+    color:#287447!important;font-family:'Baloo 2','Nunito',sans-serif!important;
+    font-size:23px!important;font-weight:900!important;line-height:1!important;
+    text-shadow:0 1px 0 #fff!important;
+    box-shadow:0 4px 0 #cfe5d4,0 7px 12px rgba(39,94,57,.10),inset 0 1px 0 #fff!important;
+    transition:transform .2s ease,box-shadow .2s ease!important;
+  }
+  .app-home .abc-marquee-group span:nth-child(4n+2),
+  .app-home .number-marquee-group span:nth-child(4n+2){
+    background:linear-gradient(145deg,#fff 0%,#e8f4ff 100%)!important;color:#3478a7!important;
+    box-shadow:0 4px 0 #cbdff0,0 7px 12px rgba(48,103,145,.10),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group span:nth-child(4n+3),
+  .app-home .number-marquee-group span:nth-child(4n+3){
+    background:linear-gradient(145deg,#fff 0%,#fff2dc 100%)!important;color:#b87925!important;
+    box-shadow:0 4px 0 #f0dfc1,0 7px 12px rgba(145,102,39,.10),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group span:nth-child(4n),
+  .app-home .number-marquee-group span:nth-child(4n){
+    background:linear-gradient(145deg,#fff 0%,#f5eefe 100%)!important;color:#8261a8!important;
+    box-shadow:0 4px 0 #e1d4ef,0 7px 12px rgba(103,77,137,.10),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group span:hover,
+  .app-home .number-marquee-group span:hover{
+    transform:translateY(-4px) rotate(-3deg) scale(1.06)!important;
+    box-shadow:0 7px 0 #cfe5d4,0 12px 18px rgba(39,94,57,.15)!important;
+  }
+}
+@media(min-width:761px) and (max-width:1050px){
+  .app-home .abc-learning,.app-home .number-learning{padding:18px!important}
+  .app-home .abc-learning-heading strong,.app-home .number-learning-heading strong{font-size:20px!important}
+  .app-home .abc-marquee-group,.app-home .number-marquee-group{gap:8px!important}
+  .app-home .abc-marquee-group span,.app-home .number-marquee-group span{
+    min-width:38px!important;height:42px!important;font-size:20px!important;
+  }
+}
