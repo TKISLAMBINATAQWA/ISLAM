@@ -3807,3 +3807,76 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
   #kontak .social-standalone-card .social-links>a,
   #kontak.contact-section > .contact-grid > *{transition:none!important}
 }
+
+
+/* INDEX FOOTER — match the premium raised footer used on school vision/mission pages */
+body:not(.school-page-body) .footer{
+  position:relative!important;isolation:isolate!important;
+  border-top:1px solid rgba(255,255,255,.75)!important;
+  border-radius:27px 27px 0 0!important;
+  background:
+    radial-gradient(circle at 8% 0,rgba(255,255,255,.15),transparent 25%),
+    radial-gradient(circle at 94% 80%,rgba(180,221,154,.16),transparent 28%),
+    linear-gradient(145deg,#164b32 0%,#1d6842 52%,#12412d 100%)!important;
+  box-shadow:0 -8px 0 rgba(210,231,214,.9),0 -18px 34px rgba(24,70,42,.13),inset 0 3px 0 rgba(255,255,255,.16)!important;
+}
+body:not(.school-page-body) .footer:before{
+  height:5px!important;
+  background:linear-gradient(90deg,#e6bd63,#a9d58b,#e6bd63)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+}
+body:not(.school-page-body) .footer-brand{
+  position:relative!important;align-items:flex-start!important;
+  padding:17px!important;border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:23px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;
+  box-shadow:0 8px 0 rgba(7,42,25,.22),0 15px 25px rgba(5,35,20,.17),inset 0 2px 0 rgba(255,255,255,.22)!important;
+}
+body:not(.school-page-body) .footer-brand>img{
+  border:3px solid rgba(255,255,255,.96)!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#eaf5ec)!important;
+  box-shadow:0 6px 0 rgba(5,41,23,.25),0 10px 17px rgba(0,0,0,.19),inset 0 2px 0 #fff!important;
+}
+body:not(.school-page-body) .footer-brand-copy>b{
+  color:#fff!important;font-weight:900!important;letter-spacing:.45px!important;
+  text-shadow:0 2px 7px rgba(0,0,0,.12)!important;
+}
+body:not(.school-page-body) .footer-brand-copy>small{
+  color:#d6edda!important;font-weight:800!important;
+}
+body:not(.school-page-body) .footer-brand-copy>p{
+  color:rgba(242,255,244,.82)!important;font-weight:600!important;
+}
+body:not(.school-page-body) .footer-nav{
+  border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:19px!important;padding:18px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045))!important;
+  box-shadow:0 6px 0 rgba(6,43,25,.19),0 11px 20px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.13)!important;
+}
+body:not(.school-page-body) .footer-nav>b{
+  color:#f5d98f!important;font-weight:900!important;letter-spacing:.55px!important;
+}
+body:not(.school-page-body) .footer-nav>a{
+  color:rgba(241,255,243,.84)!important;font-weight:750!important;
+}
+body:not(.school-page-body) .footer-nav>a:hover,
+body:not(.school-page-body) .footer-nav>a:focus-visible{
+  color:#fff!important;transform:translateX(4px)!important;
+}
+body:not(.school-page-body) .footer-bottom{
+  border-top:1px solid rgba(255,255,255,.22)!important;
+}
+body:not(.school-page-body) .footer-bottom>*{
+  color:rgba(239,255,241,.72)!important;
+}
+@media(max-width:760px){
+  body:not(.school-page-body) .footer{
+    border-radius:21px 21px 0 0!important;
+    box-shadow:0 -6px 0 rgba(210,231,214,.9),0 -12px 24px rgba(24,70,42,.13),inset 0 2px 0 rgba(255,255,255,.16)!important;
+  }
+  body:not(.school-page-body) .footer-brand{
+    border-radius:18px!important;padding:14px!important;
+    box-shadow:0 6px 0 rgba(7,42,25,.22),0 10px 18px rgba(5,35,20,.15),inset 0 2px 0 rgba(255,255,255,.2)!important;
+  }
+}
