@@ -3652,3 +3652,42 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
     min-width:31px!important;height:35px!important;font-size:17px!important;
   }
 }
+
+
+/* ABC & 123 refinement: smaller titles, larger learning characters on laptop and mobile. */
+@media(min-width:761px){
+  .app-home .abc-learning-heading strong,
+  .app-home .number-learning-heading strong{
+    font-size:18px!important;line-height:1.2!important;
+  }
+  .app-home .abc-marquee-group span,
+  .app-home .number-marquee-group span{
+    min-width:52px!important;height:56px!important;padding:0 10px!important;
+    font-size:28px!important;border-radius:15px!important;
+    box-shadow:0 5px 0 #cfe5d4,0 8px 14px rgba(39,94,57,.11),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group,
+  .app-home .number-marquee-group{gap:11px!important}
+}
+@media(max-width:760px){
+  .app-home .abc-learning-heading strong,
+  .app-home .number-learning-heading strong{
+    font-size:16px!important;line-height:1.2!important;
+  }
+  .app-home .abc-marquee-group span,
+  .app-home .number-marquee-group span{
+    min-width:40px!important;height:44px!important;padding:0 8px!important;
+    font-size:22px!important;border-radius:12px!important;
+    box-shadow:0 4px 0 #cfe5d4,0 6px 10px rgba(39,94,57,.10),inset 0 1px 0 #fff!important;
+  }
+  .app-home .abc-marquee-group,
+  .app-home .number-marquee-group{gap:8px!important}
+}
+@media(max-width:380px){
+  .app-home .abc-learning-heading strong,
+  .app-home .number-learning-heading strong{font-size:15px!important}
+  .app-home .abc-marquee-group span,
+  .app-home .number-marquee-group span{
+    min-width:37px!important;height:41px!important;font-size:20px!important;
+  }
+}
