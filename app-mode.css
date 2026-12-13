@@ -4236,3 +4236,149 @@ body:not(.school-page-body) #mediaSosial .home-section-character{right:10px!impo
  body:not(.school-page-body) .contact-item,
  body:not(.school-page-body) .social-links>a{transition:none!important}
 }
+
+
+/* HOMEPAGE CHARACTER LAYOUT — dedicated visual zones, clear text space, consistent scale. */
+body:not(.school-page-body) .home-character-slot{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+}
+body:not(.school-page-body) .home-character-slot:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  right:clamp(8px,2vw,22px)!important;
+  bottom:8px!important;
+  width:clamp(76px,10vw,112px)!important;
+  aspect-ratio:1!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle,rgba(197,235,205,.72) 0%,rgba(221,242,224,.35) 58%,rgba(255,255,255,0) 74%)!important;
+  pointer-events:none!important;
+}
+body:not(.school-page-body) .home-section-character{
+  position:absolute!important;
+  z-index:2!important;
+  right:14px!important;
+  bottom:0!important;
+  display:block!important;
+  width:clamp(104px,12vw,148px)!important;
+  height:clamp(118px,15vw,166px)!important;
+  max-width:42%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  image-rendering:auto!important;
+  filter:drop-shadow(0 10px 13px rgba(20,73,42,.20))!important;
+  pointer-events:none!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-panel-head{
+  min-height:132px!important;
+  padding-right:132px!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-panel-head>div:first-child{padding-right:0!important}
+body:not(.school-page-body) #announcementPanel .home-section-character{
+  right:16px!important;bottom:0!important;width:108px!important;height:128px!important;max-width:none!important;
+}
+body:not(.school-page-body) .app-quick-head{
+  min-height:112px!important;
+  padding:8px 126px 8px 4px!important;
+  align-items:center!important;
+}
+body:not(.school-page-body) .app-quick-head .home-section-character{
+  right:5px!important;bottom:0!important;width:112px!important;height:126px!important;max-width:none!important;
+}
+body:not(.school-page-body) #tentang>.section-heading{
+  min-height:158px!important;
+  padding:10px 174px 14px 8px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+body:not(.school-page-body) #tentang>.section-heading .home-section-character{
+  right:8px!important;bottom:-2px!important;width:148px!important;height:158px!important;max-width:none!important;
+}
+body:not(.school-page-body) #daftar .enroll-content{
+  min-height:176px!important;
+  padding:12px 176px 12px 0!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+body:not(.school-page-body) #daftar .enroll-content .home-section-character{
+  right:8px!important;bottom:0!important;width:152px!important;height:176px!important;max-width:none!important;
+}
+body:not(.school-page-body) #daftar .enroll-illustration{display:none!important}
+body:not(.school-page-body) #kontak .contact-intro-card{
+  min-height:158px!important;
+  padding:12px 172px 12px 18px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+  right:8px!important;bottom:0!important;width:144px!important;height:158px!important;max-width:none!important;
+}
+body:not(.school-page-body) #mediaSosial{
+  min-height:0!important;
+  padding:20px 20px 132px!important;
+}
+body:not(.school-page-body) #mediaSosial .home-section-character{
+  right:18px!important;top:auto!important;bottom:0!important;transform:none!important;
+  width:116px!important;height:126px!important;max-width:none!important;
+}
+body:not(.school-page-body) .app-greeting-mascot{
+  flex:0 0 76px!important;width:76px!important;height:76px!important;
+  padding:0!important;object-fit:contain!important;
+  border:0!important;background:transparent!important;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.18))!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) .home-character-slot:before{
+    right:2px!important;bottom:5px!important;width:72px!important;
+  }
+  body:not(.school-page-body) .home-section-character{
+    right:2px!important;bottom:0!important;
+    width:clamp(76px,22vw,96px)!important;
+    height:clamp(92px,27vw,116px)!important;
+    max-width:40%!important;
+    filter:drop-shadow(0 7px 9px rgba(20,73,42,.17))!important;
+  }
+  body:not(.school-page-body) #announcementPanel .announcement-panel-head{
+    min-height:112px!important;padding-right:98px!important;
+  }
+  body:not(.school-page-body) #announcementPanel .home-section-character{
+    right:5px!important;width:82px!important;height:104px!important;max-width:none!important;
+  }
+  body:not(.school-page-body) .app-quick-head{
+    min-height:88px!important;padding:5px 94px 5px 3px!important;
+  }
+  body:not(.school-page-body) .app-quick-head .home-section-character{
+    right:0!important;width:86px!important;height:98px!important;
+  }
+  body:not(.school-page-body) #tentang>.section-heading{
+    min-height:126px!important;padding:8px 104px 10px 4px!important;
+  }
+  body:not(.school-page-body) #tentang>.section-heading .home-section-character{
+    right:0!important;width:94px!important;height:116px!important;
+  }
+  body:not(.school-page-body) #daftar .enroll-content{
+    min-height:142px!important;padding:10px 98px 10px 0!important;
+  }
+  body:not(.school-page-body) #daftar .enroll-content .home-section-character{
+    right:0!important;width:92px!important;height:122px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:128px!important;padding:10px 100px 10px 12px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:0!important;width:92px!important;height:118px!important;
+  }
+  body:not(.school-page-body) #mediaSosial{
+    padding:16px 12px 104px!important;
+  }
+  body:not(.school-page-body) #mediaSosial .home-section-character{
+    right:4px!important;bottom:0!important;width:82px!important;height:98px!important;
+  }
+  body:not(.school-page-body) .app-greeting-mascot{
+    flex-basis:58px!important;width:58px!important;height:58px!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #tentang>.section-heading{padding-right:94px!important}
+  body:not(.school-page-body) #tentang>.section-heading .home-section-character{width:84px!important}
+  body:not(.school-page-body) #kontak .contact-intro-card{padding-right:92px!important}
+}
