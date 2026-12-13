@@ -3289,3 +3289,47 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
   }
 }
+
+
+/* LAPTOP: match the greeting card colors and finish used on mobile. */
+@media(min-width:761px){
+  .app-home .app-greeting{
+    position:relative!important;
+    overflow:hidden!important;
+    padding:17px 20px!important;
+    border:1px solid rgba(255,255,255,.13)!important;
+    border-radius:22px!important;
+    background:linear-gradient(128deg,#153f2c 0%,#1d6742 68%,#2d8051 100%)!important;
+    color:#fff!important;
+    box-shadow:0 12px 26px rgba(19,70,43,.19),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  }
+  .app-home .app-greeting:after{
+    content:""!important;
+    position:absolute!important;
+    width:150px!important;height:150px!important;
+    right:-58px!important;top:-75px!important;
+    border:1px solid rgba(255,255,255,.10)!important;
+    border-radius:50%!important;
+    box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025)!important;
+    pointer-events:none!important;
+  }
+  .app-home .app-greeting-copy,
+  .app-home .app-greeting-mascot{position:relative!important;z-index:1!important}
+  .app-home .app-greeting-salam{color:#f1d78f!important}
+  .app-home .app-greeting-copy>strong{color:#fff!important}
+  .app-home .app-greeting-copy .app-greeting-date{
+    color:rgba(255,255,255,.88)!important;
+    border-color:rgba(255,255,255,.14)!important;
+    background:rgba(255,255,255,.08)!important;
+  }
+  .app-home .app-greeting-clock{
+    border-color:rgba(255,255,255,.16)!important;
+    background:rgba(255,255,255,.10)!important;
+  }
+  .app-home .app-greeting-clock strong{color:#fff!important}
+  .app-home .app-greeting-clock>span{color:#bce8c8!important}
+  .app-home .app-greeting-mascot{
+    border:1px solid rgba(255,255,255,.13)!important;
+    background:rgba(255,255,255,.11)!important;
+  }
+}
