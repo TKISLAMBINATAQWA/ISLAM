@@ -120,8 +120,23 @@
       // Satu section konten langsung di dalam main: hindari wrapper .school-app-hub
       // yang sebelumnya hanya membungkus satu elemen dan tidak menambah fungsi.
       main.replaceChildren(content);
-      // Struktur Organisasi sudah memiliki judul utama sendiri; hindari banner/label tambahan di atasnya.
-      if (section !== 'struktur') addVisualIntro();
+      if (section === 'struktur') {
+        const heading = content.querySelector('.organization-category-heading');
+        const detail = visualDetails.struktur;
+        if (heading && detail) {
+          const image = document.createElement('img');
+          image.className = 'organization-teacher-visual';
+          image.src = detail[0];
+          image.alt = 'Ilustrasi Bu Guru Fatmawati';
+          image.width = 180;
+          image.height = 190;
+          image.loading = 'eager';
+          image.decoding = 'async';
+          heading.append(image);
+        }
+      } else {
+        addVisualIntro();
+      }
 
       if (section === 'struktur' || section === 'kegiatan' || section === 'galeri') {
         await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
