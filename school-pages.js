@@ -43,7 +43,7 @@
     visi: ['maskot-visi.svg', 'Menumbuhkan anak yang cerdas, peduli, dan berkarakter islami.'],
     misi: ['maskot-misi.svg', 'Belajar melalui kebiasaan baik, kepedulian, dan kebersamaan.'],
     tujuan: ['maskot-tujuan.svg', 'Mendampingi setiap anak tumbuh sehat, ceria, dan percaya diri.'],
-    struktur: ['maskot-anak-tk.svg', 'Berkenalan dengan keluarga besar pendidik dan pengelola sekolah.'],
+    struktur: ['school-teacher-fatmawati.svg', 'Mengenal guru dan keluarga besar TK Islam Bina Taqwa.'],
     kegiatan: ['maskot-kegiatan.svg', 'Setiap kegiatan menjadi pengalaman belajar yang menyenangkan.'],
     galeri: ['maskot-galeri.svg', 'Dokumentasi foto asli menyimpan cerita setiap momen.'],
     program: ['maskot-kreatif.svg', 'Belajar, bereksplorasi, dan mengembangkan kreativitas sejak dini.']
