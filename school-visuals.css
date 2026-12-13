@@ -1658,3 +1658,125 @@
  .school-page-main .school-visual-image{animation:none!important}
  .school-page-main *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* SCHOOL PAGE HEADINGS — one consistent, centered title system on every menu page. */
+.school-page-main .section-heading,
+.school-page-main .school-info-heading,
+.school-page-main .organization-category-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  width:100%!important;
+  max-width:860px!important;
+  margin:0 auto 25px!important;
+  padding:0 12px 19px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  border-bottom:1px solid #e2eee4!important;
+}
+.school-page-main .section-heading .section-kicker,
+.school-page-main .school-info-heading .section-kicker{
+  align-self:center!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+.school-page-main .section-heading h2,
+.school-page-main .school-info-heading h2,
+.school-page-main .organization-category-heading h2{
+  display:block!important;
+  width:100%!important;
+  max-width:780px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  color:#205638!important;
+  font-family:'Baloo 2','Nunito',sans-serif!important;
+  font-size:clamp(27px,3.2vw,36px)!important;
+  font-weight:900!important;
+  line-height:1.2!important;
+  letter-spacing:-.025em!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.school-page-main .section-heading h2 span,
+.school-page-main .school-info-heading h2 span,
+.school-page-main .organization-category-heading h2 span{
+  color:#3f9460!important;
+}
+.school-page-main .section-heading>p,
+.school-page-main .school-info-heading>p{
+  width:100%!important;
+  max-width:680px!important;
+  margin:0 auto!important;
+  color:#687d6d!important;
+  font-size:14px!important;
+  font-weight:650!important;
+  line-height:1.7!important;
+  text-align:center!important;
+  text-wrap:pretty!important;
+}
+.school-page-main .direction-block{
+  text-align:center!important;
+}
+.school-page-main .direction-block .direction-label{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  width:100%!important;
+  text-align:center!important;
+}
+.school-page-main .direction-block h3{
+  max-width:760px!important;
+  margin:14px auto 4px!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+}
+@media(max-width:760px){
+  .school-page-main .section-heading,
+  .school-page-main .school-info-heading,
+  .school-page-main .organization-category-heading{
+    align-items:center!important;
+    gap:7px!important;
+    max-width:100%!important;
+    margin:0 auto 17px!important;
+    padding:0 5px 14px!important;
+    text-align:center!important;
+  }
+  .school-page-main .section-heading h2,
+  .school-page-main .school-info-heading h2,
+  .school-page-main .organization-category-heading h2{
+    max-width:100%!important;
+    font-size:clamp(23px,6vw,29px)!important;
+    line-height:1.22!important;
+    letter-spacing:-.02em!important;
+    text-align:center!important;
+  }
+  .school-page-main .section-heading>p,
+  .school-page-main .school-info-heading>p{
+    max-width:520px!important;
+    font-size:12px!important;
+    line-height:1.65!important;
+    text-align:center!important;
+  }
+  .school-page-main .direction-block .direction-label{justify-content:center!important}
+  .school-page-main .direction-block h3{
+    margin:11px auto 3px!important;
+    font-size:16px!important;
+    line-height:1.55!important;
+    text-align:center!important;
+  }
+}
+@media(max-width:380px){
+  .school-page-main .section-heading h2,
+  .school-page-main .school-info-heading h2,
+  .school-page-main .organization-category-heading h2{
+    font-size:22px!important;
+    line-height:1.23!important;
+  }
+  .school-page-main .section-heading>p,
+  .school-page-main .school-info-heading>p{font-size:11px!important}
+}
