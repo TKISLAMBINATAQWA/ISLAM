@@ -1780,3 +1780,36 @@
   .school-page-main .section-heading>p,
   .school-page-main .school-info-heading>p{font-size:11px!important}
 }
+
+
+/* Give the centered title divider its own breathing room; avoid an underline touching text. */
+.school-page-main .section-heading,
+.school-page-main .school-info-heading,
+.school-page-main .organization-category-heading{
+  border-bottom:0!important;
+  padding-bottom:12px!important;
+}
+.school-page-main .section-heading:after,
+.school-page-main .school-info-heading:after,
+.school-page-main .organization-category-heading:after{
+  content:""!important;
+  display:block!important;
+  flex:0 0 3px!important;
+  width:54px!important;
+  height:3px!important;
+  margin:8px auto 0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,#8fc99a 0%,#39875a 50%,#8fc99a 100%)!important;
+  box-shadow:0 2px 5px rgba(48,120,72,.14)!important;
+}
+@media(max-width:760px){
+  .school-page-main .section-heading,
+  .school-page-main .school-info-heading,
+  .school-page-main .organization-category-heading{padding-bottom:9px!important}
+  .school-page-main .section-heading:after,
+  .school-page-main .school-info-heading:after,
+  .school-page-main .organization-category-heading:after{
+    width:44px!important;height:3px!important;margin-top:7px!important
+  }
+}
