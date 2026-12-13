@@ -237,3 +237,147 @@
 @media(prefers-reduced-motion:reduce){
  .school-page-main *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* PROFIL SEKOLAH — enhanced soft 3D cards for Visi, Misi and Tujuan (desktop + mobile). */
+.school-page-main #profilSekolah{
+  padding:clamp(20px,3vw,34px)!important;
+  border:1px solid #cfe4d3!important;
+  border-radius:28px!important;
+  background:
+    radial-gradient(circle at 100% 0,rgba(255,224,177,.28),transparent 30%),
+    linear-gradient(145deg,#fff 0%,#f3fbf4 58%,#edf7f0 100%)!important;
+  box-shadow:0 8px 0 #dcebdd,0 18px 36px rgba(29,76,46,.10),inset 0 2px 0 #fff!important;
+}
+.school-page-main #profilSekolah>.school-info-heading{
+  margin:0 0 22px!important;
+  padding:0 2px 16px!important;
+  border-bottom:1px solid rgba(77,139,91,.15)!important;
+}
+.school-page-main #profilSekolah>.school-info-heading h2{
+  color:#20583a!important;
+  font-size:clamp(25px,3vw,34px)!important;
+  letter-spacing:-.6px!important;
+  text-shadow:0 2px 0 #fff,0 4px 10px rgba(34,93,55,.08)!important;
+}
+.school-page-main #profilSekolah>.school-info-heading p{
+  max-width:620px!important;color:#597363!important;
+  font-weight:700!important;line-height:1.65!important;
+}
+.school-page-main #profilSekolah .school-info-list{
+  display:grid!important;grid-template-columns:1fr!important;
+  gap:15px!important;
+}
+.school-page-main #profilSekolah .school-info-disclosure{
+  border:1px solid #d2e7d6!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,#fff 0%,#f5fbf6 100%)!important;
+  box-shadow:0 6px 0 #dcebdd,0 11px 20px rgba(31,83,48,.075),inset 0 2px 0 #fff!important;
+}
+.school-page-main #profilSekolah .school-info-disclosure:nth-child(2){
+  border-color:#d6e4f0!important;
+  background:linear-gradient(145deg,#fff 0%,#f4f9ff 100%)!important;
+  box-shadow:0 6px 0 #e0eaf4,0 11px 20px rgba(48,91,130,.07),inset 0 2px 0 #fff!important;
+}
+.school-page-main #profilSekolah .school-info-disclosure:nth-child(3){
+  border-color:#efe2c9!important;
+  background:linear-gradient(145deg,#fff 0%,#fffaf0 100%)!important;
+  box-shadow:0 6px 0 #f0e7d5,0 11px 20px rgba(126,93,39,.07),inset 0 2px 0 #fff!important;
+}
+.school-page-main #profilSekolah .org-disclosure-toggle{
+  min-height:88px!important;padding:15px 18px!important;
+  gap:14px!important;
+}
+.school-page-main #profilSekolah .org-toggle-icon{
+  width:48px!important;height:48px!important;flex:0 0 48px!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#fff,#e7f5e9)!important;
+  color:#348052!important;
+  box-shadow:0 5px 0 #d4e8d8,0 8px 13px rgba(35,91,52,.10),inset 0 2px 0 #fff!important;
+}
+.school-page-main #profilSekolah .school-info-disclosure:nth-child(2) .org-toggle-icon{
+  background:linear-gradient(145deg,#fff,#eaf3ff)!important;color:#477dab!important;
+  box-shadow:0 5px 0 #d8e6f5,0 8px 13px rgba(49,95,137,.09),inset 0 2px 0 #fff!important;
+}
+.school-page-main #profilSekolah .school-info-disclosure:nth-child(3) .org-toggle-icon{
+  background:linear-gradient(145deg,#fff,#fff1d9)!important;color:#b47c2d!important;
+  box-shadow:0 5px 0 #f0e1c4,0 8px 13px rgba(130,94,38,.09),inset 0 2px 0 #fff!important;
+}
+.school-page-main #profilSekolah .org-toggle-copy strong{
+  color:#285b3c!important;font-size:16px!important;font-weight:900!important;
+  letter-spacing:.45px!important;
+}
+.school-page-main #profilSekolah .org-toggle-copy small{
+  margin-top:4px!important;color:#708477!important;font-weight:700!important;
+  line-height:1.4!important;
+}
+.school-page-main #profilSekolah .org-toggle-arrow{
+  width:34px!important;height:34px!important;border-radius:12px!important;
+  background:#edf7ef!important;box-shadow:0 3px 0 #dcebdd!important;
+}
+.school-page-main #profilSekolah .org-disclosure-panel{
+  padding:0 15px 16px!important;background:transparent!important;
+}
+.school-page-main #profilSekolah .direction-block{
+  padding:19px!important;border-radius:17px!important;
+  border:1px solid #dcebe0!important;
+  background:linear-gradient(145deg,#fff,#f5fbf6)!important;
+  box-shadow:inset 0 2px 0 #fff,0 4px 0 #e3eee5,0 8px 16px rgba(30,79,47,.06)!important;
+}
+.school-page-main #profilSekolah .direction-label{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  color:#43815a!important;font-weight:900!important;letter-spacing:.65px!important;
+}
+.school-page-main #profilSekolah .direction-icon{
+  width:38px!important;height:38px!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#fff,#e8f5eb)!important;
+  box-shadow:0 4px 0 #d8e9dc,0 7px 12px rgba(36,89,52,.09)!important;
+}
+.school-page-main #profilSekolah .direction-block h3{
+  margin:13px 0 2px!important;color:#28583b!important;
+  font-size:clamp(17px,2vw,21px)!important;line-height:1.55!important;
+}
+.school-page-main #profilSekolah .direction-block p{
+  color:#526b5b!important;font-weight:650!important;line-height:1.7!important;
+}
+.school-page-main #profilSekolah .letter-list{
+  display:grid!important;gap:9px!important;margin-top:13px!important;
+}
+.school-page-main #profilSekolah .letter-list li{
+  padding:12px 14px 12px 16px!important;border-radius:13px!important;
+  border:1px solid #e0ece2!important;
+  background:linear-gradient(145deg,#fff,#f6fbf7)!important;
+  box-shadow:0 3px 0 #e6efe7,0 5px 10px rgba(32,82,48,.045)!important;
+  color:#3e5e49!important;font-weight:700!important;line-height:1.55!important;
+}
+@media(max-width:700px){
+  .school-page-main #profilSekolah{
+    width:calc(100% - 24px)!important;margin:10px auto 18px!important;
+    padding:17px 13px 18px!important;border-radius:22px!important;
+    box-shadow:0 6px 0 #dcebdd,0 11px 22px rgba(29,76,46,.08),inset 0 2px 0 #fff!important;
+  }
+  .school-page-main #profilSekolah>.school-info-heading{margin-bottom:15px!important;padding-bottom:12px!important}
+  .school-page-main #profilSekolah>.school-info-heading h2{font-size:24px!important}
+  .school-page-main #profilSekolah>.school-info-heading p{font-size:13px!important;line-height:1.55!important}
+  .school-page-main #profilSekolah .school-info-list{gap:12px!important}
+  .school-page-main #profilSekolah .school-info-disclosure{border-radius:17px!important}
+  .school-page-main #profilSekolah .org-disclosure-toggle{
+    min-height:72px!important;padding:11px 12px!important;gap:10px!important;
+  }
+  .school-page-main #profilSekolah .org-toggle-icon{
+    width:41px!important;height:41px!important;flex-basis:41px!important;border-radius:13px!important;
+  }
+  .school-page-main #profilSekolah .org-toggle-copy strong{font-size:14px!important}
+  .school-page-main #profilSekolah .org-toggle-copy small{font-size:11px!important}
+  .school-page-main #profilSekolah .org-toggle-arrow{width:29px!important;height:29px!important}
+  .school-page-main #profilSekolah .org-disclosure-panel{padding:0 10px 12px!important}
+  .school-page-main #profilSekolah .direction-block{padding:14px!important;border-radius:14px!important}
+  .school-page-main #profilSekolah .direction-block h3{font-size:16px!important;line-height:1.5!important}
+  .school-page-main #profilSekolah .letter-list{gap:8px!important}
+  .school-page-main #profilSekolah .letter-list li{padding:10px 11px!important;font-size:13px!important}
+}
+@media(max-width:360px){
+  .school-page-main #profilSekolah{padding:14px 10px!important}
+  .school-page-main #profilSekolah .org-disclosure-toggle{padding:10px!important;gap:8px!important}
+  .school-page-main #profilSekolah .org-toggle-copy small{font-size:10px!important}
+}
