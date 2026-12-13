@@ -2410,3 +2410,159 @@ img,svg,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  .site-header,.menu-toggle,.nav-links,.footer{transition:none!important}
 }
+
+
+
+/* HOMEPAGE WELCOME TYPOGRAPHY — centered editorial hierarchy */
+#tentang.welcome{
+  padding:clamp(22px,4vw,38px)!important;
+  border-radius:28px!important;
+  background:linear-gradient(145deg,#edf7ef 0%,#dceee2 100%)!important;
+}
+#tentang.welcome>.section-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:860px!important;
+  margin:0 auto clamp(20px,3vw,30px)!important;
+  padding:clamp(22px,4vw,36px) clamp(17px,4vw,42px)!important;
+  border:1px solid rgba(208,228,214,.95)!important;
+  border-radius:24px!important;
+  background:linear-gradient(150deg,#ffffff 0%,#f8fcf9 100%)!important;
+  box-shadow:0 6px 0 #e1ece4,0 13px 25px rgba(27,76,46,.07),inset 0 1px 0 #fff!important;
+  text-align:center!important;
+}
+#tentang.welcome>.section-heading .section-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  margin:0 auto 17px!important;
+  padding:9px 16px!important;
+  border:1px solid #dcebe0!important;
+  border-radius:999px!important;
+  background:linear-gradient(145deg,#f1f8f2,#e4f2e7)!important;
+  color:#326b48!important;
+  font:800 12px/1.35 'Nunito',sans-serif!important;
+  letter-spacing:1.15px!important;
+  text-align:center!important;
+}
+#tentang.welcome>.section-heading h2{
+  display:block!important;
+  width:100%!important;
+  max-width:650px!important;
+  margin:0 auto 14px!important;
+  padding:0!important;
+  color:#194a32!important;
+  font-family:'Baloo 2','Nunito',sans-serif!important;
+  font-size:clamp(29px,5vw,43px)!important;
+  font-weight:900!important;
+  line-height:1.16!important;
+  letter-spacing:-.65px!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+}
+#tentang.welcome>.section-heading h2 span{
+  display:inline!important;
+  color:#2d8954!important;
+}
+#tentang.welcome>.section-heading h2:before,
+#tentang.welcome>.section-heading h2:after{
+  display:none!important;
+  content:none!important;
+}
+#tentang.welcome>.section-heading p{
+  display:block!important;
+  width:100%!important;
+  max-width:520px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  color:#5c7164!important;
+  font-family:'Nunito',sans-serif!important;
+  font-size:clamp(14px,1.8vw,16px)!important;
+  font-weight:600!important;
+  line-height:1.8!important;
+  letter-spacing:.02px!important;
+  text-align:center!important;
+  text-wrap:pretty!important;
+}
+#tentang.welcome .value-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:clamp(12px,1.8vw,20px)!important;
+}
+#tentang.welcome .value-card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  height:100%!important;
+  padding:clamp(13px,2vw,20px)!important;
+  border:1px solid #dcebe0!important;
+  border-radius:22px!important;
+  background:linear-gradient(150deg,#fff 0%,#f5faf6 100%)!important;
+  box-shadow:0 6px 0 #e0ebe2,0 13px 23px rgba(27,76,46,.075),inset 0 1px 0 #fff!important;
+}
+#tentang.welcome .value-video-frame{
+  width:100%!important;
+  aspect-ratio:16/9!important;
+  margin:0 0 15px!important;
+  border-radius:17px!important;
+  box-shadow:0 4px 0 #e1ece3,0 8px 16px rgba(27,76,46,.10)!important;
+}
+#tentang.welcome .value-card h3{
+  margin:0 0 7px!important;
+  color:#24583a!important;
+  font:900 clamp(15px,1.8vw,18px)/1.3 'Nunito',sans-serif!important;
+  letter-spacing:-.15px!important;
+  text-align:left!important;
+  text-wrap:balance!important;
+}
+#tentang.welcome .value-card p{
+  margin:0!important;
+  padding:0 0 2px!important;
+  color:#63766a!important;
+  font:600 13px/1.7 'Nunito',sans-serif!important;
+  text-align:left!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:700px){
+ #tentang.welcome{
+   width:calc(100% - 28px)!important;
+   margin:18px auto!important;
+   padding:15px 12px 17px!important;
+   border-radius:22px!important;
+ }
+ #tentang.welcome>.section-heading{
+   margin:0 auto 17px!important;
+   padding:23px 15px 21px!important;
+   border-radius:18px!important;
+ }
+ #tentang.welcome>.section-heading .section-kicker{
+   margin-bottom:13px!important;padding:8px 13px!important;
+   font-size:10px!important;letter-spacing:.9px!important;
+ }
+ #tentang.welcome>.section-heading h2{
+   max-width:420px!important;
+   margin-bottom:11px!important;
+   font-size:clamp(26px,7.2vw,34px)!important;
+   line-height:1.17!important;letter-spacing:-.4px!important;
+ }
+ #tentang.welcome>.section-heading p{
+   max-width:430px!important;
+   font-size:14px!important;line-height:1.75!important;
+   text-align:center!important;
+ }
+ #tentang.welcome .value-grid{grid-template-columns:1fr!important;gap:14px!important}
+ #tentang.welcome .value-card{padding:14px!important;border-radius:19px!important}
+ #tentang.welcome .value-video-frame{margin-bottom:13px!important;border-radius:15px!important}
+ #tentang.welcome .value-card h3{font-size:17px!important}
+ #tentang.welcome .value-card p{font-size:12px!important;line-height:1.7!important}
+}
+@media(min-width:701px) and (max-width:980px){
+ #tentang.welcome .value-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
