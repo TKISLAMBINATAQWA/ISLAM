@@ -1965,3 +1965,122 @@ img,svg,video{max-width:100%}
   .school-page-main>section.organization-section .org-team-grid{gap:8px!important}
   .school-page-main>section.organization-section .org-person-card{padding:9px 5px 10px!important}
 }
+
+
+/* Menu Sekolah — elevated soft-3D app tiles */
+.app-home #menuSekolah.app-quick-grid{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:15px 11px!important;
+  padding:19px 14px!important;
+  border:1px solid #dcebe0!important;
+  border-radius:25px!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(226,245,230,.9),transparent 42%),
+    linear-gradient(145deg,#ffffff 0%,#f6faf6 100%)!important;
+  box-shadow:0 12px 28px rgba(27,76,46,.075),inset 0 1px 0 #fff!important;
+}
+.app-home #menuSekolah .app-quick-tile{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-width:0!important;
+  min-height:105px!important;
+  padding:12px 5px 11px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(216,232,220,.95)!important;
+  border-radius:19px!important;
+  background:linear-gradient(155deg,#fff 0%,#f8fcf8 76%,#f0f7f1 100%)!important;
+  color:#28543a!important;
+  box-shadow:0 5px 0 #dceade,0 8px 15px rgba(31,83,50,.09),inset 0 1px 0 rgba(255,255,255,.98)!important;
+  text-decoration:none!important;
+  transform:translateY(0)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.app-home #menuSekolah .app-quick-tile::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  width:82px!important;height:82px!important;
+  top:-43px!important;right:-28px!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.75)!important;
+  box-shadow:0 0 0 12px rgba(255,255,255,.22)!important;
+}
+.app-home #menuSekolah .app-quick-tile::after{
+  content:""!important;
+  position:absolute!important;
+  left:13px!important;right:13px!important;bottom:0!important;
+  height:3px!important;border-radius:4px 4px 0 0!important;
+  background:linear-gradient(90deg,transparent,rgba(74,145,91,.22),transparent)!important;
+}
+.app-home #menuSekolah .app-quick-icon{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  width:58px!important;height:58px!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:19px!important;
+  box-shadow:0 5px 0 rgba(37,102,58,.12),0 8px 14px rgba(37,91,54,.13),inset 0 2px 3px rgba(255,255,255,.85)!important;
+  transform:translateY(-1px)!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.app-home #menuSekolah .app-quick-icon svg{
+  width:29px!important;height:29px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.85!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.65));
+}
+.app-home #menuSekolah .tone-green .app-quick-icon{
+  background:linear-gradient(145deg,#dff5e5 0%,#bce6c8 100%)!important;color:#267348!important;
+}
+.app-home #menuSekolah .tone-sky .app-quick-icon{
+  background:linear-gradient(145deg,#e1f3fc 0%,#b9def0 100%)!important;color:#286b91!important;
+}
+.app-home #menuSekolah .tone-gold .app-quick-icon{
+  background:linear-gradient(145deg,#fff4d8 0%,#f6d98d 100%)!important;color:#936313!important;
+}
+.app-home #menuSekolah .app-quick-tile>span:last-child{
+  position:relative!important;z-index:1!important;
+  display:block!important;max-width:100%!important;
+  color:#315740!important;
+  font:900 12px/1.2 'Nunito',sans-serif!important;
+  letter-spacing:.05px!important;
+  text-align:center!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .app-home #menuSekolah .app-quick-tile:hover{
+    z-index:2!important;
+    transform:translateY(-4px)!important;
+    border-color:#b9d9c1!important;
+    box-shadow:0 8px 0 #d5e8d9,0 15px 22px rgba(31,83,50,.14),inset 0 1px 0 #fff!important;
+  }
+  .app-home #menuSekolah .app-quick-tile:hover .app-quick-icon{
+    transform:translateY(-2px) scale(1.045)!important;
+    box-shadow:0 7px 0 rgba(37,102,58,.12),0 11px 17px rgba(37,91,54,.16),inset 0 2px 3px rgba(255,255,255,.9)!important;
+  }
+}
+.app-home #menuSekolah .app-quick-tile:active{
+  transform:translateY(3px) scale(.985)!important;
+  box-shadow:0 2px 0 #dceade,0 3px 8px rgba(31,83,50,.08)!important;
+}
+.app-home #menuSekolah .app-quick-tile:active .app-quick-icon{transform:translateY(1px) scale(.97)!important}
+.app-home #menuSekolah .app-quick-tile:focus-visible{
+  outline:3px solid #75b98a!important;outline-offset:3px!important;
+}
+@media(max-width:380px){
+  .app-home #menuSekolah.app-quick-grid{gap:11px 8px!important;padding:14px 10px!important;border-radius:21px!important}
+  .app-home #menuSekolah .app-quick-tile{min-height:94px!important;padding:10px 3px!important;border-radius:16px!important;gap:7px!important}
+  .app-home #menuSekolah .app-quick-icon{width:51px!important;height:51px!important;border-radius:16px!important}
+  .app-home #menuSekolah .app-quick-icon svg{width:26px!important;height:26px!important}
+  .app-home #menuSekolah .app-quick-tile>span:last-child{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app-home #menuSekolah .app-quick-tile,.app-home #menuSekolah .app-quick-icon{transition:none!important;animation:none!important}
+}
