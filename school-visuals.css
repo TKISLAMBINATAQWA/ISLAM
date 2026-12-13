@@ -1844,3 +1844,34 @@
     width:42px!important;
   }
 }
+
+
+/* Separate the paired green title ornaments from the heading itself. */
+.school-page-main .section-heading h1:before,
+.school-page-main .section-heading h1:after,
+.school-page-main .section-heading h2:before,
+.school-page-main .section-heading h2:after,
+.school-page-main .school-info-heading h1:before,
+.school-page-main .school-info-heading h1:after,
+.school-page-main .school-info-heading h2:before,
+.school-page-main .school-info-heading h2:after,
+.school-page-main .organization-category-heading h1:before,
+.school-page-main .organization-category-heading h1:after,
+.school-page-main .organization-category-heading h2:before,
+.school-page-main .organization-category-heading h2:after{
+  transform:translateY(25px)!important;
+}
+.school-page-main .section-heading,
+.school-page-main .school-info-heading,
+.school-page-main .organization-category-heading{
+  padding-bottom:38px!important;
+  margin-bottom:34px!important;
+}
+@media(max-width:760px){
+  .school-page-main .section-heading,
+  .school-page-main .school-info-heading,
+  .school-page-main .organization-category-heading{
+    padding-bottom:30px!important;
+    margin-bottom:25px!important;
+  }
+}
