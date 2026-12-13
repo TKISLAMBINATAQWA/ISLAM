@@ -381,3 +381,310 @@
   .school-page-main #profilSekolah .org-disclosure-toggle{padding:10px!important;gap:8px!important}
   .school-page-main #profilSekolah .org-toggle-copy small{font-size:10px!important}
 }
+
+
+/* PREMIUM SCHOOL EXPERIENCE — consistent luxury-soft 3D from Profil through footer. */
+.school-page-main{
+  width:min(100% - 34px,1120px)!important;
+  margin:0 auto!important;
+  padding:8px 0 34px!important;
+  display:grid!important;
+  gap:24px!important;
+}
+.school-page-main>section{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:clamp(22px,3vw,34px)!important;
+  border:1px solid rgba(202,225,207,.95)!important;
+  border-radius:28px!important;
+  background:linear-gradient(150deg,#fff 0%,#f8fcf8 58%,#f0f8f1 100%)!important;
+  box-shadow:0 8px 0 #e0ede2,0 18px 34px rgba(30,77,46,.085),inset 0 2px 0 rgba(255,255,255,.98)!important;
+  overflow:hidden!important;
+}
+.school-page-main>section:nth-of-type(even){
+  background:linear-gradient(150deg,#fff 0%,#fbfcf8 58%,#f6f7ed 100%)!important;
+  border-color:#e4e6d5!important;
+  box-shadow:0 8px 0 #e9eadc,0 18px 34px rgba(83,83,48,.065),inset 0 2px 0 #fff!important;
+}
+.school-page-main .section-heading{
+  position:relative!important;
+  display:grid!important;justify-items:center!important;text-align:center!important;
+  gap:9px!important;
+  max-width:790px!important;margin:0 auto 23px!important;padding:0 0 18px!important;
+}
+.school-page-main .section-heading:after{
+  content:"";display:block;width:58px;height:4px;margin-top:3px;
+  border-radius:10px;background:linear-gradient(90deg,#e7bd62,#72b783);
+  box-shadow:0 2px 0 rgba(74,128,78,.12);
+}
+.school-page-main .section-heading .section-kicker{
+  padding:7px 13px!important;border-radius:999px!important;
+  border:1px solid #d6e8d9!important;
+  background:linear-gradient(145deg,#fff,#edf7ef)!important;
+  box-shadow:0 4px 0 #e3eee4,0 7px 13px rgba(36,87,51,.07)!important;
+  color:#43815a!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:1.05px!important;
+}
+.school-page-main .section-heading h2{
+  margin:0!important;color:#24563a!important;
+  font-size:clamp(25px,3.2vw,35px)!important;
+  line-height:1.2!important;letter-spacing:-.7px!important;
+  text-wrap:balance!important;
+  text-shadow:0 2px 0 #fff,0 5px 13px rgba(39,87,52,.08)!important;
+}
+.school-page-main .section-heading>p{
+  max-width:640px!important;margin:0!important;color:#6b806f!important;
+  font-size:14px!important;font-weight:700!important;line-height:1.7!important;
+}
+.school-page-main .category-motif{
+  filter:drop-shadow(0 8px 9px rgba(37,87,49,.12))!important;
+}
+.school-page-main .org-disclosure,
+.school-page-main .moments-disclosure{
+  border-radius:22px!important;
+  border:1px solid #d7e8da!important;
+  background:linear-gradient(145deg,#fff,#f6fbf6)!important;
+  box-shadow:0 6px 0 #dfecdf,0 12px 23px rgba(32,81,48,.075),inset 0 2px 0 #fff!important;
+}
+.school-page-main .org-disclosure-toggle{
+  min-height:86px!important;padding:16px 19px!important;
+  gap:15px!important;
+}
+.school-page-main .org-toggle-icon{
+  width:49px!important;height:49px!important;flex:0 0 49px!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#fff,#eaf5ec)!important;
+  box-shadow:0 5px 0 #dceade,0 9px 15px rgba(35,87,50,.10),inset 0 2px 0 #fff!important;
+}
+.school-page-main .org-toggle-copy strong{
+  color:#285a3c!important;font-size:16px!important;font-weight:900!important;
+  letter-spacing:.1px!important;
+}
+.school-page-main .org-toggle-copy small{
+  color:#778a7b!important;font-size:12px!important;font-weight:700!important;
+  line-height:1.5!important;
+}
+.school-page-main .org-toggle-arrow{
+  width:35px!important;height:35px!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#fff,#eaf4eb)!important;
+  box-shadow:0 4px 0 #dceade,0 6px 10px rgba(35,87,50,.07)!important;
+}
+.school-page-main .org-disclosure[open]{
+  border-color:#b9d9c0!important;
+  box-shadow:0 4px 0 #d8e9da,0 15px 26px rgba(31,83,48,.09),inset 0 2px 0 #fff!important;
+}
+.school-page-main .org-disclosure-panel{
+  padding:0 18px 18px!important;
+  background:linear-gradient(180deg,rgba(244,250,245,.75),rgba(255,255,255,.92))!important;
+}
+.school-page-main .daily-copy,
+.school-page-main .story-disclosure-description,
+.school-page-main .gallery-tip{
+  color:#687d6d!important;font-weight:700!important;line-height:1.7!important;
+}
+.school-page-main .program-feature-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+}
+.school-page-main .program-feature-card{
+  min-width:0!important;overflow:hidden!important;
+  border:1px solid #dce9de!important;border-radius:20px!important;
+  background:linear-gradient(150deg,#fff,#f5faf5)!important;
+  box-shadow:0 6px 0 #e1ece2,0 12px 22px rgba(30,78,46,.075),inset 0 2px 0 #fff!important;
+}
+.school-page-main .program-feature-photo{
+  display:block!important;width:100%!important;max-width:none!important;
+  height:clamp(150px,20vw,220px)!important;object-fit:cover!important;
+  border-radius:15px!important;
+  box-shadow:0 4px 0 rgba(41,99,57,.10)!important;
+}
+.school-page-main .program-feature-copy{padding:15px 16px 17px!important}
+.school-page-main .program-feature-kicker{
+  display:inline-flex!important;padding:5px 9px!important;border-radius:999px!important;
+  background:#edf6ee!important;color:#548160!important;
+  font-size:9px!important;font-weight:900!important;letter-spacing:.8px!important;
+}
+.school-page-main .program-feature-copy h3{
+  margin:9px 0 6px!important;color:#28583b!important;
+  font-size:18px!important;font-weight:900!important;line-height:1.3!important;
+}
+.school-page-main .program-feature-copy p{
+  margin:0!important;color:#718174!important;font-size:12px!important;
+  font-weight:650!important;line-height:1.7!important;
+}
+.school-page-main .gallery-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+}
+.school-page-main .gallery-card{
+  min-width:0!important;overflow:hidden!important;
+  border:1px solid #dce9de!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#fff,#f5faf5)!important;
+  box-shadow:0 5px 0 #e1ece2,0 10px 18px rgba(30,78,46,.07),inset 0 2px 0 #fff!important;
+}
+.school-page-main .photo-room{
+  border:1px solid #e0eade!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#fff,#f3f8f2)!important;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #e3ece1,0 10px 20px rgba(32,78,46,.06)!important;
+}
+.school-page-main .school-page-error{
+  width:100%!important;box-sizing:border-box!important;padding:28px!important;
+  color:#496b53!important;text-align:center!important;
+}
+.school-page-return{
+  width:min(100% - 34px,1120px)!important;margin:10px auto 8px!important;
+}
+.school-page-return .school-page-back{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  min-height:42px!important;padding:9px 15px!important;
+  border-radius:14px!important;border:1px solid #d8e9dc!important;
+  background:linear-gradient(145deg,#fff,#f0f8f1)!important;
+  color:#34744a!important;font-weight:900!important;
+  box-shadow:0 4px 0 #dfebe1,0 8px 15px rgba(29,76,46,.07),inset 0 1px 0 #fff!important;
+}
+
+/* A refined footer with a raised surface, clear columns and a polished base. */
+.school-page-body .footer{
+  position:relative!important;isolation:isolate!important;
+  margin-top:10px!important;padding:60px max(22px,calc((100% - 1120px)/2)) 20px!important;
+  border-top:1px solid rgba(255,255,255,.34)!important;
+  background:
+    radial-gradient(circle at 8% 0,rgba(255,255,255,.15),transparent 25%),
+    radial-gradient(circle at 94% 80%,rgba(180,221,154,.16),transparent 28%),
+    linear-gradient(135deg,#174b32 0%,#236a43 48%,#174b35 100%)!important;
+  box-shadow:0 -8px 0 rgba(218,235,219,.75),0 -18px 35px rgba(28,75,43,.08),inset 0 2px 0 rgba(255,255,255,.16)!important;
+  color:#f4fff5!important;
+}
+.school-page-body .footer:before{
+  content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#e6bd63,#a9d58b,#e6bd63);
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+.school-page-body .footer:after{
+  opacity:.72!important;pointer-events:none!important;
+}
+.school-page-body .footer-main{
+  display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr) minmax(140px,.8fr)!important;
+  gap:clamp(22px,4vw,48px)!important;align-items:start!important;
+  max-width:1120px!important;margin:0 auto!important;padding:0 0 28px!important;
+}
+.school-page-body .footer-brand{
+  display:flex!important;align-items:flex-start!important;gap:16px!important;
+  min-width:0!important;padding:17px!important;border-radius:20px!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;
+  box-shadow:0 6px 0 rgba(8,47,29,.22),0 12px 24px rgba(5,37,22,.12),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+.school-page-body .footer-brand>img{
+  width:62px!important;height:62px!important;flex:0 0 62px!important;
+  object-fit:contain!important;padding:5px!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff,#edf7ed)!important;
+  box-shadow:0 4px 0 rgba(7,53,30,.20),0 8px 14px rgba(0,0,0,.12)!important;
+}
+.school-page-body .footer-brand-copy{min-width:0!important}
+.school-page-body .footer-brand-copy>b{
+  display:block!important;color:#fff!important;font-size:15px!important;
+  font-weight:900!important;letter-spacing:.45px!important;line-height:1.4!important;
+}
+.school-page-body .footer-brand-copy>small{
+  display:block!important;margin-top:4px!important;color:#d6edda!important;
+  font-size:11px!important;font-weight:800!important;
+}
+.school-page-body .footer-brand-copy>p{
+  margin:10px 0 0!important;max-width:330px!important;
+  color:rgba(242,255,244,.78)!important;font-size:12px!important;
+  line-height:1.7!important;font-weight:600!important;
+}
+.school-page-body .footer-nav{
+  display:grid!important;align-content:start!important;justify-items:start!important;
+  gap:10px!important;min-width:0!important;padding:8px 0!important;
+}
+.school-page-body .footer-nav>b{
+  margin:0 0 5px!important;color:#fff!important;font-size:13px!important;
+  font-weight:900!important;letter-spacing:.35px!important;
+}
+.school-page-body .footer-nav a{
+  color:rgba(241,255,243,.78)!important;font-size:11px!important;
+  font-weight:750!important;line-height:1.5!important;text-decoration:none!important;
+  transition:color .18s ease,transform .18s ease!important;
+}
+.school-page-body .footer-nav a:hover{
+  color:#fff!important;transform:translateX(3px)!important;
+}
+.school-page-body .footer-bottom{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:wrap!important;gap:8px 18px!important;
+  max-width:1120px!important;margin:0 auto!important;padding:16px 0 2px!important;
+  border-top:1px solid rgba(255,255,255,.19)!important;
+  color:rgba(239,255,241,.68)!important;font-size:10px!important;
+}
+.school-page-body .footer-copyright,.school-page-body .footer-note{
+  color:inherit!important;font-size:inherit!important;line-height:1.6!important;
+}
+
+@media(max-width:760px){
+  .school-page-main{
+    width:100%!important;padding:6px 0 22px!important;gap:15px!important;
+  }
+  .school-page-main>section{
+    width:calc(100% - 22px)!important;margin:0 auto!important;
+    padding:18px 13px!important;border-radius:21px!important;
+    box-shadow:0 6px 0 #e0ede2,0 11px 22px rgba(30,77,46,.075),inset 0 2px 0 #fff!important;
+  }
+  .school-page-main .section-heading{gap:7px!important;margin-bottom:16px!important;padding-bottom:13px!important}
+  .school-page-main .section-heading .section-kicker{font-size:9px!important;padding:6px 10px!important}
+  .school-page-main .section-heading h2{font-size:23px!important;line-height:1.22!important}
+  .school-page-main .section-heading>p{font-size:12px!important;line-height:1.6!important}
+  .school-page-main .org-disclosure,.school-page-main .moments-disclosure{border-radius:17px!important}
+  .school-page-main .org-disclosure-toggle{min-height:70px!important;padding:11px 12px!important;gap:10px!important}
+  .school-page-main .org-toggle-icon{width:41px!important;height:41px!important;flex-basis:41px!important;border-radius:13px!important}
+  .school-page-main .org-toggle-copy strong{font-size:13px!important}
+  .school-page-main .org-toggle-copy small{font-size:10px!important;line-height:1.4!important}
+  .school-page-main .org-toggle-arrow{width:29px!important;height:29px!important}
+  .school-page-main .org-disclosure-panel{padding:0 10px 12px!important}
+  .school-page-main .program-feature-list{grid-template-columns:1fr!important;gap:12px!important}
+  .school-page-main .program-feature-card{border-radius:16px!important}
+  .school-page-main .program-feature-photo{height:190px!important;border-radius:12px!important}
+  .school-page-main .program-feature-copy{padding:12px 13px 14px!important}
+  .school-page-main .program-feature-copy h3{font-size:16px!important}
+  .school-page-main .program-feature-copy p{font-size:11px!important}
+  .school-page-main .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .school-page-main .gallery-card{border-radius:14px!important}
+  .school-page-return{width:calc(100% - 24px)!important;margin:8px auto 7px!important}
+  .school-page-return .school-page-back{min-height:38px!important;padding:8px 12px!important;font-size:11px!important}
+  .school-page-body .footer{
+    margin-top:6px!important;padding:42px 15px 18px!important;
+    border-radius:22px 22px 0 0!important;
+    box-shadow:0 -5px 0 rgba(218,235,219,.75),0 -10px 22px rgba(28,75,43,.07),inset 0 2px 0 rgba(255,255,255,.16)!important;
+  }
+  .school-page-body .footer-main{
+    grid-template-columns:1fr 1fr!important;gap:17px 14px!important;
+    padding-bottom:18px!important;
+  }
+  .school-page-body .footer-brand{
+    grid-column:1/-1!important;padding:13px!important;gap:12px!important;border-radius:16px!important;
+  }
+  .school-page-body .footer-brand>img{
+    width:52px!important;height:52px!important;flex-basis:52px!important;border-radius:14px!important;
+  }
+  .school-page-body .footer-brand-copy>b{font-size:13px!important}
+  .school-page-body .footer-brand-copy>small{font-size:10px!important}
+  .school-page-body .footer-brand-copy>p{font-size:10px!important;margin-top:7px!important;line-height:1.55!important}
+  .school-page-body .footer-nav{gap:8px!important;padding:3px 2px!important}
+  .school-page-body .footer-nav>b{font-size:11px!important;margin-bottom:2px!important}
+  .school-page-body .footer-nav a{font-size:10px!important}
+  .school-page-body .footer-bottom{
+    display:grid!important;justify-content:center!important;text-align:center!important;
+    gap:5px!important;padding-top:12px!important;font-size:9px!important;
+  }
+}
+@media(max-width:370px){
+  .school-page-main>section{width:calc(100% - 16px)!important;padding:15px 10px!important}
+  .school-page-main .section-heading h2{font-size:21px!important}
+  .school-page-main .org-toggle-copy small{font-size:9px!important}
+  .school-page-main .program-feature-photo{height:165px!important}
+  .school-page-body .footer-main{gap:14px 9px!important}
+  .school-page-body .footer{padding-left:12px!important;padding-right:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .school-page-main *, .school-page-body .footer *{transition:none!important}
+}
