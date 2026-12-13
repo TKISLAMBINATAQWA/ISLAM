@@ -3072,3 +3072,99 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
   }
   .footer .footer-brand p{margin-top:6px!important}
 }
+
+
+/* LAPTOP / DESKTOP — carry the compact, app-like mobile visual language to wide screens. */
+@media(min-width:761px){
+  html{scroll-padding-top:104px}
+  body:not(.school-page-body){
+    background:#f3f8f3!important;
+  }
+  .top-strip{
+    padding:7px max(24px,calc((100% - 1180px)/2))!important;
+    min-height:32px!important;
+    font-size:11px!important;
+  }
+  .site-header{
+    width:calc(100% - 64px)!important;
+    max-width:1180px!important;
+    min-height:76px!important;
+    margin:14px auto 0!important;
+    padding:10px 18px!important;
+    border:1px solid rgba(207,226,211,.9)!important;
+    border-radius:22px!important;
+    background:rgba(255,255,255,.96)!important;
+    box-shadow:0 5px 0 #e4eee5,0 12px 28px rgba(28,78,46,.08)!important;
+  }
+  .site-header .brand{gap:11px!important}
+  .site-header .brand-mark{width:48px!important;height:48px!important}
+  .site-header .brand-mark img{width:100%!important;height:100%!important;object-fit:contain!important}
+  .site-header .brand-name-top{font-size:11px!important}
+  .site-header .brand-name strong{font-size:19px!important;line-height:1.05!important}
+  .site-header .brand-name small{font-size:10px!important}
+  .site-header .nav-links{gap:5px!important}
+  .site-header .nav-links>a{padding:9px 11px!important;border-radius:12px!important;font-size:12px!important}
+  .app-home{
+    width:calc(100% - 64px)!important;
+    max-width:1040px!important;
+    gap:13px!important;
+    margin:18px auto 12px!important;
+  }
+  .app-greeting{padding:17px 20px!important;border-radius:22px!important}
+  .app-quick-grid{gap:12px!important;padding:16px!important;border-radius:22px!important}
+  .app-home #menuSekolah .app-quick-tile{min-height:112px!important;padding:12px 9px!important;border-radius:17px!important}
+  .app-home #menuSekolah .app-quick-icon{width:54px!important;height:54px!important;border-radius:17px!important}
+  .section-wrap,
+  .welcome.section-wrap,
+  .school-section,
+  .content-section{
+    width:calc(100% - 64px)!important;
+    max-width:1080px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .hero,.hero-section,.hero-welcome-banner{
+    max-width:1180px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    border-radius:26px!important;
+    overflow:hidden!important;
+  }
+  .school-page-return{
+    width:calc(100% - 64px)!important;
+    max-width:1080px!important;
+    margin:16px auto 0!important;
+  }
+  .school-page-main{
+    width:calc(100% - 64px)!important;
+    max-width:1080px!important;
+    margin:14px auto 28px!important;
+  }
+  .school-page-main .school-app-hub>section,
+  .school-page-main .school-info-section{
+    border-radius:22px!important;
+    margin-bottom:14px!important;
+    padding:22px!important;
+  }
+  .school-page-main .org-team-grid,
+  .school-page-main .program-feature-list,
+  .school-page-main .gallery-grid{gap:14px!important}
+  .footer{
+    width:calc(100% - 64px)!important;
+    max-width:1180px!important;
+    margin:22px auto 20px!important;
+    border-radius:24px!important;
+    padding:24px 28px!important;
+  }
+  .footer .footer-main{gap:26px!important}
+  .footer .footer-bottom{margin-top:18px!important}
+  .app-bottom-nav{display:none!important}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .site-header{width:calc(100% - 36px)!important;padding:9px 12px!important}
+  .site-header .nav-links{gap:1px!important}
+  .site-header .nav-links>a{padding:8px 8px!important;font-size:11px!important}
+  .section-wrap,.welcome.section-wrap,.school-section,.content-section,
+  .school-page-main,.school-page-return{width:calc(100% - 36px)!important}
+  .app-home{width:calc(100% - 36px)!important}
+}
