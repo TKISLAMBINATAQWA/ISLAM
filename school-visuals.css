@@ -1875,3 +1875,184 @@
     margin-bottom:25px!important;
   }
 }
+
+
+/* FINAL SCHOOL MENU TITLE STYLE — match the two-tone title and separated green ornament reference. */
+.school-page-main .section-heading,
+.school-page-main .school-info-heading,
+.school-page-main .organization-category-heading{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:0 auto 30px!important;
+  padding:0 12px 52px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  border:0!important;
+  overflow:visible!important;
+}
+/* Remove the small capsule label so every page uses one clear title hierarchy. */
+.school-page-main .section-heading>.section-kicker,
+.school-page-main .school-info-heading>.section-kicker,
+.school-page-main .organization-category-heading>.section-kicker{
+  display:none!important;
+}
+/* The first phrase is deep green; the emphasized phrase is fresh green. */
+.school-page-main .section-heading h1,
+.school-page-main .section-heading h2,
+.school-page-main .school-info-heading h1,
+.school-page-main .school-info-heading h2,
+.school-page-main .organization-category-heading h1,
+.school-page-main .organization-category-heading h2{
+  display:block!important;
+  order:1!important;
+  width:100%!important;
+  max-width:820px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  color:#164b32!important;
+  font-family:'Baloo 2','Nunito',sans-serif!important;
+  font-size:clamp(29px,4.2vw,48px)!important;
+  font-weight:900!important;
+  line-height:1.13!important;
+  letter-spacing:-.035em!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-shadow:none!important;
+}
+.school-page-main .section-heading h1 span,
+.school-page-main .section-heading h2 span,
+.school-page-main .school-info-heading h1 span,
+.school-page-main .school-info-heading h2 span,
+.school-page-main .organization-category-heading h1 span,
+.school-page-main .organization-category-heading h2 span{
+  color:#27945a!important;
+}
+/* Disable old ornaments attached directly to the title text. */
+.school-page-main .section-heading h1:before,
+.school-page-main .section-heading h1:after,
+.school-page-main .section-heading h2:before,
+.school-page-main .section-heading h2:after,
+.school-page-main .school-info-heading h1:before,
+.school-page-main .school-info-heading h1:after,
+.school-page-main .school-info-heading h2:before,
+.school-page-main .school-info-heading h2:after,
+.school-page-main .organization-category-heading h1:before,
+.school-page-main .organization-category-heading h1:after,
+.school-page-main .organization-category-heading h2:before,
+.school-page-main .organization-category-heading h2:after{
+  content:none!important;
+  display:none!important;
+  transform:none!important;
+}
+/* The line and center dot are independent ornaments below the title, never an underline. */
+.school-page-main .section-heading:after,
+.school-page-main .school-info-heading:after,
+.school-page-main .organization-category-heading:after{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  bottom:24px!important;
+  display:block!important;
+  width:clamp(130px,32vw,190px)!important;
+  height:8px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,#91d5ad 0%,#27945a 100%)!important;
+  box-shadow:0 2px 4px rgba(27,105,62,.13)!important;
+  transform:translateX(-50%)!important;
+}
+.school-page-main .section-heading:before,
+.school-page-main .school-info-heading:before,
+.school-page-main .organization-category-heading:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:2!important;
+  left:50%!important;
+  bottom:18px!important;
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  margin:0!important;
+  border:5px solid #e0f3e7!important;
+  border-radius:50%!important;
+  background:#46ad75!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 2px 6px rgba(25,94,55,.16)!important;
+  box-sizing:border-box!important;
+  transform:translateX(-50%)!important;
+}
+.school-page-main .section-heading>p,
+.school-page-main .school-info-heading>p,
+.school-page-main .organization-category-heading>p{
+  order:3!important;
+  width:100%!important;
+  max-width:680px!important;
+  margin:4px auto 0!important;
+  color:#687d6d!important;
+  font-size:14px!important;
+  font-weight:650!important;
+  line-height:1.7!important;
+  text-align:center!important;
+  text-wrap:pretty!important;
+}
+@media(max-width:760px){
+  .school-page-main .section-heading,
+  .school-page-main .school-info-heading,
+  .school-page-main .organization-category-heading{
+    gap:0!important;
+    margin:0 auto 22px!important;
+    padding:0 5px 45px!important;
+  }
+  .school-page-main .section-heading h1,
+  .school-page-main .section-heading h2,
+  .school-page-main .school-info-heading h1,
+  .school-page-main .school-info-heading h2,
+  .school-page-main .organization-category-heading h1,
+  .school-page-main .organization-category-heading h2{
+    max-width:100%!important;
+    font-size:clamp(25px,7vw,34px)!important;
+    line-height:1.16!important;
+    letter-spacing:-.025em!important;
+  }
+  .school-page-main .section-heading:after,
+  .school-page-main .school-info-heading:after,
+  .school-page-main .organization-category-heading:after{
+    bottom:20px!important;
+    width:clamp(118px,38vw,160px)!important;
+    height:7px!important;
+  }
+  .school-page-main .section-heading:before,
+  .school-page-main .school-info-heading:before,
+  .school-page-main .organization-category-heading:before{
+    bottom:14px!important;
+    width:19px!important;
+    height:19px!important;
+    border-width:5px!important;
+  }
+  .school-page-main .section-heading>p,
+  .school-page-main .school-info-heading>p,
+  .school-page-main .organization-category-heading>p{
+    margin-top:3px!important;
+    font-size:12px!important;
+    line-height:1.65!important;
+  }
+}
+@media(max-width:380px){
+  .school-page-main .section-heading h1,
+  .school-page-main .section-heading h2,
+  .school-page-main .school-info-heading h1,
+  .school-page-main .school-info-heading h2,
+  .school-page-main .organization-category-heading h1,
+  .school-page-main .organization-category-heading h2{
+    font-size:24px!important;
+  }
+}
