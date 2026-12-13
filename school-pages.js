@@ -118,6 +118,9 @@
         }
       }
 
+      // Hilangkan seluruh judul besar/kicker isi halaman; keterangan banner atas tetap dibuat oleh addVisualIntro().
+      content.querySelectorAll('.section-heading, .school-info-heading, .organization-category-heading').forEach(item => item.remove());
+
       // Buang maskot SVG besar yang menabrak judul atau isi halaman.
       // Setiap halaman memakai satu ilustrasi PNG konsisten di banner pengantar.
       content.querySelectorAll('.category-mascot, .category-motif, .organization-teacher-visual').forEach(item => item.remove());
