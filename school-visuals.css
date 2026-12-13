@@ -1076,3 +1076,172 @@
  .school-page-main > .school-visual-intro{grid-template-columns:minmax(0,1fr) 76px!important}
  .school-page-main .school-visual-image{width:72px!important;height:76px!important}
 }
+
+
+/* FIX: real injected DOM places #struktur/#kegiatan/#galeri/#program inside .school-app-hub.
+   Apply the raised 3D surfaces to those actual sections, their contents and the footer. */
+.school-page-main .school-app-hub{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:26px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.school-page-main .school-app-hub > #struktur,
+.school-page-main .school-app-hub > #kegiatan,
+.school-page-main .school-app-hub > #galeri,
+.school-page-main .school-app-hub > #program{
+  position:relative!important;
+  isolation:isolate!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:34px!important;
+  overflow:hidden!important;
+  border:1px solid #fff!important;
+  border-radius:28px!important;
+  background:linear-gradient(145deg,#fff 0%,#f0fff4 58%,#edf6ff 100%)!important;
+  box-shadow:
+    0 11px 0 #cfe4d4,
+    0 19px 34px rgba(27,75,43,.17),
+    inset 0 3px 0 #fff,
+    inset 0 -2px 0 rgba(68,132,81,.12)!important;
+}
+.school-page-main .school-app-hub > #struktur,
+.school-page-main .school-app-hub > #galeri{
+  background:linear-gradient(145deg,#fff 0%,#eff7ff 58%,#f7f0ff 100%)!important;
+  box-shadow:0 11px 0 #d6e2ef,0 19px 34px rgba(44,76,111,.15),inset 0 3px 0 #fff!important;
+}
+.school-page-main .school-app-hub > #kegiatan,
+.school-page-main .school-app-hub > #program{
+  background:linear-gradient(145deg,#fff 0%,#fff8e9 58%,#effaff 100%)!important;
+  box-shadow:0 11px 0 #ebdfc6,0 19px 34px rgba(105,79,34,.14),inset 0 3px 0 #fff!important;
+}
+.school-page-main .school-app-hub > section:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  width:210px!important;height:210px!important;right:-90px!important;top:-125px!important;
+  border:3px solid rgba(63,143,82,.16)!important;border-radius:50%!important;
+  box-shadow:0 0 0 17px rgba(63,143,82,.055),0 0 0 36px rgba(63,143,82,.03)!important;
+  pointer-events:none!important;
+}
+.school-page-main .school-app-hub .section-heading{
+  margin-bottom:26px!important;
+}
+.school-page-main .school-app-hub .category-mascot{
+  filter:drop-shadow(0 11px 8px rgba(28,74,43,.20))!important;
+}
+.school-page-main .school-app-hub .org-disclosure,
+.school-page-main .school-app-hub .moments-disclosure{
+  border:1px solid #fff!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,#fff,#edf8ef)!important;
+  box-shadow:0 8px 0 #d4e7d8,0 13px 22px rgba(28,76,44,.14),inset 0 2px 0 #fff!important;
+}
+.school-page-main .school-app-hub .org-disclosure-toggle,
+.school-page-main .school-app-hub .moments-disclosure-toggle{
+  min-height:88px!important;padding:17px 19px!important;
+  background:linear-gradient(145deg,#fff 0%,#eaf7ed 100%)!important;
+}
+.school-page-main .school-app-hub .org-toggle-icon{
+  border:1px solid #fff!important;
+  box-shadow:0 6px 0 #cfe4d4,0 9px 15px rgba(35,91,51,.16),inset 0 2px 0 #fff!important;
+}
+.school-page-main .school-app-hub .org-toggle-arrow{
+  box-shadow:0 5px 0 #d5e7d8,0 8px 12px rgba(35,91,51,.12),inset 0 1px 0 #fff!important;
+}
+.school-page-main .school-app-hub .org-disclosure-panel{
+  background:linear-gradient(180deg,rgba(233,246,236,.86),rgba(255,255,255,.96))!important;
+  border-top:1px solid rgba(79,139,91,.13)!important;
+}
+.school-page-main .school-app-hub .org-person-card,
+.school-page-main .school-app-hub .program-feature-card,
+.school-page-main .school-app-hub .gallery-card{
+  border:1px solid #fff!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#fff,#f0f9f2)!important;
+  box-shadow:0 8px 0 #d5e7d8,0 14px 22px rgba(30,77,46,.15),inset 0 2px 0 #fff!important;
+}
+.school-page-main .school-app-hub .org-person-photo,
+.school-page-main .school-app-hub .program-feature-photo,
+.school-page-main .school-app-hub .gallery-card img{
+  border:5px solid #fff!important;
+  box-shadow:0 6px 0 #d5e7d8,0 10px 17px rgba(29,76,46,.17)!important;
+}
+.school-page-main .school-app-hub .program-feature-copy{
+  background:linear-gradient(180deg,#fff,#edf8ef)!important;
+  border-top:1px solid #e0eee2!important;
+}
+.school-page-main .school-app-hub .photo-room,
+.school-page-main .school-app-hub .daily-copy{
+  border:1px solid #fff!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#fff,#f0f8ff)!important;
+  box-shadow:0 6px 0 #dce8f1,0 10px 18px rgba(43,75,105,.10),inset 0 2px 0 #fff!important;
+}
+.school-page-main .school-app-hub .gallery-grid,
+.school-page-main .school-app-hub .program-feature-list,
+.school-page-main .school-app-hub .org-team-grid{
+  gap:18px!important;
+}
+.school-page-main .school-app-hub .gallery-card,
+.school-page-main .school-app-hub .program-feature-card,
+.school-page-main .school-app-hub .org-person-card{
+  transition:transform .22s ease,box-shadow .22s ease!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .school-page-main .school-app-hub .gallery-card:hover,
+ .school-page-main .school-app-hub .program-feature-card:hover,
+ .school-page-main .school-app-hub .org-person-card:hover{
+  transform:translateY(-5px)!important;
+  box-shadow:0 12px 0 #cfe3d3,0 21px 30px rgba(29,76,46,.19),inset 0 2px 0 #fff!important;
+ }
+}
+.school-page-body .footer{
+  position:relative!important;
+  border-top:1px solid rgba(255,255,255,.75)!important;
+  background:linear-gradient(145deg,#164b32 0%,#1d6842 52%,#12412d 100%)!important;
+  box-shadow:0 -8px 0 rgba(210,231,214,.9),0 -18px 34px rgba(24,70,42,.13),inset 0 3px 0 rgba(255,255,255,.16)!important;
+}
+.school-page-body .footer-brand{
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:23px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;
+  box-shadow:0 8px 0 rgba(7,42,25,.22),0 15px 25px rgba(5,35,20,.17),inset 0 2px 0 rgba(255,255,255,.22)!important;
+}
+.school-page-body .footer-brand>img{
+  border:3px solid rgba(255,255,255,.96)!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#eaf5ec)!important;
+  box-shadow:0 6px 0 rgba(5,41,23,.25),0 10px 17px rgba(0,0,0,.19),inset 0 2px 0 #fff!important;
+}
+.school-page-body .footer-nav{
+  border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:19px!important;padding:18px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045))!important;
+  box-shadow:0 6px 0 rgba(6,43,25,.19),0 11px 20px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.13)!important;
+}
+.school-page-body .footer-bottom{
+  border-top:1px solid rgba(255,255,255,.22)!important;
+}
+@media(max-width:760px){
+ .school-page-main .school-app-hub{gap:18px!important}
+ .school-page-main .school-app-hub > #struktur,
+ .school-page-main .school-app-hub > #kegiatan,
+ .school-page-main .school-app-hub > #galeri,
+ .school-page-main .school-app-hub > #program{
+  padding:21px 14px!important;border-radius:21px!important;
+  box-shadow:0 7px 0 #d4e7d8,0 12px 21px rgba(27,75,43,.14),inset 0 2px 0 #fff!important;
+ }
+ .school-page-main .school-app-hub .org-disclosure-toggle,
+ .school-page-main .school-app-hub .moments-disclosure-toggle{min-height:74px!important;padding:12px!important}
+ .school-page-main .school-app-hub .gallery-grid,
+ .school-page-main .school-app-hub .program-feature-list,
+ .school-page-main .school-app-hub .org-team-grid{gap:12px!important}
+ .school-page-body .footer-brand{padding:14px!important;border-radius:18px!important}
+ .school-page-body .footer-nav{padding:13px!important;border-radius:16px!important}
+}
+@media(max-width:380px){
+ .school-page-main .school-app-hub > #struktur,
+ .school-page-main .school-app-hub > #kegiatan,
+ .school-page-main .school-app-hub > #galeri,
+ .school-page-main .school-app-hub > #program{padding:17px 11px!important}
+}
