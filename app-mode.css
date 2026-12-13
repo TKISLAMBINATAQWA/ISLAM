@@ -3020,3 +3020,9 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
   .footer .footer-bottom .footer-copyright{font-size:10px!important}
   .footer .footer-bottom .footer-note{font-size:9px!important}
 }
+
+
+/* Mobile footer: retain only the upper school identity block. */
+@media(max-width:760px){
+  .footer .footer-bottom{display:none!important}
+}
