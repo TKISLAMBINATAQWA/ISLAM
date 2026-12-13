@@ -2067,3 +2067,36 @@
 .school-page-main .organization-category-heading:after{
   order:2!important;
 }
+
+
+/* Remove the decorative green divider and center dot from all school menu headings. */
+.school-page-main .section-heading:before,
+.school-page-main .section-heading:after,
+.school-page-main .school-info-heading:before,
+.school-page-main .school-info-heading:after,
+.school-page-main .organization-category-heading:before,
+.school-page-main .organization-category-heading:after{
+  content:none!important;
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:none!important;
+}
+.school-page-main .section-heading,
+.school-page-main .school-info-heading,
+.school-page-main .organization-category-heading{
+  padding-bottom:0!important;
+  margin-bottom:24px!important;
+}
+@media(max-width:760px){
+  .school-page-main .section-heading,
+  .school-page-main .school-info-heading,
+  .school-page-main .organization-category-heading{
+    padding-bottom:0!important;
+    margin-bottom:18px!important;
+  }
+}
