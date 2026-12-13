@@ -2056,3 +2056,14 @@
     font-size:24px!important;
   }
 }
+
+
+/* Keep the title first, decorative line/dot second, and explanatory copy last. */
+.school-page-main .section-heading:before,
+.school-page-main .section-heading:after,
+.school-page-main .school-info-heading:before,
+.school-page-main .school-info-heading:after,
+.school-page-main .organization-category-heading:before,
+.school-page-main .organization-category-heading:after{
+  order:2!important;
+}
