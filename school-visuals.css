@@ -1344,3 +1344,42 @@
  .organization-category-heading{padding-right:104px!important;min-height:142px}
  .organization-teacher-visual{right:0;width:104px;height:132px}
 }
+
+
+/* FIX: show the mapped PNG illustration on the Organization page too */
+.school-page-main .school-visual-intro.school-visual-struktur{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) clamp(104px,18vw,156px)!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  min-height:142px!important;
+}
+.school-page-main .school-visual-struktur .school-visual-image{
+  display:block!important;
+  width:clamp(104px,18vw,156px)!important;
+  height:clamp(112px,16vw,142px)!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+}
+@media(max-width:600px){
+  .school-page-main .school-visual-intro.school-visual-struktur{
+    grid-template-columns:minmax(0,1fr) 92px!important;
+    min-height:124px!important;
+    padding:12px!important;
+    column-gap:8px!important;
+  }
+  .school-page-main .school-visual-struktur .school-visual-image{
+    width:92px!important;
+    height:104px!important;
+  }
+}
+@media(max-width:360px){
+  .school-page-main .school-visual-intro.school-visual-struktur{
+    grid-template-columns:minmax(0,1fr) 78px!important;
+  }
+  .school-page-main .school-visual-struktur .school-visual-image{
+    width:78px!important;
+    height:92px!important;
+  }
+}
