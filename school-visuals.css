@@ -1314,3 +1314,33 @@
  .organization-category-heading{padding-right:104px!important;min-height:142px}
  .organization-teacher-visual{right:0;width:108px;height:138px}
 }
+
+
+/* PNG school character cards — one clear visual, generous text-safe area */
+.school-visual-intro{
+ grid-template-columns:minmax(0,1fr) minmax(145px,245px);
+ min-height:clamp(164px,22vw,224px);
+ padding:clamp(18px,3vw,30px) clamp(18px,3.2vw,34px);
+}
+.school-visual-image{
+ width:100%;max-width:245px;height:clamp(140px,19vw,210px);
+ object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 9px 12px rgba(27,74,43,.14));
+}
+.school-visual-struktur{display:none!important}
+.organization-category-heading{
+ position:relative;padding-right:clamp(132px,21vw,218px)!important;
+ min-height:clamp(170px,22vw,210px);
+}
+.organization-teacher-visual{
+ position:absolute;right:clamp(4px,2vw,24px);bottom:-2px;
+ width:clamp(118px,18vw,190px);height:clamp(148px,21vw,204px);
+ object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 10px 12px rgba(27,74,43,.14));
+}
+@media(max-width:600px){
+ .school-visual-intro{grid-template-columns:minmax(0,1fr) 116px;min-height:142px;padding:15px 13px;gap:7px}
+ .school-visual-image{width:116px;height:124px}
+ .organization-category-heading{padding-right:104px!important;min-height:142px}
+ .organization-teacher-visual{right:0;width:104px;height:132px}
+}
