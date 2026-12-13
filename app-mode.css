@@ -3450,3 +3450,9 @@ body{font-family:var(--type-reading)!important;color:var(--type-ink)!important;f
   .app-home .app-greeting-mascot{flex-basis:64px!important;width:64px!important;height:64px!important}
   .app-home #menuSekolah.app-quick-grid{gap:13px!important;padding:16px!important}
 }
+
+
+/* LAPTOP: hide the three quick-action buttons below the welcome banner; keep mobile unchanged. */
+@media(min-width:761px){
+  .hero-welcome-banner .hero-banner-actions{display:none!important}
+}
