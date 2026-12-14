@@ -73,7 +73,7 @@ begin
     raise exception 'Endpoint not valid';
   end if;
   -- Batasi endpoint hanya ke layanan Web Push resmi yang juga diizinkan Edge Function.
-  if p_endpoint !~* '^https://(fcm\\.googleapis\\.com|updates\\.push\\.services\\.mozilla\\.com|web\\.push\\.apple\\.com|[a-z0-9.-]+\\.push\\.apple\\.com|[a-z0-9.-]+\\.notify\\.windows\\.com)/' then
+  if p_endpoint !~* '^https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9.-]+\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)/' then
     raise exception 'Push endpoint host is not allowed';
   end if;
   if p_p256dh is null or char_length(p_p256dh) not between 20 and 200 then
