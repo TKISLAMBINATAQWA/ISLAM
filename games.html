@@ -4,13 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#174d38">
-  <meta name="description" content="Permainan interaktif sambil belajar untuk anak-anak TK Islam Bina Taqwa.">
+  <meta name="description" content="Mainkan delapan permainan edukasi TK Islam Bina Taqwa untuk belajar huruf, angka, hewan, hijaiyah, bentuk, kebiasaan baik, puzzle, dan ingatan.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tkislambinataqwa123.vercel.app/games.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dunia Bermain & Belajar | TK Islam Bina Taqwa">
+  <meta property="og:description" content="Delapan permainan edukasi interaktif untuk belajar sambil bermain bersama Bu Guru.">
+  <meta property="og:image" content="https://tkislambinataqwa123.vercel.app/web.png">
+  <meta property="og:url" content="https://tkislambinataqwa123.vercel.app/games.html">
   <title>Dunia Bermain & Belajar | TK Islam Bina Taqwa</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="games.css?v=character-scale-20261215-01">
+  <link rel="stylesheet" href="games.css?v=playful-app-refresh-20261215">
+  <link rel="stylesheet" href="design-system.css?v=shared-design-20261215-01">
 </head>
 <body>
   <header class="game-topbar">
@@ -41,14 +49,14 @@
     <section class="game-section" aria-labelledby="gameListTitle">
       <div class="section-intro"><div><span class="section-kicker">PILIH PETUALANGANMU</span><h2 id="gameListTitle">Mau bermain apa hari ini?</h2><p>Ketuk salah satu permainan untuk memulai.</p></div><span class="level-chip"><span>★</span> Belajar jadi menyenangkan</span></div>
       <div class="game-grid">
-        <button class="game-card card-mint" data-game="abc" type="button"><span class="card-art art-abc"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=720&q=85" alt="Anak belajar membaca huruf" loading="lazy"></span><span class="card-copy"><b>Tebak Huruf ABC</b><small>Kenali huruf A sampai Z</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">01</span></button>
-        <button class="game-card card-blue" data-game="count" type="button"><span class="card-art art-count"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=720&q=85" alt="Mainan edukasi untuk berhitung" loading="lazy"></span><span class="card-copy"><b>Berhitung Ceria</b><small>Belajar angka dan jumlah</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">02</span></button>
-        <button class="game-card card-peach" data-game="animals" type="button"><span class="card-art art-animals"><img src="https://images.unsplash.com/photo-1459262838948-3e2de6c1ec80?auto=format&fit=crop&w=720&q=85" alt="Hewan ternak" loading="lazy"></span><span class="card-copy"><b>Tebak Hewan</b><small>Kenali nama hewan</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">03</span></button>
-        <button class="game-card card-lilac" data-game="hijaiyah" type="button"><span class="card-art art-hijaiyah"><img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=720&q=85" alt="Al Quran dan pembelajaran hijaiyah" loading="lazy"></span><span class="card-copy"><b>Huruf Hijaiyah</b><small>Kenali huruf hijaiyah dasar</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">04</span></button>
-        <button class="game-card card-yellow" data-game="shapes" type="button"><span class="card-art art-shapes"><img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=720&q=85" alt="Mainan warna warni dan bentuk" loading="lazy"></span><span class="card-copy"><b>Bentuk & Warna</b><small>Belajar bentuk dan warna</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">05</span></button>
-        <button class="game-card card-mint" data-game="puzzle" type="button"><span class="card-art art-puzzle"><img src="https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=720&q=85" alt="Puzzle kayu anak" loading="lazy"></span><span class="card-copy"><b>Puzzle Anak</b><small>Susun huruf menjadi kata</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">06</span></button>
-        <button class="game-card card-blue" data-game="habits" type="button"><span class="card-art art-habits"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=720&q=85" alt="Anak-anak bermain bersama" loading="lazy"></span><span class="card-copy"><b>Kebiasaan Baik</b><small>Belajar sopan santun dan doa</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">07</span></button>
-        <button class="game-card card-peach" data-game="memory" type="button"><span class="card-art art-memory"><img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=720&q=85" alt="Kartu permainan memori" loading="lazy"></span><span class="card-copy"><b>Kartu Ingatan</b><small>Cari pasangan gambar yang sama</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">08</span></button>
+        <button class="game-card card-mint" data-game="abc" type="button"><span class="card-art art-abc"><img src="game-abc.svg" alt="Anak belajar membaca huruf" loading="lazy"></span><span class="card-copy"><b>Tebak Huruf ABC</b><small>Kenali huruf A sampai Z</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">01</span></button>
+        <button class="game-card card-blue" data-game="count" type="button"><span class="card-art art-count"><img src="game-count.svg" alt="Mainan edukasi untuk berhitung" loading="lazy"></span><span class="card-copy"><b>Berhitung Ceria</b><small>Belajar angka dan jumlah</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">02</span></button>
+        <button class="game-card card-peach" data-game="animals" type="button"><span class="card-art art-animals"><img src="game-animals.svg" alt="Hewan ternak" loading="lazy"></span><span class="card-copy"><b>Tebak Hewan</b><small>Kenali nama hewan</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">03</span></button>
+        <button class="game-card card-lilac" data-game="hijaiyah" type="button"><span class="card-art art-hijaiyah"><img src="game-hijaiyah.svg" alt="Al Quran dan pembelajaran hijaiyah" loading="lazy"></span><span class="card-copy"><b>Huruf Hijaiyah</b><small>Kenali huruf hijaiyah dasar</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">04</span></button>
+        <button class="game-card card-yellow" data-game="shapes" type="button"><span class="card-art art-shapes"><img src="game-shapes.svg" alt="Mainan warna warni dan bentuk" loading="lazy"></span><span class="card-copy"><b>Bentuk & Warna</b><small>Belajar bentuk dan warna</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">05</span></button>
+        <button class="game-card card-mint" data-game="puzzle" type="button"><span class="card-art art-puzzle"><img src="game-puzzle.svg" alt="Puzzle kayu anak" loading="lazy"></span><span class="card-copy"><b>Puzzle Anak</b><small>Susun huruf menjadi kata</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">06</span></button>
+        <button class="game-card card-blue" data-game="habits" type="button"><span class="card-art art-habits"><img src="game-habits.svg" alt="Anak-anak bermain bersama" loading="lazy"></span><span class="card-copy"><b>Kebiasaan Baik</b><small>Belajar sopan santun dan doa</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">07</span></button>
+        <button class="game-card card-peach" data-game="memory" type="button"><span class="card-art art-memory"><img src="game-memory.svg" alt="Kartu permainan memori" loading="lazy"></span><span class="card-copy"><b>Kartu Ingatan</b><small>Cari pasangan gambar yang sama</small><span class="play-label">Mulai bermain <i>→</i></span></span><span class="card-number">08</span></button>
       </div>
     </section>
 
@@ -57,7 +65,7 @@
 
   <footer class="game-footer"><span>TK ISLAM BINA TAQWA</span><span>Tumbuh Ceria • Berakhlak Mulia</span><a href="index.html#menuSekolah">Kembali ke Menu Sekolah ↑</a></footer>
 
-  <div class="game-modal" id="gameModal" hidden>
+  <div class="game-modal" id="gameModal" hidden aria-hidden="true">
     <div class="modal-backdrop" data-close-game></div>
     <section class="game-dialog" id="gameDialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
       <header class="dialog-header"><div><span class="dialog-kicker">WAKTUNYA BERMAIN</span><h2 id="gameTitle">Permainan</h2></div><div class="dialog-actions"><button class="sound-toggle" id="gameSoundToggle" type="button" aria-pressed="true">♫ Suara aktif</button><button class="close-game" id="gameClose" type="button" aria-label="Tutup permainan" data-close-game>×</button></div></header>
