@@ -157,6 +157,11 @@
 .visual-habits .visual-token{font-size:clamp(42px,7vw,62px)}
 @media(max-width:600px){.question-visual{min-height:88px;margin:4px auto 13px;padding:8px 5px;gap:4px}.visual-token{font-size:clamp(27px,8vw,43px);padding:1px}.visual-abc .visual-token,.visual-hijaiyah .visual-token{min-width:68px;min-height:68px;border-radius:17px;font-size:48px}.visual-shapes .visual-token{font-size:52px}}
 
+/* CUSTOM SVG OBJECTS — used by counting, animals, shapes, habits and memory games */
+.visual-token-svg{display:block;flex:0 0 auto;width:clamp(58px,8vw,86px);height:clamp(58px,8vw,86px);overflow:visible;filter:drop-shadow(0 7px 8px rgba(40,76,48,.12))}
+.memory-card svg{display:block;width:72%;height:72%;margin:auto;overflow:visible}
+@media(max-width:600px){.visual-token-svg{width:clamp(50px,14vw,68px);height:clamp(50px,14vw,68px)}.memory-card svg{width:74%;height:74%}}
+
 /* ABC GAME — colorful custom SVG letter blocks */
 .abc-question-visual{min-height:150px;margin:2px auto 18px}
 .abc-letter-art{display:block;width:180px;height:160px;overflow:visible;filter:drop-shadow(0 9px 12px rgba(39,91,56,.12))}
