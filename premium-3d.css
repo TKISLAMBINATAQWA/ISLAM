@@ -323,3 +323,17 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     line-height:1.35!important;
   }
 }
+
+
+/* Keep the contact eyebrow on one horizontal line on mobile. */
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card > .section-kicker{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    font-size:clamp(7px,2.25vw,9px)!important;
+    letter-spacing:.45px!important;
+  }
+}
