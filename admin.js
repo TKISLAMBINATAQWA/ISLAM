@@ -105,9 +105,19 @@
   }
 
   async function showDashboard(user) {
-    loginPanel.hidden = true;
-    dashboard.hidden = false;
+    // Batasi tampilan dashboard hanya untuk akun admin sekolah yang ditetapkan.
+    // Kebijakan RLS Supabase tetap menjadi lapisan keamanan utama di database.
+    if (!user || user.id !== ADMIN_UUID) {
+      await client.auth.signOut();
+      showLogin();
+      message(loginMessage, 'Akun ini belum memiliki akses sebagai admin TK Islam Bina Taqwa.', true);
+      return false;
+    }
 
+    loginPanel.hidden = true;
+    forgotPasswordPanel.hidden = true;
+    newPasswordPanel.hidden = true;
+    dashboard.hidden = false;
     $('adminEmail').textContent = user.email || 'Admin sekolah';
 
     await Promise.all([
@@ -115,6 +125,7 @@
       loadOrganization(),
       loadAnnouncements()
     ]);
+    return true;
   }
 
   if (!url || !key || !window.supabase?.createClient) {
