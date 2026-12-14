@@ -214,3 +214,69 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     pointer-events:none!important;
   }
 }
+
+
+/* MOBILE CONTACT COMPOSITION — distinct text and character zones, no overlap. */
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:flex-start!important;
+    box-sizing:border-box!important;
+    min-height:224px!important;
+    padding:18px 14px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > .section-kicker,
+  body:not(.school-page-body) #kontak .contact-intro-card > h2,
+  body:not(.school-page-body) #kontak .contact-intro-card > p{
+    position:relative!important;
+    z-index:2!important;
+    width:58%!important;
+    max-width:58%!important;
+    margin-left:0!important;
+    margin-right:auto!important;
+    text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > h2{
+    line-height:1.12!important;
+    margin-top:7px!important;
+    margin-bottom:8px!important;
+    font-size:clamp(20px,5.5vw,25px)!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > p{
+    font-size:12px!important;
+    line-height:1.45!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    position:absolute!important;
+    z-index:1!important;
+    right:0!important;
+    bottom:0!important;
+    width:168px!important;
+    height:205px!important;
+    object-fit:contain!important;
+    object-position:center bottom!important;
+    pointer-events:none!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:208px!important;
+    padding:15px 12px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > .section-kicker,
+  body:not(.school-page-body) #kontak .contact-intro-card > h2,
+  body:not(.school-page-body) #kontak .contact-intro-card > p{
+    width:56%!important;
+    max-width:56%!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    width:150px!important;
+    height:188px!important;
+  }
+}
