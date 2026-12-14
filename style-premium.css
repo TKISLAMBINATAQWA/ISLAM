@@ -4750,3 +4750,40 @@ main#main-content{
     margin-bottom:14px;
   }
 }
+
+
+/* Refined enrollment callout: clean, modern, without garden/flower decoration */
+.enroll-card{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:clamp(18px,4vw,42px)!important;min-height:220px!important;
+  padding:clamp(25px,4.5vw,48px)!important;border:1px solid #dcebe1!important;
+  border-left:6px solid #32865a!important;border-radius:26px!important;
+  background:linear-gradient(115deg,#fff 0%,#f4faf6 68%,#eaf5ee 100%)!important;
+  box-shadow:0 16px 38px rgba(31,82,53,.09)!important;
+}
+.enroll-card::before,.enroll-card::after,.enroll-card .enroll-garden-svg{display:none!important;content:none!important}
+.enroll-content{max-width:700px!important;z-index:1}
+.enroll-content .section-kicker{
+ display:inline-flex!important;align-items:center!important;margin-bottom:12px!important;padding:7px 12px!important;
+ border:1px solid #d7eade!important;border-radius:999px!important;background:#edf7f0!important;
+ color:#28764b!important;font-size:10px!important;font-weight:850!important;letter-spacing:1.1px!important;
+}
+.enroll-content h2{max-width:650px!important;margin:0 0 13px!important;color:#183f2c!important;
+ font-size:clamp(25px,3.5vw,39px)!important;line-height:1.15!important;letter-spacing:-1.1px!important}
+.enroll-content h2 span{color:#32865a!important}
+.enroll-content p{max-width:570px!important;margin:0 0 22px!important;color:#687b70!important;font-size:14px!important;line-height:1.8!important}
+.enroll-illustration{
+ flex:0 0 clamp(90px,12vw,132px)!important;width:clamp(90px,12vw,132px)!important;height:clamp(90px,12vw,132px)!important;
+ margin:0 clamp(5px,2vw,20px) 0 0!important;transform:none!important;border-radius:28px!important;
+ background:linear-gradient(145deg,#e5f3e9,#f5faf6)!important;box-shadow:inset 0 0 0 1px rgba(47,126,79,.09)!important;
+}
+.enroll-illustration .backpack-illustration{width:78%!important;height:78%!important;filter:drop-shadow(0 7px 7px rgba(50,80,58,.14))!important}
+@media(max-width:700px){
+ .enroll-card{min-height:0!important;align-items:flex-start!important;gap:8px!important;padding:22px 17px!important;border-left-width:4px!important;border-radius:21px!important}
+ .enroll-content{width:100%!important}
+ .enroll-content .section-kicker{font-size:9px!important;margin-bottom:10px!important}
+ .enroll-content h2{max-width:100%!important;font-size:25px!important;line-height:1.18!important;letter-spacing:-.65px!important}
+ .enroll-content p{max-width:100%!important;font-size:12px!important;line-height:1.7!important;margin-bottom:17px!important}
+ .enroll-illustration{flex:0 0 58px!important;width:58px!important;height:58px!important;margin:2px 0 0!important;border-radius:16px!important}
+ .enroll-content a.button,.enroll-content a.button-primary{min-height:46px!important;padding:11px 17px!important;font-size:12px!important}
+}
