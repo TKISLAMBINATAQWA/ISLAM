@@ -172,3 +172,28 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     height:198px!important;
   }
 }
+
+
+/* MOBILE ONLY — enlarge the contact teacher while keeping text clear. */
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:258px!important;
+    padding:18px 218px 18px 15px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:0!important;
+    bottom:0!important;
+    width:210px!important;
+    height:248px!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:236px!important;
+    padding:15px 198px 15px 12px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    width:190px!important;
+    height:226px!important;
+  }
+}
