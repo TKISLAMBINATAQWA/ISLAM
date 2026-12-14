@@ -171,3 +171,8 @@ body{background:linear-gradient(180deg,#f3faf4 0%,#f8faf7 48%,#fffaf0 100%)}
  .hero-art img{width:214px!important;max-width:82%!important}
  .teacher-note img,.game-coach img{max-width:21%!important}
 }
+
+/* Tombol sapaan suara digital */
+.welcome-speech-button{min-height:36px;padding:0 13px;border:1px solid #cfe5d4;border-radius:11px;background:#eaf6ed;color:#286b43;font:800 10px 'Nunito',sans-serif;cursor:pointer;white-space:nowrap;transition:background .18s,transform .18s}
+.welcome-speech-button:hover{background:#dff0e3;transform:translateY(-1px)}
+.welcome-speech-button:focus-visible{outline:3px solid #84c99a;outline-offset:3px}
