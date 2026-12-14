@@ -72,12 +72,23 @@
     img.onerror = () => intro.remove();
     intro.append(eyebrow, caption, img);
 
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'school-page-title-wrap';
+    titleWrap.setAttribute('aria-label', 'Judul halaman ' + title);
+
+    const titleIcon = document.createElement('span');
+    titleIcon.className = 'school-page-title-icon';
+    titleIcon.setAttribute('aria-hidden', 'true');
+    titleIcon.innerHTML = '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 12.5c6.3-2.1 12-.9 17 3.2v25c-5-4.1-10.7-5.3-17-3.2v-25Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M41 12.5c-6.3-2.1-12-.9-17 3.2v25c5-4.1 10.7-5.3 17-3.2v-25Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 15.7v25M14 19l5 1.4M14 25l5 1.4M34 19l-5 1.4M34 25l-5 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M34.5 5.5c-5.8.2-9.2 3.1-10.5 8.8 5.8-.2 9.2-3.1 10.5-8.8Z" fill="#7DBB79" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
     const pageHeading = document.createElement('h1');
     pageHeading.className = 'school-page-title';
     pageHeading.textContent = title;
     pageHeading.id = 'schoolPageTitle';
+
+    titleWrap.append(titleIcon, pageHeading);
     main.prepend(intro);
-    main.prepend(pageHeading);
+    main.prepend(titleWrap);
   }
 
   async function render() {
