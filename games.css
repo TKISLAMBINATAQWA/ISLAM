@@ -22,3 +22,14 @@
 .result-stars{margin:10px 0;color:#e5b64e;font-size:34px;letter-spacing:3px}
 #nextQuestion[hidden]{display:none}
 @media(max-width:600px){.game-coach{margin:-5px 0 12px;padding:7px 9px}.game-coach img{width:36px;height:36px}.game-coach p{font-size:10px}.memory-grid{gap:7px;max-width:340px}.memory-card{border-radius:11px}.puzzle-slot{width:46px;height:51px}.puzzle-letter{width:47px;height:49px}}
+
+/* Android-inspired game artwork refresh */
+.card-art{height:124px!important;border-radius:17px!important;background:#fff!important;padding:0!important}
+.card-art img{width:100%;height:100%;display:block;object-fit:cover;border-radius:17px}
+.game-card{border:1px solid rgba(32,75,48,.08)!important;box-shadow:0 7px 22px rgba(27,65,43,.07)}
+.game-card:hover{box-shadow:0 15px 32px rgba(27,65,43,.13)}
+.visual-token-photo{width:clamp(74px,18vw,112px);height:clamp(74px,18vw,112px);object-fit:cover;border-radius:20px;box-shadow:0 7px 18px rgba(25,65,42,.12);background:#f1f7f1}
+.visual-token{padding:0!important;border:0!important;background:transparent!important;min-width:0!important;min-height:0!important}
+.hero-art img{width:min(100%,360px)!important;max-height:300px;object-fit:contain}
+.teacher-note img,.game-coach img{object-fit:contain}
+@media(max-width:600px){.card-art{height:112px!important}.game-card{min-height:205px}}
