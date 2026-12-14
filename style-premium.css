@@ -4725,3 +4725,28 @@ main#main-content{
  .app-category-heading .organization-mascot{width:116px!important}
  .app-category-heading .activity-mascot,.app-category-heading .gallery-mascot{width:110px!important}
 }
+
+
+/* Custom school artwork: home banner and social connection illustration */
+.hero-welcome-banner .hero-background{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+#kontak .social-uma-image{
+  display:block;
+  width:min(100%, 280px);
+  max-height:190px;
+  height:auto;
+  margin:0 auto 17px;
+  object-fit:contain;
+  border-radius:18px;
+}
+@media(max-width:700px){
+  #kontak .social-uma-image{
+    width:min(78%, 230px);
+    max-height:155px;
+    margin-bottom:14px;
+  }
+}
