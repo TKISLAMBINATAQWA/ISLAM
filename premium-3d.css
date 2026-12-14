@@ -395,3 +395,62 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     height:232px!important;
   }
 }
+
+
+/* Welcome section: move the character to the right so it never covers
+   the “HALO, AYAH & BUNDA!” heading or its introductory copy. */
+#tentang > .section-heading.home-character-slot{
+  position:relative!important;
+  box-sizing:border-box!important;
+  max-width:900px!important;
+  min-height:190px!important;
+  padding:24px 210px 24px 28px!important;
+  text-align:left!important;
+  isolation:isolate!important;
+}
+#tentang > .section-heading.home-character-slot > .section-kicker,
+#tentang > .section-heading.home-character-slot > h2,
+#tentang > .section-heading.home-character-slot > p{
+  position:relative!important;
+  z-index:2!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  text-align:left!important;
+}
+#tentang > .section-heading.home-character-slot > p{max-width:620px!important}
+#tentang > .section-heading.home-character-slot > .home-section-character{
+  position:absolute!important;
+  z-index:1!important;
+  right:12px!important;
+  left:auto!important;
+  bottom:0!important;
+  width:180px!important;
+  height:188px!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  pointer-events:none!important;
+}
+@media(max-width:700px){
+  #tentang > .section-heading.home-character-slot{
+    min-height:166px!important;
+    padding:18px 126px 18px 14px!important;
+    text-align:left!important;
+  }
+  #tentang > .section-heading.home-character-slot > .home-section-character{
+    right:0!important;
+    width:120px!important;
+    height:148px!important;
+  }
+  #tentang > .section-heading.home-character-slot > .section-kicker{
+    font-size:9px!important;
+    letter-spacing:.6px!important;
+  }
+  #tentang > .section-heading.home-character-slot > h2{
+    font-size:clamp(22px,5.8vw,30px)!important;
+  }
+  #tentang > .section-heading.home-character-slot > p{
+    font-size:11px!important;
+    line-height:1.55!important;
+  }
+}
