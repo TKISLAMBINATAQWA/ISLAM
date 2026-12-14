@@ -119,7 +119,7 @@
   animals:{title:'Tebak Hewan',kind:'quiz',items:[
    ['Kucing mengeong “meong”. Hewan manakah yang mengeong?','Kucing',['Kucing','Ayam','Sapi','Bebek'],'🐱'],['Hewan besar dengan belalai panjang adalah…','Gajah',['Kelinci','Gajah','Kuda','Kambing'],'🐘'],['Saat pagi terdengar “kukuruyuk”. Itu suara…','Ayam',['Bebek','Sapi','Ayam','Kucing'],'🐓'],['Hewan bertelinga panjang yang suka makan wortel adalah…','Kelinci',['Kelinci','Harimau','Ikan','Burung'],'🐰'],['Susu yang kita minum dapat berasal dari…','Sapi',['Kuda','Sapi','Ayam','Kucing'],'🐄']]
   },
-  hijaiyah:{title:'Huruf Hijaiyah',kind:'hijaiyah',items:['ا','ب','ت','ث','ج','ح']},
+  hijaiyah:{title:'Huruf Hijaiyah',kind:'hijaiyah',items:['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','و','ه','ء','ي']},
   shapes:{title:'Bentuk & Warna',kind:'quiz',items:[
    ['Daun yang sehat biasanya berwarna…','Hijau',['Merah','Biru','Hijau','Ungu'],'🌿'],['Bangun datar dengan tiga sisi disebut…','Segitiga',['Lingkaran','Persegi','Segitiga','Bintang'],'🔺'],['Pisang yang sudah matang biasanya berwarna…','Kuning',['Ungu','Kuning','Biru','Hijau'],'🍌'],['Bentuk roda dan jam dinding umumnya…','Lingkaran',['Persegi','Segitiga','Lingkaran','Persegi panjang'],'🛞'],['Langit cerah pada siang hari tampak berwarna…','Biru',['Merah','Biru','Cokelat','Hitam'],'🌤️']]
   },
@@ -217,26 +217,39 @@
   tile.setAttribute('aria-label','Huruf hijaiyah '+letter);
   return tile;
  }
+ const hijaiyahNames=['Alif','Ba','Ta','Tsa','Jim','Ha','Kha','Dal','Dzal','Ra','Zai','Sin','Syin','Shad','Dhad','Tha','Zha','Ain','Ghain','Fa','Qaf','Kaf','Lam','Mim','Nun','Wau','Ha','Hamzah','Ya'];
  function renderHijaiyah(){
   const target=active.items[index];
+  const name=hijaiyahNames[index]||'huruf hijaiyah';
   playTone('prompt');
-  playTeacherSegment('hijaiyah',index);
-  const letters=['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','و','ه','ء','ي'];
+  // Audio rekaman yang tersedia hanya mencakup enam huruf pertama.
+  if(index<6)playTeacherSegment('hijaiyah',index);
+  const letters=active.items;
   const distractors=shuffle(letters.filter(letter=>letter!==target)).slice(0,3);
   const choices=node('div','answer-grid abc-answer-grid hijaiyah-answer-grid');
-  stage.replaceChildren();
-  stage.setAttribute('aria-label','Pilihan huruf hijaiyah');
-  setCoach('Dengarkan Bu Guru, lalu pilih huruf hijaiyah yang disebutkan.');
+  baseStage('HURUF '+(index+1)+' DARI '+active.items.length,'Ini huruf '+name+'. Pilih huruf yang sama!');
+  const visual=node('div','question-visual hijaiyah-question-visual');
+  visual.append(makeHijaiyahLetterSvg(target));
+  stage.append(visual);
+  stage.setAttribute('aria-label','Huruf '+name+' yang harus dicocokkan: '+target);
+  setCoach('Perhatikan, ini huruf '+name+'. Yuk, cari bentuk huruf yang sama!');
   shuffle([target,...distractors]).forEach(choice=>{
    const btn=node('button','answer-choice abc-answer-choice hijaiyah-answer-choice','');
-   btn.type='button';btn.setAttribute('aria-label','Pilih huruf '+choice);
+   btn.type='button';
+   const choiceName=hijaiyahNames[letters.indexOf(choice)]||'huruf hijaiyah';
+   btn.setAttribute('aria-label','Pilih huruf '+choiceName);
    btn.append(makeHijaiyahLetterSvg(choice));
    btn.addEventListener('click',()=>chooseQuiz(btn,choice,target,choices));
    choices.append(btn);
   });
   stage.append(choices);
-  const feedback=node('p','feedback','');feedback.id='gameFeedback';feedback.setAttribute('aria-live','polite');stage.append(feedback);
-  updateProgress(index,active.items.length);next.hidden=true;next.disabled=true;
+  const feedback=node('p','feedback','');
+  feedback.id='gameFeedback';
+  feedback.setAttribute('aria-live','polite');
+  stage.append(feedback);
+  updateProgress(index,active.items.length);
+  next.hidden=true;
+  next.disabled=true;
  }
  function renderQuiz(){
   const item=active.items[index];playTone('prompt');playTeacherSegment(activeKey,index);
