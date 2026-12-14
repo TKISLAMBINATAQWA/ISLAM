@@ -177,3 +177,31 @@
 .puzzle-illustration{min-height:145px;margin:0 auto 12px;padding:7px 12px;background:radial-gradient(circle at 50% 48%,#fff 0,#f4faf3 72%);border:1px solid #e2eee2;border-radius:22px;max-width:270px}
 .puzzle-illustration svg{display:block;width:190px;height:138px;overflow:visible;filter:drop-shadow(0 8px 9px rgba(41,83,51,.10))}
 @media(max-width:600px){.puzzle-illustration{min-height:126px;max-width:230px}.puzzle-illustration svg{width:165px;height:120px}}
+
+
+/* RESTORE ORIGINAL TRANSPARENT PNG SPRITE ARTWORK */
+.artwork-sprite,.teacher-art-sprite{
+ display:block;
+ background-image:url("games-artwork.png");
+ background-repeat:no-repeat;
+ background-size:300% 300%;
+}
+.sprite-abc{background-position:0 0}
+.sprite-count{background-position:50% 0}
+.sprite-animals{background-position:100% 0}
+.sprite-hijaiyah{background-position:0 50%}
+.sprite-shapes{background-position:50% 50%}
+.sprite-puzzle{background-position:100% 50%}
+.sprite-habits{background-position:0 100%}
+.sprite-memory{background-position:50% 100%}
+.teacher-art-sprite{background-position:100% 100%}
+.card-art .artwork-sprite{width:100%;height:100%;background-size:300% 300%;filter:drop-shadow(0 9px 10px rgba(40,76,48,.12));}
+.hero-art .teacher-hero-art{position:relative;z-index:1;width:min(100%,310px);height:300px;background-size:300% 300%;filter:drop-shadow(0 13px 15px rgba(49,95,61,.12));animation:teacherFloat 4.5s ease-in-out infinite;}
+.teacher-note .teacher-note-art{flex:0 0 75px;width:75px;height:75px;background-size:300% 300%;}
+.game-coach .coach-art{flex:0 0 50px;width:50px;height:50px;background-size:300% 300%;}
+@media(max-width:900px){.hero-art .teacher-hero-art{max-width:260px}}
+@media(max-width:600px){
+ .hero-art .teacher-hero-art{width:210px;height:205px}
+ .teacher-note .teacher-note-art{width:57px;height:57px;flex-basis:57px}
+ .game-coach .coach-art{width:39px;height:39px;flex-basis:39px}
+}
