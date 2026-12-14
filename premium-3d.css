@@ -370,3 +370,28 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     height:230px!important;
   }
 }
+
+
+/* Laptop contact artwork — reduce teacher image one more step. */
+@media(min-width:701px) and (max-width:1100px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:218px!important;
+    padding:18px 210px 18px 22px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:6px!important;
+    width:188px!important;
+    height:208px!important;
+  }
+}
+@media(min-width:1101px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:238px!important;
+    padding:20px 248px 20px 24px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:8px!important;
+    width:228px!important;
+    height:232px!important;
+  }
+}
