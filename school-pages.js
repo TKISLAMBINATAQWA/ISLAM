@@ -112,24 +112,23 @@
       // Hilangkan ornamen kategori yang berulang; satu ilustrasi ringkas berada pada banner.
       content.querySelectorAll('.category-mascot, .category-motif, .organization-teacher-visual, .organization-mascot').forEach(item => item.remove());
 
-      // Buka isi setiap panel dan lepaskan pembungkus .org-disclosure-panel yang hanya
-      // membungkus satu konten. Elemen summary juga tidak diperlukan pada halaman detail.
+      // Hilangkan accordion bertingkat: summary dihapus, tetapi satu panel visual
+      // dipertahankan karena mengatur padding dan latar konten. Dengan begitu tidak ada
+      // details > summary > panel > wrapper tambahan untuk satu isi yang sama.
       content.querySelectorAll('.org-disclosure').forEach(disclosure => {
         disclosure.querySelector('summary')?.remove();
         const panel = disclosure.querySelector(':scope > .org-disclosure-panel');
-        if (panel) disclosure.replaceWith(...panel.childNodes);
+        if (panel) disclosure.replaceWith(panel);
         else disclosure.replaceWith(...disclosure.childNodes);
       });
 
-      // Lepaskan wrapper daftar profil yang tidak menambah fungsi atau tata letak.
-      content.querySelectorAll('.school-info-list').forEach(wrapper => {
-        wrapper.replaceWith(...wrapper.childNodes);
-      });
-
-      // Pastikan elemen konten kategori terbuka dan langsung terbaca.
+      // Pertahankan .school-info-list sebagai grid tata letak; lepaskan hanya lapisan
+      // accordion yang tidak lagi diperlukan. Semua konten dibuka langsung.
       content.querySelectorAll('details').forEach(item => {
         item.open = true;
-        item.replaceWith(...item.childNodes);
+        const panel = item.querySelector(':scope > .org-disclosure-panel');
+        if (panel) item.replaceWith(panel);
+        else item.replaceWith(...item.childNodes);
       });
 
       // Satu section konten langsung di dalam main agar tidak ada lapisan pembungkus berulang.
