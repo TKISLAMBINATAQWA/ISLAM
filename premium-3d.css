@@ -98,3 +98,37 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     height:136px!important;
   }
 }
+
+
+/* CONTACT INTRO — larger teacher artwork, with a reserved text column. */
+body:not(.school-page-body) #kontak .contact-intro-card{
+  min-height:252px!important;
+  padding:20px 282px 20px 22px!important;
+}
+body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+  right:4px!important;
+  bottom:0!important;
+  width:250px!important;
+  height:252px!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:198px!important;
+    padding:15px 166px 15px 14px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:0!important;
+    width:158px!important;
+    height:190px!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:180px!important;
+    padding-right:146px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    width:138px!important;
+    height:168px!important;
+  }
+}
