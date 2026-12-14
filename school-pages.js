@@ -63,6 +63,12 @@
   setMeta('meta[property="og:description"]', 'property', 'og:description', description);
   setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
   setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+  setMeta('meta[property="og:image"]', 'property', 'og:image', window.location.origin + '/web.png');
+  setMeta('meta[property="og:locale"]', 'property', 'og:locale', 'id_ID');
+  setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
+  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', document.title);
+  setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', window.location.origin + '/web.png');
 
   const activeBottomNav = ['profil','visi','misi','tujuan','struktur','program'].includes(section)
     ? 'profil'
