@@ -330,6 +330,7 @@
  function close(){clearGameTimers();activeRun++;stopMusic();stopTeacherSegment();if(audioContext&&audioContext.state==='running')audioContext.suspend();modal.hidden=true;modal.setAttribute('aria-hidden','true');active=null;activeKey=null;memoryLock=false;unlockGamePage()}
  document.querySelectorAll('.card-art img,.hero-art img,.teacher-note img,.game-coach img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}));
  document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('click',()=>start(card.dataset.game)));
+  $('teacherWelcomeSpeak')?.addEventListener('click',()=>speakTeacher('Assalamu’alaikum, teman-teman! Selamat datang di ruang bermain dan belajar TK Islam Bina Taqwa. Yuk, kita belajar sambil bermain bersama Bu Guru!'));
  document.querySelectorAll('[data-close-game]').forEach(el=>el.addEventListener('click',close));
  next.addEventListener('click',()=>{if(!active||active.kind!=='quiz'||!answered)return;if(index<active.items.length-1){index++;render()}else showResults()});
  const dialog=$('gameDialog');
