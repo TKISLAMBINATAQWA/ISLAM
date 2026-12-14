@@ -197,3 +197,20 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     height:226px!important;
   }
 }
+
+
+/* MOBILE CONTACT — teacher artwork sits BEHIND the copy; text stays readable. */
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    position:relative!important;
+    isolation:isolate!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > :not(.home-section-character){
+    position:relative!important;
+    z-index:2!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    z-index:0!important;
+    pointer-events:none!important;
+  }
+}
