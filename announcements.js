@@ -110,6 +110,9 @@
       announcements = data || [];
       readIds = loadReadIds();
       render();
+    } catch (error) {
+      console.warn('Gagal memuat pengumuman:', error);
+      list.innerHTML = '<div class="announcement-empty"><strong>Koneksi pengumuman terputus</strong><p>Periksa jaringan, lalu buka kembali pusat pengumuman.</p></div>';
     } finally {
       list.setAttribute('aria-busy', 'false');
       isLoading = false;
@@ -138,7 +141,8 @@
     panel.setAttribute('aria-hidden', 'true');
     bell.setAttribute('aria-expanded', 'false');
     window.setTimeout(() => { panel.hidden = true; backdrop.hidden = true; }, 220);
-    (returnFocus || bell).focus();
+    const focusTarget = returnFocus && returnFocus !== document.body ? returnFocus : bell;
+    focusTarget.focus();
     returnFocus = null;
   }
   bell.addEventListener('click', () => panel.hidden ? openPanel() : closePanel());
