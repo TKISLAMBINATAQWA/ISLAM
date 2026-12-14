@@ -159,6 +159,43 @@
   const item=config[word];if(item){svg.setAttribute('aria-label',item.label);item.draw(art)}else svg.setAttribute('aria-label','Ilustrasi '+word);
   return svg;
  }
+ function makeTokenSvg(symbol){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('role','img');
+  const labels={'⭐':'bintang','🏀':'bola basket','⚽':'bola','🌼':'bunga','🍎':'apel','🐱':'kucing','🐘':'gajah','🐓':'ayam','🐰':'kelinci','🐄':'sapi','🌿':'daun','🔺':'segitiga','🍌':'pisang','🛞':'roda','🌤️':'matahari berawan','👋':'melambaikan tangan','🤲':'tangan terbuka','🤝':'saling membantu','🧸':'boneka beruang','🙏':'tangan memohon','❤️':'hati','☀️':'matahari','🌙':'bulan'};
+  svg.setAttribute('aria-label','Ilustrasi '+(labels[symbol]||'gambar'));svg.classList.add('visual-token-svg');
+  const el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));svg.append(n);return n};
+  const p=(d,fill,stroke='#765b43',w=3)=>el('path',{d,fill,stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const c=(x,y,r,fill,stroke='#765b43',w=3)=>el('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':w});
+  const e=(x,y,rx,ry,fill,stroke='#765b43',w=3)=>el('ellipse',{cx:x,cy:y,rx,ry,fill,stroke,'stroke-width':w});
+  switch(symbol){
+   case '⭐':p('M50 8 61 36 91 38 68 57 75 87 50 71 25 87 32 57 9 38 39 36Z','#ffd45e','#d99c36',4);break;
+   case '🏀':c(50,50,38,'#f28a35','#a95122',4);p('M13 50H87 M50 12V88 M25 19Q50 50 25 81 M75 19Q50 50 75 81','none','#713e2c',3);break;
+   case '⚽':c(50,50,38,'#fff','#64736a',3);p('M50 31 65 42 59 60 41 60 35 42Z','#34443e','#34443e',2);p('M50 31 50 13 M65 42 84 36 M59 60 70 80 M41 60 30 80 M35 42 16 36','none','#64736a',3);break;
+   case '🌼':c(50,25,13,'#ffd85d','#e4ae3b',2);c(72,38,13,'#ffd85d','#e4ae3b',2);c(72,62,13,'#ffd85d','#e4ae3b',2);c(50,75,13,'#ffd85d','#e4ae3b',2);c(28,62,13,'#ffd85d','#e4ae3b',2);c(28,38,13,'#ffd85d','#e4ae3b',2);c(50,50,14,'#f39b45','#c8782e',2);break;
+   case '🍎':p('M50 31Q25 12 18 42Q12 76 42 88Q50 92 58 88Q88 76 82 42Q75 12 50 31Z','#ed6460','#b84646',3);p('M50 31Q49 17 58 10','none','#765b43',5);p('M55 19Q72 5 79 19Q69 30 55 19Z','#65b878','#388858',2);break;
+   case '🐱':p('M22 43 20 17 42 31Q50 27 58 31L80 17 78 43Q87 58 78 75Q65 91 50 88Q35 91 22 75Q13 58 22 43Z','#f4bd83','#a8784f',3);c(38,56,3,'#34443e','none',0);c(62,56,3,'#34443e','none',0);p('M45 67 50 72 55 67 M50 72Q44 82 39 77 M50 72Q56 82 61 77','none','#80564a',2);break;
+   case '🐘':e(48,61,34,25,'#91b9d1','#527d99',3);c(54,39,26,'#a8c9dc','#527d99',3);e(26,42,17,22,'#78a9c5','#527d99',3);p('M69 48Q88 54 82 77Q78 91 66 83','none','#527d99',10);c(62,35,3,'#34443e','none',0);break;
+   case '🐓':e(49,60,31,24,'#fff0d6','#b48b63',3);c(68,35,19,'#fff0d6','#b48b63',3);p('M57 18Q54 4 64 12Q70 0 76 13Q88 4 84 22Z','#e66b62','#b94a48',2);p('M85 34 99 40 85 46Z','#f2b84e','#b9822c',2);c(73,32,3,'#34443e','none',0);p('M42 81 39 94 M57 81 60 94','none','#b9822c',3);break;
+   case '🐰':e(37,25,11,25,'#f4c9cf','#b77e88',3);e(63,25,11,25,'#f4c9cf','#b77e88',3);c(50,57,34,'#fff0e9','#bd9b91',3);c(39,54,3,'#34443e','none',0);c(61,54,3,'#34443e','none',0);c(50,65,4,'#e78d9c','none',0);p('M50 69Q43 78 38 72 M50 69Q57 78 62 72','none','#80564a',2);break;
+   case '🐄':e(48,62,37,24,'#fff','#8b8b83',3);p('M23 49Q30 34 43 46Q39 60 23 60ZM59 65Q75 51 84 67Q76 82 61 80Z','#454d4b','#454d4b',1);c(72,35,23,'#fff','#8b8b83',3);p('M56 19 50 8 64 16 M83 18 91 7 89 24','none','#9c805f',4);e(72,46,15,10,'#f1a8a4','#c77b7a',2);c(66,33,2.5,'#34443e','none',0);c(79,33,2.5,'#34443e','none',0);break;
+   case '🌿':p('M50 88Q46 51 51 15','none','#478b58',5);p('M49 66Q15 65 18 35Q45 32 49 66Z','#75c77d','#428c59',2);p('M51 48Q83 49 84 19Q57 17 51 48Z','#8bd28b','#428c59',2);break;
+   case '🔺':p('M50 12 91 84H9Z','#f27b68','#c45d4e',4);break;
+   case '🍌':p('M15 31Q43 82 84 28Q88 22 91 29Q81 78 41 86Q20 78 10 39Q8 30 15 31Z','#ffd34f','#d6a52e',4);break;
+   case '🛞':c(50,50,39,'#414e4b','#26332f',4);c(50,50,23,'#d7e4dc','#657a6e',3);c(50,50,9,'#7c9586','#52675a',2);p('M50 11V27 M50 73V89 M11 50H27 M73 50H89 M23 23 35 35 M65 65 77 77 M77 23 65 35 M35 65 23 77','none','#687c70',3);break;
+   case '🌤️':c(40,38,21,'#ffd45d','#e2a83c',3);e(57,66,29,17,'#fff','#c8d8d0',2);c(39,63,16,'#fff','#c8d8d0',2);break;
+   case '👋':p('M34 91Q26 82 29 69L32 44Q33 36 39 39Q43 40 42 47L43 25Q44 17 50 19Q56 20 55 27L55 43 59 21Q61 14 67 17Q73 19 70 27L66 46 73 32Q77 26 82 31Q87 36 82 44L71 73Q65 91 50 94Z','#f1c49f','#b98565',3);break;
+   case '🤲':p('M14 56Q24 47 35 58L48 68Q55 74 50 80Q45 85 38 80L20 69Q11 64 14 56ZM86 56Q76 47 65 58L52 68Q45 74 50 80Q55 85 62 80L80 69Q89 64 86 56Z','#f1c49f','#b98565',3);break;
+   case '🤝':p('M7 39 26 25 45 42 34 57 20 50 7 61Z','#6daedb','#467da5',2);p('M93 39 74 25 55 42 66 57 80 50 93 61Z','#f1c49f','#b98565',2);p('M35 46 47 37 55 43 64 51 55 63 48 57 42 63 34 55Z','#eab98f','#b98565',2);break;
+   case '🧸':e(50,64,28,29,'#c99160','#93633f',3);c(50,38,25,'#d8a675','#93633f',3);c(31,20,11,'#d8a675','#93633f',3);c(69,20,11,'#d8a675','#93633f',3);c(41,36,3,'#3f3934','none',0);c(59,36,3,'#3f3934','none',0);e(50,48,10,7,'#f3d9b7','#93633f',2);break;
+   case '🙏':p('M23 81Q20 67 29 55L40 39Q45 33 50 39Q55 33 60 39L71 55Q80 67 77 81L64 88 50 70 36 88Z','#f1c49f','#b98565',3);p('M50 39 50 70 M38 52 50 64 62 52','none','#b98565',3);break;
+   case '❤️':p('M50 85 15 52Q2 35 17 22Q33 9 50 29Q67 9 83 22Q98 35 85 52Z','#ef6c78','#c34d5d',3);break;
+   case '☀️':c(50,50,25,'#ffd45d','#e2a83c',3);p('M50 7V18 M50 82V93 M7 50H18 M82 50H93 M20 20 28 28 M72 72 80 80 M80 20 72 28 M28 72 20 80','none','#e2a83c',4);break;
+   case '🌙':p('M69 13Q36 23 37 52Q38 81 70 87Q42 99 22 75Q2 50 22 26Q42 5 69 13Z','#f5cb59','#d6a23c',3);break;
+   default:c(50,50,34,'#8dc99a','#4e9364',3);p('M50 26 57 44 76 45 61 57 66 76 50 65 34 76 39 57 24 45 43 44Z','#fff','#fff',1);
+  }
+  return svg;
+ }
  function makeABCLetterSvg(letter,small=false){
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
   const id='abc-letter-gradient-'+(++abcSvgCount);
@@ -250,7 +287,7 @@
    if(activeKey==='abc'){visual.classList.add('abc-question-visual');visual.append(makeABCLetterSvg(item[3]));}
    else{
     const tokens=activeKey==='count'?item[3].trim().split(/\s+/u):[item[3]];
-    tokens.forEach(value=>{const token=node('span','visual-token',value);if(activeKey==='hijaiyah')token.dir='rtl';visual.append(token)});
+    tokens.forEach(value=>visual.append(makeTokenSvg(value)));
     visual.setAttribute('aria-label',activeKey==='count'?'Gambar untuk dihitung: '+tokens.length+' benda':'Ilustrasi soal');
    }
    stage.append(visual);
@@ -314,7 +351,7 @@
  function renderMemory(){playTone('prompt');setCoach('Ingat gambar yang kamu lihat, lalu cari pasangannya!');baseStage('LATIHAN INGATAN','Temukan semua pasangan kartu yang sama!');const tip=node('p','puzzle-hint','Ketuk dua kartu untuk membukanya.');stage.append(tip);const deck=shuffle(active.items.flatMap((item,i)=>[{symbol:item[0],name:item[1],pair:i},{symbol:item[0],name:item[1],pair:i}]));const grid=node('div','memory-grid');grid.id='memoryGrid';deck.forEach((card,i)=>{const btn=node('button','memory-card','?');btn.type='button';btn.dataset.pair=String(card.pair);btn.dataset.symbol=card.symbol;btn.dataset.name=card.name;btn.setAttribute('aria-label','Kartu tertutup '+(i+1));btn.addEventListener('click',()=>flipMemory(btn));grid.append(btn)});stage.append(grid);const feedback=node('p','feedback','');feedback.id='memoryFeedback';stage.append(feedback);next.hidden=true;updateProgress(0,active.items.length);setCoach('Ingat gambar yang kamu lihat, lalu cari pasangannya!');}
  function flipMemory(btn){
   if(memoryLock||btn.disabled||btn.classList.contains('revealed'))return;
-  btn.classList.add('revealed');btn.textContent=btn.dataset.symbol;btn.setAttribute('aria-label',btn.dataset.name);
+  btn.classList.add('revealed');btn.replaceChildren(makeTokenSvg(btn.dataset.symbol));btn.setAttribute('aria-label',btn.dataset.name);
   if(!memoryFirst){memoryFirst=btn;playTeacherSegment('memory',Number(btn.dataset.pair));return}
   rounds++;
   if(memoryFirst.dataset.pair===btn.dataset.pair){
