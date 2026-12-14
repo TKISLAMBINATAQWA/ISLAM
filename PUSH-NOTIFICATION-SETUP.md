@@ -3,7 +3,7 @@
 Fitur lonceng/pusat pengumuman tetap berjalan seperti biasa. Langkah berikut mengaktifkan notifikasi sistem HP (termasuk saat website tidak dibuka).
 
 ## 1. Jalankan SQL
-Buka Supabase Dashboard → SQL Editor. Jalankan seluruh isi file `supabase-announcements.sql` yang sudah memuat tabel pengumuman dan tambahan `school_push_subscriptions` serta fungsi pendaftaran subscription.
+Buka Supabase Dashboard → SQL Editor. Jalankan seluruh isi file `supabase-announcements.sql` yang sudah memuat tabel pengumuman, `school_push_subscriptions`, dan fungsi pendaftaran subscription. Jika SQL pernah dijalankan sebelumnya, jalankan kembali file versi terbaru ini agar validasi endpoint push yang lebih ketat ikut diterapkan.
 
 ## 2. Buat pasangan VAPID
 Di komputer yang memiliki Node.js, jalankan:
@@ -15,7 +15,7 @@ npx web-push generate-vapid-keys
 Simpan kedua nilai dengan aman. **Public key** boleh ada di website; **private key jangan pernah dimasukkan ke GitHub atau file frontend.**
 
 ## 3. Isi public key di website
-Buka `push-config.js` dan ganti `GANTI_DENGAN_VAPID_PUBLIC_KEY` dengan nilai Public Key yang dihasilkan.
+Public VAPID key sudah diisi pada `push-config.js`. Jika membuat pasangan VAPID baru, ganti nilai `TK_PUSH_VAPID_PUBLIC_KEY` di file tersebut dengan Public Key baru. Pastikan nilainya sama dengan `VAPID_PUBLIC_KEY` di Supabase Secrets.
 
 ## 4. Pasang secret dan deploy Edge Function
 Pasang Supabase CLI, lalu jalankan dari folder proyek lokal yang sudah terhubung ke project Supabase:
