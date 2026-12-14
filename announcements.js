@@ -14,6 +14,8 @@
   const client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
   let announcements = [];
   let readIds = loadReadIds();
+  let returnFocus = null;
+  let isLoading = false;
 
   function loadReadIds() {
     try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); }
@@ -92,41 +94,76 @@
     updateBadge();
   }
   async function load() {
+    if (isLoading || document.visibilityState === 'hidden') return;
+    isLoading = true;
+    list.setAttribute('aria-busy', 'true');
     list.innerHTML = '<div class="announcement-loading"><span class="announcement-loader"></span> Memuat pengumuman...</div>';
-    const { data, error } = await client.from('school_announcements')
-      .select('id,title,body,created_at,published_at')
-      .eq('is_published', true)
-      .order('published_at', { ascending: false });
-    if (error) {
-      list.innerHTML = '<div class="announcement-empty"><strong>Pengumuman belum dapat dimuat</strong><p>Silakan coba beberapa saat lagi.</p></div>';
-      return;
+    try {
+      const { data, error } = await client.from('school_announcements')
+        .select('id,title,body,created_at,published_at')
+        .eq('is_published', true)
+        .order('published_at', { ascending: false });
+      if (error) {
+        list.innerHTML = '<div class="announcement-empty"><strong>Pengumuman belum dapat dimuat</strong><p>Silakan coba beberapa saat lagi.</p></div>';
+        return;
+      }
+      announcements = data || [];
+      readIds = loadReadIds();
+      render();
+    } finally {
+      list.setAttribute('aria-busy', 'false');
+      isLoading = false;
     }
-    announcements = data || [];
-    readIds = loadReadIds();
-    render();
   }
   function openPanel() {
+    if (!panel.hidden) return;
+    returnFocus = document.activeElement;
     panel.hidden = false;
     backdrop.hidden = false;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
     requestAnimationFrame(() => {
       panel.classList.add('is-visible');
       backdrop.classList.add('is-visible');
       panel.setAttribute('aria-hidden', 'false');
       bell.setAttribute('aria-expanded', 'true');
+      closeButton?.focus();
     });
     load();
   }
   function closePanel() {
+    if (panel.hidden) return;
     panel.classList.remove('is-visible');
     backdrop.classList.remove('is-visible');
     panel.setAttribute('aria-hidden', 'true');
     bell.setAttribute('aria-expanded', 'false');
     window.setTimeout(() => { panel.hidden = true; backdrop.hidden = true; }, 220);
+    (returnFocus || bell).focus();
+    returnFocus = null;
   }
   bell.addEventListener('click', () => panel.hidden ? openPanel() : closePanel());
   closeButton?.addEventListener('click', closePanel);
   backdrop?.addEventListener('click', closePanel);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) closePanel(); });
+  document.addEventListener('keydown', event => {
+    if (panel.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closePanel();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...panel.querySelectorAll('button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   window.addEventListener('storage', event => {
     if (event.key === READ_KEY) { readIds = loadReadIds(); updateBadge(); }
   });
@@ -219,5 +256,10 @@
 
   if (window.location.hash === '#announcementBell') openPanel();
   else load();
-  window.setInterval(load, 120000);
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible') load();
+  }, 120000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') load();
+  });
 })();
