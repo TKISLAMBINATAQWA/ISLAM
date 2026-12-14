@@ -280,3 +280,16 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     height:188px!important;
   }
 }
+
+
+/* MOBILE CONTACT — shift the teacher artwork slightly toward the left. */
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:18px!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:14px!important;
+  }
+}
