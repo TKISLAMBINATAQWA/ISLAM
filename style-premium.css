@@ -4884,24 +4884,31 @@ main#main-content{
   filter:drop-shadow(0 8px 12px rgba(35,86,52,.13))!important;
   pointer-events:none!important;
 }
+/* Keep Aybun beside the copy on desktop and mobile */
+.welcome .section-heading .welcome-character{
+  top:50%!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+}
 @media(max-width:700px){
   .welcome .section-heading{
     min-height:0!important;
     margin-bottom:17px!important;
-    padding:21px 16px 116px!important;
+    padding:20px 104px 20px 16px!important;
     border-radius:19px!important;
   }
   .welcome .section-heading .section-kicker{font-size:9px!important;margin-bottom:9px!important}
-  .welcome .section-heading h2{font-size:26px!important;line-height:1.16!important;letter-spacing:-.7px!important}
-  .welcome .section-heading p{font-size:12px!important;line-height:1.65!important}
+  .welcome .section-heading h2{font-size:25px!important;line-height:1.16!important;letter-spacing:-.7px!important}
+  .welcome .section-heading p{font-size:11px!important;line-height:1.55!important}
   .welcome .section-heading p br{display:none!important}
   .welcome .section-heading .welcome-character{
-    width:112px!important;height:118px!important;
-    right:50%!important;bottom:-1px!important;
-    transform:translateX(50%)!important;
+    width:96px!important;height:116px!important;
+    right:5px!important;top:50%!important;
+    bottom:auto!important;transform:translateY(-50%)!important;
   }
 }
 @media(max-width:380px){
-  .welcome .section-heading{padding-left:14px!important;padding-right:14px!important}
-  .welcome .section-heading h2{font-size:24px!important}
+  .welcome .section-heading{padding-left:13px!important;padding-right:88px!important}
+  .welcome .section-heading h2{font-size:22px!important}
+  .welcome .section-heading .welcome-character{width:82px!important;height:104px!important;right:3px!important}
 }
