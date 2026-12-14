@@ -4824,3 +4824,41 @@ main#main-content{
   }
   #announcementPanel .announcement-panel-head .announcement-close{top:10px!important;right:10px!important}
 }
+
+
+/* Welcome section — Aybun character accent */
+.welcome .section-heading{
+  position:relative!important;
+  isolation:isolate!important;
+  padding:clamp(12px,2vw,22px) clamp(138px,17vw,190px) clamp(18px,2.5vw,28px)!important;
+  min-height:190px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.welcome .section-heading .welcome-character{
+  position:absolute!important;
+  right:clamp(8px,3vw,34px)!important;
+  bottom:0!important;
+  width:clamp(118px,15vw,174px)!important;
+  height:clamp(138px,17vw,190px)!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  display:block!important;
+  z-index:1!important;
+  filter:drop-shadow(0 9px 12px rgba(35,86,52,.14))!important;
+  pointer-events:none!important;
+}
+@media(max-width:700px){
+  .welcome .section-heading{
+    min-height:0!important;
+    padding:12px 8px 104px!important;
+  }
+  .welcome .section-heading .welcome-character{
+    width:108px!important;height:112px!important;
+    right:50%!important;bottom:-2px!important;
+    transform:translateX(50%)!important;
+  }
+  .welcome .section-heading p br{display:none!important}
+}
