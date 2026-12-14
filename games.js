@@ -146,55 +146,12 @@
  function updateProgress(done,total){progress.style.width=Math.round(done/total*100)+'%'}
  let abcSvgCount=0;
  function makePuzzleIllustration(word){
-  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 180 130');svg.setAttribute('role','img');
-  const config={
-   BUKU:{label:'Ilustrasi buku',draw(g){shape(g,'rect',{x:35,y:25,width:52,height:78,rx:8,fill:'#ffca58',stroke:'#d99736','stroke-width':3});shape(g,'rect',{x:91,y:25,width:52,height:78,rx:8,fill:'#73c99a',stroke:'#42966a','stroke-width':3});shape(g,'path',{d:'M89 30 Q90 22 90 20 L90 106 Q90 98 89 98',stroke:'#fff', 'stroke-width':5,fill:'none'});[43,51,59].forEach(y=>shape(g,'path',{d:'M45 '+y+' H77',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'}));[43,51,59].forEach(y=>shape(g,'path',{d:'M101 '+y+' H133',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'}));}},
-   BOLA:{label:'Ilustrasi bola',draw(g){shape(g,'circle',{cx:90,cy:65,r:48,fill:'#ff8a55',stroke:'#d95d43','stroke-width':4});shape(g,'path',{d:'M90 17 Q55 38 55 65 Q55 91 90 113 M90 17 Q125 38 125 65 Q125 91 90 113 M43 42 Q90 57 137 42 M43 88 Q90 73 137 88',fill:'none',stroke:'#fff','stroke-width':4,'stroke-linecap':'round'});}},
-   SAPI:{label:'Ilustrasi sapi',draw(g){shape(g,'path',{d:'M48 42 Q35 23 24 34 L34 59 M132 42 Q145 23 156 34 L146 59',fill:'#f5d7b0',stroke:'#9b7654','stroke-width':4});shape(g,'rect',{x:40,y:39,width:100,height:64,rx:25,fill:'#fff',stroke:'#9b7654','stroke-width':4});shape(g,'path',{d:'M52 47 Q72 37 80 55 Q70 72 50 69 Z M105 77 Q126 62 135 80 Q126 96 108 94 Z',fill:'#444'});shape(g,'ellipse',{cx:90,cy:83,rx:28,ry:18,fill:'#f2a7a0'});shape(g,'circle',{cx:72,cy:65,r:4,fill:'#333'});shape(g,'circle',{cx:108,cy:65,r:4,fill:'#333'});shape(g,'path',{d:'M81 84 Q90 91 99 84',stroke:'#a65b60','stroke-width':3,fill:'none','stroke-linecap':'round'});}},
-   IBU:{label:'Ilustrasi ibu dan anak',draw(g){shape(g,'circle',{cx:70,cy:38,r:20,fill:'#f0bd91'});shape(g,'path',{d:'M49 38 Q48 12 72 13 Q94 15 91 43 Q80 25 58 30 Z',fill:'#6a493d'});shape(g,'path',{d:'M40 112 Q39 63 70 62 Q101 63 101 112 Z',fill:'#67b98b'});shape(g,'circle',{cx:119,cy:62,r:15,fill:'#f2c49e'});shape(g,'path',{d:'M104 62 Q105 42 121 44 Q139 45 137 66 Q124 52 110 56 Z',fill:'#79523f'});shape(g,'path',{d:'M101 112 Q101 78 120 78 Q143 78 145 112 Z',fill:'#f2a65e'});shape(g,'path',{d:'M86 77 Q101 72 109 84',stroke:'#f0bd91','stroke-width':8,fill:'none','stroke-linecap':'round'});}}
-  };
-  function shape(parent,tag,attrs){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));parent.append(el);return el}
-  const bg=shape(svg,'circle',{cx:90,cy:65,r:59,fill:'#f1f8ed'});const art=shape(svg,'g',{});
-  const item=config[word];if(item){svg.setAttribute('aria-label',item.label);item.draw(art)}else svg.setAttribute('aria-label','Ilustrasi '+word);
-  return svg;
+  const files={BUKU:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=420&q=85',BOLA:'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=420&q=85',SAPI:'https://images.unsplash.com/photo-1516467508483-a7212fээс1f?auto=format&fit=crop&w=420&q=85',IBU:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=420&q=85'};
+  const img=document.createElement('img');img.className='visual-token-photo';img.alt='Gambar '+word;img.src=files[word]||files.BUKU;img.loading='lazy';return img;
  }
  function makeTokenSvg(symbol){
-  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('role','img');
-  const labels={'⭐':'bintang','🏀':'bola basket','⚽':'bola','🌼':'bunga','🍎':'apel','🐱':'kucing','🐘':'gajah','🐓':'ayam','🐰':'kelinci','🐄':'sapi','🌿':'daun','🔺':'segitiga','🍌':'pisang','🛞':'roda','🌤️':'matahari berawan','👋':'melambaikan tangan','🤲':'tangan terbuka','🤝':'saling membantu','🧸':'boneka beruang','🙏':'tangan memohon','❤️':'hati','☀️':'matahari','🌙':'bulan'};
-  svg.setAttribute('aria-label','Ilustrasi '+(labels[symbol]||'gambar'));svg.classList.add('visual-token-svg');
-  const el=(tag,attrs)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));svg.append(n);return n};
-  const p=(d,fill,stroke='#765b43',w=3)=>el('path',{d,fill,stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
-  const c=(x,y,r,fill,stroke='#765b43',w=3)=>el('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':w});
-  const e=(x,y,rx,ry,fill,stroke='#765b43',w=3)=>el('ellipse',{cx:x,cy:y,rx,ry,fill,stroke,'stroke-width':w});
-  switch(symbol){
-   case '⭐':p('M50 8 61 36 91 38 68 57 75 87 50 71 25 87 32 57 9 38 39 36Z','#ffd45e','#d99c36',4);break;
-   case '🏀':c(50,50,38,'#f28a35','#a95122',4);p('M13 50H87 M50 12V88 M25 19Q50 50 25 81 M75 19Q50 50 75 81','none','#713e2c',3);break;
-   case '⚽':c(50,50,38,'#fff','#64736a',3);p('M50 31 65 42 59 60 41 60 35 42Z','#34443e','#34443e',2);p('M50 31 50 13 M65 42 84 36 M59 60 70 80 M41 60 30 80 M35 42 16 36','none','#64736a',3);break;
-   case '🌼':c(50,25,13,'#ffd85d','#e4ae3b',2);c(72,38,13,'#ffd85d','#e4ae3b',2);c(72,62,13,'#ffd85d','#e4ae3b',2);c(50,75,13,'#ffd85d','#e4ae3b',2);c(28,62,13,'#ffd85d','#e4ae3b',2);c(28,38,13,'#ffd85d','#e4ae3b',2);c(50,50,14,'#f39b45','#c8782e',2);break;
-   case '🍎':p('M50 31Q25 12 18 42Q12 76 42 88Q50 92 58 88Q88 76 82 42Q75 12 50 31Z','#ed6460','#b84646',3);p('M50 31Q49 17 58 10','none','#765b43',5);p('M55 19Q72 5 79 19Q69 30 55 19Z','#65b878','#388858',2);break;
-   case '🐱':p('M22 43 20 17 42 31Q50 27 58 31L80 17 78 43Q87 58 78 75Q65 91 50 88Q35 91 22 75Q13 58 22 43Z','#f4bd83','#a8784f',3);c(38,56,3,'#34443e','none',0);c(62,56,3,'#34443e','none',0);p('M45 67 50 72 55 67 M50 72Q44 82 39 77 M50 72Q56 82 61 77','none','#80564a',2);break;
-   case '🐘':e(48,61,34,25,'#91b9d1','#527d99',3);c(54,39,26,'#a8c9dc','#527d99',3);e(26,42,17,22,'#78a9c5','#527d99',3);p('M69 48Q88 54 82 77Q78 91 66 83','none','#527d99',10);c(62,35,3,'#34443e','none',0);break;
-   case '🐓':e(49,60,31,24,'#fff0d6','#b48b63',3);c(68,35,19,'#fff0d6','#b48b63',3);p('M57 18Q54 4 64 12Q70 0 76 13Q88 4 84 22Z','#e66b62','#b94a48',2);p('M85 34 99 40 85 46Z','#f2b84e','#b9822c',2);c(73,32,3,'#34443e','none',0);p('M42 81 39 94 M57 81 60 94','none','#b9822c',3);break;
-   case '🐰':e(37,25,11,25,'#f4c9cf','#b77e88',3);e(63,25,11,25,'#f4c9cf','#b77e88',3);c(50,57,34,'#fff0e9','#bd9b91',3);c(39,54,3,'#34443e','none',0);c(61,54,3,'#34443e','none',0);c(50,65,4,'#e78d9c','none',0);p('M50 69Q43 78 38 72 M50 69Q57 78 62 72','none','#80564a',2);break;
-   case '🐄':e(48,62,37,24,'#fff','#8b8b83',3);p('M23 49Q30 34 43 46Q39 60 23 60ZM59 65Q75 51 84 67Q76 82 61 80Z','#454d4b','#454d4b',1);c(72,35,23,'#fff','#8b8b83',3);p('M56 19 50 8 64 16 M83 18 91 7 89 24','none','#9c805f',4);e(72,46,15,10,'#f1a8a4','#c77b7a',2);c(66,33,2.5,'#34443e','none',0);c(79,33,2.5,'#34443e','none',0);break;
-   case '🌿':p('M50 88Q46 51 51 15','none','#478b58',5);p('M49 66Q15 65 18 35Q45 32 49 66Z','#75c77d','#428c59',2);p('M51 48Q83 49 84 19Q57 17 51 48Z','#8bd28b','#428c59',2);break;
-   case '🔺':p('M50 12 91 84H9Z','#f27b68','#c45d4e',4);break;
-   case '🍌':p('M15 31Q43 82 84 28Q88 22 91 29Q81 78 41 86Q20 78 10 39Q8 30 15 31Z','#ffd34f','#d6a52e',4);break;
-   case '🛞':c(50,50,39,'#414e4b','#26332f',4);c(50,50,23,'#d7e4dc','#657a6e',3);c(50,50,9,'#7c9586','#52675a',2);p('M50 11V27 M50 73V89 M11 50H27 M73 50H89 M23 23 35 35 M65 65 77 77 M77 23 65 35 M35 65 23 77','none','#687c70',3);break;
-   case '🌤️':c(40,38,21,'#ffd45d','#e2a83c',3);e(57,66,29,17,'#fff','#c8d8d0',2);c(39,63,16,'#fff','#c8d8d0',2);break;
-   case '👋':p('M34 91Q26 82 29 69L32 44Q33 36 39 39Q43 40 42 47L43 25Q44 17 50 19Q56 20 55 27L55 43 59 21Q61 14 67 17Q73 19 70 27L66 46 73 32Q77 26 82 31Q87 36 82 44L71 73Q65 91 50 94Z','#f1c49f','#b98565',3);break;
-   case '🤲':p('M14 56Q24 47 35 58L48 68Q55 74 50 80Q45 85 38 80L20 69Q11 64 14 56ZM86 56Q76 47 65 58L52 68Q45 74 50 80Q55 85 62 80L80 69Q89 64 86 56Z','#f1c49f','#b98565',3);break;
-   case '🤝':p('M7 39 26 25 45 42 34 57 20 50 7 61Z','#6daedb','#467da5',2);p('M93 39 74 25 55 42 66 57 80 50 93 61Z','#f1c49f','#b98565',2);p('M35 46 47 37 55 43 64 51 55 63 48 57 42 63 34 55Z','#eab98f','#b98565',2);break;
-   case '🧸':e(50,64,28,29,'#c99160','#93633f',3);c(50,38,25,'#d8a675','#93633f',3);c(31,20,11,'#d8a675','#93633f',3);c(69,20,11,'#d8a675','#93633f',3);c(41,36,3,'#3f3934','none',0);c(59,36,3,'#3f3934','none',0);e(50,48,10,7,'#f3d9b7','#93633f',2);break;
-   case '🙏':p('M23 81Q20 67 29 55L40 39Q45 33 50 39Q55 33 60 39L71 55Q80 67 77 81L64 88 50 70 36 88Z','#f1c49f','#b98565',3);p('M50 39 50 70 M38 52 50 64 62 52','none','#b98565',3);break;
-   case '❤️':p('M50 85 15 52Q2 35 17 22Q33 9 50 29Q67 9 83 22Q98 35 85 52Z','#ef6c78','#c34d5d',3);break;
-   case '☀️':c(50,50,25,'#ffd45d','#e2a83c',3);p('M50 7V18 M50 82V93 M7 50H18 M82 50H93 M20 20 28 28 M72 72 80 80 M80 20 72 28 M28 72 20 80','none','#e2a83c',4);break;
-   case '🌙':p('M69 13Q36 23 37 52Q38 81 70 87Q42 99 22 75Q2 50 22 26Q42 5 69 13Z','#f5cb59','#d6a23c',3);break;
-   default:c(50,50,34,'#8dc99a','#4e9364',3);p('M50 26 57 44 76 45 61 57 66 76 50 65 34 76 39 57 24 45 43 44Z','#fff','#fff',1);
-  }
-  return svg;
+  const images={'⭐':'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=240&q=80','🏀':'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=240&q=80','⚽':'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=240&q=80','🌼':'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=240&q=80','🍎':'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=240&q=80','🐱':'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=240&q=80','🐘':'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=240&q=80','🐓':'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=240&q=80','🐰':'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=240&q=80','🐄':'https://images.unsplash.com/photo-1516467508483-a7212f?auto=format&fit=crop&w=240&q=80','🌿':'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=240&q=80','🔺':'https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=240&q=80','🍌':'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=240&q=80','🛞':'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=240&q=80','🌤️':'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=240&q=80','👋':'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=240&q=80','🤲':'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=240&q=80','🤝':'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=240&q=80','🧸':'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=240&q=80','🙏':'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=240&q=80','❤️':'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=240&q=80','☀️':'https://images.unsplash.com/photo-150 солне?auto=format&fit=crop&w=240&q=80','🌙':'https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=240&q=80'};
+  const img=document.createElement('img');img.className='visual-token-photo';img.alt='Gambar pembelajaran';img.src=images[symbol]||images['⭐'];img.loading='lazy';return img;
  }
  function makeABCLetterSvg(letter,small=false){
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
