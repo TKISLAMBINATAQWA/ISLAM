@@ -2309,3 +2309,21 @@
   .school-page-main .school-page-title-icon svg{width:30px!important;height:30px!important}
   .school-page-main .school-page-title{max-width:calc(100% - 56px)!important;font-size:22px!important}
 }
+
+
+/* SCHOOL PAGE CHARACTERS — enlarged modestly, bounded by their intro cards. */
+.school-page-main .school-visual-image{width:166px!important;height:138px!important;max-width:100%!important;object-fit:contain!important}
+.organization-category-heading{overflow:hidden!important;padding-right:clamp(132px,21vw,218px)!important}
+.organization-teacher-visual{width:clamp(128px,19vw,202px)!important;height:clamp(156px,22vw,216px)!important;max-width:42%!important;max-height:96%!important;object-fit:contain!important}
+@media(max-width:760px){
+ .school-page-main .school-visual-intro{grid-template-columns:minmax(0,1fr) 104px!important;overflow:hidden!important}
+ .school-page-main .school-visual-image{width:104px!important;height:98px!important;max-width:100%!important}
+ .organization-category-heading{padding-right:112px!important;min-height:150px!important;overflow:hidden!important}
+ .organization-teacher-visual{right:0!important;width:112px!important;height:140px!important;max-width:40%!important;max-height:94%!important}
+}
+@media(max-width:380px){
+ .school-page-main .school-visual-intro{grid-template-columns:minmax(0,1fr) 88px!important}
+ .school-page-main .school-visual-image{width:88px!important;height:84px!important}
+ .organization-category-heading{padding-right:98px!important}
+ .organization-teacher-visual{width:98px!important;height:124px!important;max-width:38%!important}
+}
