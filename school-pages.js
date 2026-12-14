@@ -9,14 +9,60 @@
     galeri: 'Galeri Kenangan',
     program: 'Program Pembelajaran'
   };
+  const pageDescriptions = {
+    profil: 'Kenali profil, lingkungan belajar, dan identitas TK Islam Bina Taqwa di Otak Bangket, Sikur, Lombok Timur.',
+    visi: 'Visi TK Islam Bina Taqwa: membangun generasi peduli lingkungan, berbudaya, cerdas, dan berkarakter Islami.',
+    misi: 'Pelajari misi pendidikan TK Islam Bina Taqwa dalam membangun adab, kepedulian, budaya, dan kemampuan anak.',
+    tujuan: 'Tujuan pendidikan TK Islam Bina Taqwa untuk mendampingi perkembangan anak secara menyeluruh.',
+    struktur: 'Kenali keluarga besar, pimpinan, pengurus, dan tenaga pendidik TK Islam Bina Taqwa.',
+    kegiatan: 'Lihat dokumentasi kegiatan belajar, bermain, dan pengalaman anak-anak TK Islam Bina Taqwa.',
+    galeri: 'Galeri foto kegiatan dan momen penting keluarga besar TK Islam Bina Taqwa.',
+    program: 'Program pembelajaran TK Islam Bina Taqwa: agama, seni dan kreativitas, logika dan bahasa, serta motorik.'
+  };
   const section = new URLSearchParams(window.location.search).get('section') || 'profil';
   const main = document.getElementById('schoolPageContent');
+  if (!main) return;
   const title = pageTitles[section];
+  function showPageError(message) {
+    const box = document.createElement('div');
+    box.className = 'school-page-error';
+    const copy = document.createElement('p');
+    copy.textContent = message;
+    const back = document.createElement('a');
+    back.className = 'school-page-back';
+    back.href = 'index.html#menuSekolah';
+    back.textContent = 'Kembali ke Menu Sekolah';
+    box.append(copy, back);
+    main.replaceChildren(box);
+  }
+  function setMeta(selector, attribute, value, content) {
+    let element = document.head.querySelector(selector);
+    if (!element) {
+      element = document.createElement('meta');
+      element.setAttribute(attribute, value);
+      document.head.appendChild(element);
+    }
+    element.setAttribute('content', content);
+  }
   if (!title) {
-    main.innerHTML = '<div class="school-page-error">Halaman yang diminta tidak ditemukan. Silakan kembali ke Menu Sekolah.</div>';
+    showPageError('Halaman yang diminta tidak ditemukan. Silakan kembali ke Menu Sekolah.');
     return;
   }
   document.title = title + ' | TK Islam Bina Taqwa';
+  const description = pageDescriptions[section] || pageDescriptions.profil;
+  const canonicalUrl = window.location.origin + window.location.pathname + '?section=' + encodeURIComponent(section);
+  let canonical = document.head.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    document.head.appendChild(canonical);
+  }
+  canonical.href = canonicalUrl;
+  setMeta('meta[name="description"]', 'name', 'description', description);
+  setMeta('meta[property="og:title"]', 'property', 'og:title', document.title);
+  setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+  setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
+  setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
 
   const activeBottomNav = ['profil','visi','misi','tujuan','struktur','program'].includes(section)
     ? 'profil'
@@ -160,7 +206,7 @@
         await loadScript('public-gallery.js');
       }
     } catch (error) {
-      main.innerHTML = '<div class="school-page-error">' + (error.message || 'Terjadi kendala saat memuat halaman.') + '<br><br><a class="school-page-back" href="index.html#menuSekolah">Kembali ke Menu Sekolah</a></div>';
+      showPageError(error.message || 'Terjadi kendala saat memuat halaman.');
     }
   }
 
