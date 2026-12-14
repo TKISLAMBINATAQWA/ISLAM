@@ -146,7 +146,7 @@
  function updateProgress(done,total){progress.style.width=Math.round(done/total*100)+'%'}
  let abcSvgCount=0;
  function makePuzzleIllustration(word){
-  const files={BUKU:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=420&q=85',BOLA:'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=420&q=85',SAPI:'https://images.unsplash.com/photo-1516467508483-a7212fээс1f?auto=format&fit=crop&w=420&q=85',IBU:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=420&q=85'};
+  const files={BUKU:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=420&q=85',BOLA:'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=420&q=85',SAPI:'https://images.unsplash.com/photo-1459262838948-3e2de6c1ec80?auto=format&fit=crop&w=420&q=85',IBU:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=420&q=85'};
   const img=document.createElement('img');img.className='visual-token-photo';img.alt='Gambar '+word;img.src=files[word]||files.BUKU;img.loading='lazy';return img;
  }
  function makeTokenSvg(symbol){
