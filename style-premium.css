@@ -4787,3 +4787,40 @@ main#main-content{
  .enroll-illustration{flex:0 0 58px!important;width:58px!important;height:58px!important;margin:2px 0 0!important;border-radius:16px!important}
  .enroll-content a.button,.enroll-content a.button-primary{min-height:46px!important;padding:11px 17px!important;font-size:12px!important}
 }
+
+
+/* Announcement panel character — use the supplied ann.png asset */
+#announcementPanel .announcement-panel-head{
+  position:relative!important;
+  padding-right:112px!important;
+  min-height:112px!important;
+}
+#announcementPanel .announcement-panel-head .home-section-character{
+  position:absolute!important;
+  right:42px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:block!important;
+  width:76px!important;
+  height:82px!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  margin:0!important;
+  z-index:1!important;
+  filter:drop-shadow(0 5px 8px rgba(34,76,48,.13))!important;
+  pointer-events:none!important;
+}
+#announcementPanel .announcement-panel-head .announcement-close{
+  position:absolute!important;
+  top:13px!important;
+  right:13px!important;
+  z-index:2!important;
+}
+@media(max-width:520px){
+  #announcementPanel .announcement-panel-head{padding:16px 92px 14px 17px!important;min-height:100px!important}
+  #announcementPanel .announcement-panel-head .home-section-character{
+    right:39px!important;width:62px!important;height:68px!important;
+  }
+  #announcementPanel .announcement-panel-head .announcement-close{top:10px!important;right:10px!important}
+}
