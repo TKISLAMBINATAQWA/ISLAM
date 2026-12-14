@@ -259,7 +259,7 @@
    setCoach('Tidak apa-apa. Cari jawaban yang benar. Bu Guru yakin kamu bisa!');
    return;
   }
-  answered=true;score++;playTone('correct');const finalQuestion=index===active.items.length-1;else setCoach('Selamat! Kamu menjawab semua soal dengan benar. Ayo pilih game lainnya!');
+  answered=true;score++;playTone('correct');const finalQuestion=index===active.items.length-1;if(finalQuestion)setCoach('Selamat! Kamu menjawab semua soal dengan benar. Ayo pilih game lainnya!');
   container.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b===button)b.classList.add('correct')});
   feedback.textContent=randomPraise();
   if(!finalQuestion)setCoach(randomPraise()+' Dengarkan Bu Guru, ya!');
@@ -277,7 +277,7 @@
   const answer=selected.map(x=>x.letter).join('');const feedback=$('puzzleFeedback');
   if(answer===item.word){
    if(slots.classList.contains('solved'))return;
-   stopTeacherSegment();score++;playTone('correct');const finalPuzzle=index===active.items.length-1;else setCoach('Selamat! Semua susunan kata berhasil kamu selesaikan. Ayo pilih game lainnya!');
+   stopTeacherSegment();score++;playTone('correct');const finalPuzzle=index===active.items.length-1;if(finalPuzzle)setCoach('Selamat! Semua susunan kata berhasil kamu selesaikan. Ayo pilih game lainnya!');
    feedback.textContent=randomPraise()+' Kata '+item.word+' benar!';playTeacherFeedback('correct',feedback.textContent);
    if(!finalPuzzle)setCoach(randomPraise()+' Kata berhasil disusun!');
    slots.classList.add('solved');bank.querySelectorAll('button').forEach(b=>b.disabled=true);const resetButton=stage.querySelector('.puzzle-reset');if(resetButton)resetButton.disabled=true;
@@ -292,7 +292,7 @@
    puzzleResetTimer=scheduleGame(()=>{if(!active||active.kind!=='puzzle'||slots.classList.contains('solved'))return;selected=[];[...slots.children].forEach(slot=>{slot.textContent='?';slot.classList.remove('filled')});bank.querySelectorAll('button').forEach(b=>b.disabled=false);puzzleResetTimer=null;},900);
   }
  }
- function renderMemory(){playTone('prompt');setCoach('Ingat gambar yang kamu lihat, lalu cari pasangannya!');baseStage('LATIHAN INGATAN','Temukan semua pasangan kartu yang sama!');const tip=node('p','puzzle-hint','Ketuk dua kartu untuk membukanya.');stage.append(tip);const deck=shuffle(active.items.flatMap((item,i)=>[{symbol:item[0],name:item[1],pair:i},{symbol:item[0],name:item[1],pair:i}]));const grid=node('div','memory-grid');grid.id='memoryGrid';deck.forEach((card,i)=>{const btn=node('button','memory-card','?');btn.type='button';btn.dataset.pair=String(card.pair);btn.dataset.symbol=card.symbol;btn.dataset.name=card.name;btn.setAttribute('aria-label','Kartu tertutup '+(i+1));btn.addEventListener('click',()=>flipMemory(btn));grid.append(btn)});stage.append(grid);const feedback=node('p','feedback','');feedback.id='memoryFeedback';stage.append(feedback);next.hidden=true;updateProgress(0,active.items.length);setCoach('Ingat gambar yang kamu lihat, lalu cari pasangannya!');}
+ function renderMemory(){playTone('prompt');baseStage('LATIHAN INGATAN','Temukan semua pasangan kartu yang sama!');const tip=node('p','puzzle-hint','Ketuk dua kartu untuk membukanya.');stage.append(tip);const deck=shuffle(active.items.flatMap((item,i)=>[{symbol:item[0],name:item[1],pair:i},{symbol:item[0],name:item[1],pair:i}]));const grid=node('div','memory-grid');grid.id='memoryGrid';deck.forEach((card,i)=>{const btn=node('button','memory-card','?');btn.type='button';btn.dataset.pair=String(card.pair);btn.dataset.symbol=card.symbol;btn.dataset.name=card.name;btn.setAttribute('aria-label','Kartu tertutup '+(i+1));btn.addEventListener('click',()=>flipMemory(btn));grid.append(btn)});stage.append(grid);const feedback=node('p','feedback','');feedback.id='memoryFeedback';stage.append(feedback);next.hidden=true;updateProgress(0,active.items.length);setCoach('Ingat gambar yang kamu lihat, lalu cari pasangannya!');}
  function flipMemory(btn){
   if(memoryLock||btn.disabled||btn.classList.contains('revealed'))return;
   btn.classList.add('revealed');btn.replaceChildren(makeTokenSvg(btn.dataset.symbol));btn.setAttribute('aria-label',btn.dataset.name);
