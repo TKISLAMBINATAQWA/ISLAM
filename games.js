@@ -178,13 +178,16 @@
  function renderABC(){
   const target=active.items[index];
   playTone('prompt');
-  playTeacherSegment('abc',index);
+  stopTeacherSegment();
   const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const distractors=shuffle(letters.filter(letter=>letter!==target)).slice(0,3);
   const choices=node('div','answer-grid abc-answer-grid');
-  stage.replaceChildren();
-  stage.setAttribute('aria-label','Pilihan huruf ABC');
-  setCoach('Dengarkan Bu Guru, lalu pilih huruf yang disebutkan.');
+  baseStage('HURUF '+(index+1)+' DARI 26','Perhatikan huruf berikut, lalu pilih huruf yang sama!');
+  stage.setAttribute('aria-label','Huruf yang harus dicocokkan: '+target);
+  const visual=node('div','question-visual abc-question-visual');
+  visual.append(makeABCLetterSvg(target));
+  stage.append(visual);
+  setCoach('Ayo, perhatikan huruf besar ini. Pilih huruf yang sama di bawah, ya!');
   shuffle([target,...distractors]).forEach(choice=>{
    const btn=node('button','answer-choice abc-answer-choice','');
    btn.type='button';
@@ -344,7 +347,7 @@
   setCoach(perfect?'Selamat, kamu berhasil menjawab semuanya! Ayo pilih permainan lainnya bersama Bu Guru!':'Permainan selesai! Terima kasih sudah berusaha. Ayo pilih permainan lainnya!');
  }
  function close(){clearGameTimers();activeRun++;stopMusic();stopTeacherSegment();teacherFeedbackAudio.pause();teacherFeedbackAudio.onended=null;if(audioContext&&audioContext.state==='running')audioContext.suspend();modal.hidden=true;document.body.style.overflow='';active=null;activeKey=null;memoryLock=false}
- document.querySelectorAll('.card-art img,.hero-art img,.teacher-note img,.game-coach img').forEach(img=>img.addEventListener('error',()=>{if(img.dataset.fallbackTried)return;img.dataset.fallbackTried='1';img.src='games-teacher.svg';}));
+ document.querySelectorAll('.card-art img,.hero-art img,.teacher-note img,.game-coach img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}));
  document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('click',()=>start(card.dataset.game)));
  document.querySelectorAll('[data-close-game]').forEach(el=>el.addEventListener('click',close));
  next.addEventListener('click',()=>{if(!active||active.kind!=='quiz'||!answered)return;if(index<active.items.length-1){index++;render()}else showResults()});
