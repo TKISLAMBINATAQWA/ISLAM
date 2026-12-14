@@ -4400,3 +4400,30 @@ body:not(.school-page-body) .app-greeting-mascot{
     background:rgba(255,255,255,.11)!important;
   }
 }
+
+ 
+/* CHARACTER SCALE UPDATE — slightly larger artwork, always contained by its card. */
+body:not(.school-page-body) .home-character-slot{overflow:hidden!important;min-width:0!important}
+body:not(.school-page-body) .home-section-character{object-fit:contain!important;max-width:40%!important;max-height:94%!important}
+body:not(.school-page-body) #announcementPanel .home-section-character{width:100px!important;height:126px!important}
+body:not(.school-page-body) .app-quick-head .home-section-character{width:118px!important;height:128px!important}
+body:not(.school-page-body) #tentang>.section-heading .home-section-character{width:96px!important;height:122px!important}
+body:not(.school-page-body) #daftar .home-section-character{width:112px!important;height:144px!important}
+body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{max-width:38%!important;max-height:94%!important}
+body:not(.school-page-body) #mediaSosial .home-section-character{width:96px!important;height:122px!important}
+body:not(.school-page-body) .app-greeting-mascot{width:72px!important;height:72px!important;max-width:100%!important;object-fit:contain!important}
+@media(max-width:700px){
+ body:not(.school-page-body) .home-character-slot{overflow:hidden!important}
+ body:not(.school-page-body) .home-section-character{max-width:38%!important;max-height:90%!important}
+ body:not(.school-page-body) #announcementPanel .home-section-character{width:88px!important;height:108px!important}
+ body:not(.school-page-body) .app-quick-head .home-section-character{width:96px!important;height:108px!important}
+ body:not(.school-page-body) #tentang>.section-heading .home-section-character{width:94px!important;height:118px!important;max-width:36%!important}
+ body:not(.school-page-body) #daftar .home-section-character{width:104px!important;height:132px!important}
+ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{width:150px!important;height:190px!important;max-width:38%!important;max-height:92%!important}
+ body:not(.school-page-body) #mediaSosial .home-section-character{width:92px!important;height:116px!important}
+ body:not(.school-page-body) .app-greeting-mascot{width:68px!important;height:68px!important}
+}
+@media(max-width:380px){
+ body:not(.school-page-body) .home-section-character{max-width:36%!important;max-height:88%!important}
+ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{width:138px!important;height:178px!important;max-width:36%!important}
+}
