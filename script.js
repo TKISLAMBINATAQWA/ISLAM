@@ -3,23 +3,29 @@ const nav = document.querySelector('.nav-links');
 const sheetBackdrop = document.getElementById('appSheetBackdrop');
 
 const setMenuOpen = (isOpen) => {
+  if (!menuButton || !nav) return;
   nav.classList.toggle('open', isOpen);
   document.body.classList.toggle('menu-sheet-open', isOpen);
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
   if (sheetBackdrop) sheetBackdrop.hidden = !isOpen;
+  if (isOpen) requestAnimationFrame(() => nav.querySelector('a[href]')?.focus());
+  else menuButton.focus();
 };
 
-menuButton.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+menuButton?.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
 sheetBackdrop?.addEventListener('click', () => setMenuOpen(false));
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) setMenuOpen(false);
+  if (!nav?.classList.contains('open')) return;
+  if (event.key === 'Escape') { event.preventDefault(); setMenuOpen(false); return; }
+  if (event.key !== 'Tab') return;
+  const links = [...nav.querySelectorAll('a[href]')];
+  if (!links.length) return;
+  const first = links[0], last = links[links.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-
-document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => setMenuOpen(false));
-});
-
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Jam dan tanggal sekolah: menggunakan zona waktu Lombok (WITA / Asia/Makassar).
@@ -76,16 +82,16 @@ const revealTargets = document.querySelectorAll(
 );
 revealTargets.forEach((element) => element.classList.add('reveal'));
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-revealTargets.forEach((element) => observer.observe(element));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((element) => observer.observe(element));
+} else {
+  revealTargets.forEach((element) => element.classList.add('visible'));
+}
 
 
 
