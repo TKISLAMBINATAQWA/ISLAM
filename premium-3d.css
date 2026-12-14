@@ -337,3 +337,36 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     letter-spacing:.45px!important;
   }
 }
+
+
+/* DESKTOP / LAPTOP CONTACT ART — scale the teacher to the card, not over the copy. */
+@media(min-width:701px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    position:relative!important;
+    box-sizing:border-box!important;
+    min-height:264px!important;
+    padding:22px 282px 22px 24px!important;
+    overflow:hidden!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    position:absolute!important;
+    right:8px!important;
+    bottom:0!important;
+    width:260px!important;
+    height:258px!important;
+    max-width:none!important;
+    object-fit:contain!important;
+    object-position:center bottom!important;
+  }
+}
+@media(min-width:701px) and (max-width:1100px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:236px!important;
+    padding:20px 242px 20px 22px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:4px!important;
+    width:220px!important;
+    height:230px!important;
+  }
+}
