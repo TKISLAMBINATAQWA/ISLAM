@@ -136,22 +136,44 @@
  };
  let activeKey=null,active=null,index=0,score=0,answered=false,selected=[],memoryFirst=null,memoryLock=false,matches=0,rounds=0;
  let activeRun=0,gameTimers=new Set(),puzzleResetTimer=null;
+ let gameOpener=null,previousBodyOverflow='',inertPageElements=[];
+
+ function lockGamePage(){
+  if(!modal.hidden)return;
+  gameOpener=document.activeElement;
+  previousBodyOverflow=document.body.style.overflow;
+  inertPageElements=[...document.querySelectorAll('body > header, body > main, body > footer')].map(element=>({element,wasInert:element.inert}));
+  inertPageElements.forEach(item=>{item.element.inert=true;});
+  document.body.style.overflow='hidden';
+ }
+ function unlockGamePage(){
+  inertPageElements.forEach(item=>{item.element.inert=item.wasInert;});
+  inertPageElements=[];
+  document.body.style.overflow=previousBodyOverflow;
+  if(gameOpener&&typeof gameOpener.focus==='function')gameOpener.focus();
+  gameOpener=null;
+ }
  function scheduleGame(fn,delay){const run=activeRun;const timer=window.setTimeout(()=>{gameTimers.delete(timer);if(run!==activeRun||!active)return;fn()},delay);gameTimers.add(timer);return timer;}
  function clearGameTimers(){gameTimers.forEach(timer=>window.clearTimeout(timer));gameTimers.clear();puzzleResetTimer=null;}
  function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
  function setCoach(message){let coach=$('gameCoach');if(coach)coach.textContent=message}
- function start(key){const game=games[key];if(!game)return;clearGameTimers();activeRun++;activeKey=key;active=game;index=0;score=0;rounds=0;matches=0;selected=[];memoryFirst=null;memoryLock=false;answered=false;title.textContent=active.title;scoreText.textContent='Bintang: 0 ★';next.hidden=true;next.disabled=true;next.textContent='Berikutnya →';render();modal.hidden=false;document.body.style.overflow='hidden';bindSoundToggle();playTone('start');startMusic();const closeButton=$('gameClose');if(closeButton)closeButton.focus()}
+ function start(key){const game=games[key];if(!game)return;lockGamePage();clearGameTimers();activeRun++;activeKey=key;active=game;index=0;score=0;rounds=0;matches=0;selected=[];memoryFirst=null;memoryLock=false;answered=false;title.textContent=active.title;scoreText.textContent='Bintang: 0 ★';next.hidden=true;next.disabled=true;next.textContent='Berikutnya →';render();modal.hidden=false;modal.setAttribute('aria-hidden','false');bindSoundToggle();playTone('start');startMusic();const closeButton=$('gameClose');if(closeButton)closeButton.focus()}
  function baseStage(labelText,promptText){stage.replaceChildren();const label=node('div','question-label',labelText);const prompt=node('h3','question-prompt',promptText);stage.append(label,prompt)}
  function updateProgress(done,total){progress.style.width=Math.round(done/total*100)+'%'}
  let abcSvgCount=0;
  function makePuzzleIllustration(word){
-  const files={BUKU:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=420&q=85',BOLA:'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=420&q=85',SAPI:'https://images.unsplash.com/photo-1459262838948-3e2de6c1ec80?auto=format&fit=crop&w=420&q=85',IBU:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=420&q=85'};
-  const img=document.createElement('img');img.className='visual-token-photo';img.alt='Gambar '+word;img.src=files[word]||files.BUKU;img.loading='lazy';return img;
+  const symbols={BUKU:'📚',BOLA:'⚽',SAPI:'🐄',IBU:'👩‍👧‍👦'};
+  const visual=node('span','visual-token-emoji puzzle-token-emoji',symbols[word]||'⭐');
+  visual.setAttribute('role','img');
+  visual.setAttribute('aria-label','Ilustrasi '+word);
+  return visual;
  }
  function makeTokenSvg(symbol){
-  const images={'⭐':'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=240&q=80','🏀':'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=240&q=80','⚽':'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=240&q=80','🌼':'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=240&q=80','🍎':'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=240&q=80','🐱':'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=240&q=80','🐘':'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=240&q=80','🐓':'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=240&q=80','🐰':'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=240&q=80','🐄':'https://images.unsplash.com/photo-1459262838948-3e2de6c1ec80?auto=format&fit=crop&w=240&q=80','🌿':'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=240&q=80','🔺':'https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=240&q=80','🍌':'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=240&q=80','🛞':'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=240&q=80','🌤️':'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=240&q=80','👋':'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=240&q=80','🤲':'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=240&q=80','🤝':'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=240&q=80','🧸':'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=240&q=80','🙏':'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=240&q=80','❤️':'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=240&q=80','☀️':'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=240&q=80','🌙':'https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=240&q=80'};
-  const img=document.createElement('img');img.className='visual-token-photo';img.alt='Gambar pembelajaran';img.src=images[symbol]||images['⭐'];img.loading='lazy';return img;
+  const visual=node('span','visual-token-emoji',symbol||'⭐');
+  visual.setAttribute('role','img');
+  visual.setAttribute('aria-label','Ilustrasi '+(symbol||'bintang'));
+  return visual;
  }
  function makeABCLetterSvg(letter,small=false){
   const tile=node('span',small?'letter-tile letter-tile-small':'letter-tile',letter);
@@ -320,11 +342,22 @@
   stage.append(label,prompt,stars,detail,other,replay);next.hidden=true;next.disabled=true;
   setCoach(perfect?'Selamat, kamu berhasil menjawab semuanya! Ayo pilih permainan lainnya bersama Bu Guru!':'Permainan selesai! Terima kasih sudah berusaha. Ayo pilih permainan lainnya!');
  }
- function close(){clearGameTimers();activeRun++;stopMusic();stopTeacherSegment();teacherFeedbackAudio.pause();teacherFeedbackAudio.onended=null;if(audioContext&&audioContext.state==='running')audioContext.suspend();modal.hidden=true;document.body.style.overflow='';active=null;activeKey=null;memoryLock=false}
+ function close(){clearGameTimers();activeRun++;stopMusic();stopTeacherSegment();teacherFeedbackAudio.pause();teacherFeedbackAudio.onended=null;if(audioContext&&audioContext.state==='running')audioContext.suspend();modal.hidden=true;modal.setAttribute('aria-hidden','true');active=null;activeKey=null;memoryLock=false;unlockGamePage()}
  document.querySelectorAll('.card-art img,.hero-art img,.teacher-note img,.game-coach img').forEach(img=>img.addEventListener('error',()=>img.remove(),{once:true}));
  document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('click',()=>start(card.dataset.game)));
  document.querySelectorAll('[data-close-game]').forEach(el=>el.addEventListener('click',close));
  next.addEventListener('click',()=>{if(!active||active.kind!=='quiz'||!answered)return;if(index<active.items.length-1){index++;render()}else showResults()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
- const dialog=$('gameDialog');if(dialog){dialog.addEventListener('click',e=>e.stopPropagation())}
+ const dialog=$('gameDialog');
+ if(dialog){
+  dialog.addEventListener('click',e=>e.stopPropagation());
+  dialog.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){event.preventDefault();close();return;}
+   if(event.key!=='Tab')return;
+   const focusable=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(element=>!element.hidden&&element.getAttribute('aria-hidden')!=='true');
+   if(!focusable.length)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  });
+ }
 })();
