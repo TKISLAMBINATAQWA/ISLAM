@@ -33,3 +33,121 @@
 .hero-art img{width:min(100%,360px)!important;max-height:300px;object-fit:contain}
 .teacher-note img,.game-coach img{object-fit:contain}
 @media(max-width:600px){.card-art{height:112px!important}.game-card{min-height:205px}}
+
+
+/* =========================================================
+   PLAYFUL APP EXPERIENCE — TK ISLAM BINA TAQWA
+   Polished photo cards, large touch targets, and app-like play.
+   ========================================================= */
+:root{
+ --forest:#174d38;--forest-deep:#103c2b;--leaf:#3c9b65;--sun:#ffc95c;
+ --ink:#233e31;--muted:#75877b;--paper:#fff;--line:#e4eee6;
+ --soft-shadow:0 12px 32px rgba(27,72,45,.09);
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f3faf4 0%,#f8faf7 48%,#fffaf0 100%)}
+.game-topbar{height:68px;position:sticky;top:0;backdrop-filter:blur(16px);background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(25,70,42,.045)}
+.back-home{font-size:12px}
+.back-home>span:first-child{background:#e8f5eb;color:#28794b}
+.top-pill{background:#e9f7ed;color:#327b4d}
+.game-shell{margin-top:22px}
+.welcome-hero{min-height:360px;padding:38px 6%;border:1px solid #dceee0;border-radius:32px;background:linear-gradient(115deg,#e8f8ed 0%,#f4faee 52%,#edf6ff 100%);box-shadow:0 20px 55px rgba(36,95,56,.09)}
+.hero-copy h1{font-size:clamp(36px,4.7vw,58px);letter-spacing:-1.6px}
+.hero-copy>p{font-size:15px;max-width:420px}
+.teacher-hello{border-radius:999px;padding:11px 16px;box-shadow:0 6px 18px rgba(37,87,51,.06)}
+.teacher-audio-card{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:440px;margin-top:13px;padding:10px 12px 10px 15px;border:1px solid #dcebe0;border-radius:16px;background:rgba(255,255,255,.78)}
+.teacher-audio-card b{display:block;color:#315d40;font-size:11px}
+.teacher-audio-card small{display:block;margin-top:3px;color:#819185;font-size:9px}
+.teacher-audio-card audio{width:142px;height:34px}
+.hero-art img{width:min(100%,340px);max-height:300px;object-fit:contain}
+.game-section{padding-top:48px}
+.section-intro{margin-bottom:24px}
+.section-intro h2{font-size:clamp(25px,3.2vw,34px)}
+.level-chip{box-shadow:0 5px 16px rgba(122,98,39,.06)}
+.game-grid{gap:17px}
+.game-card{min-height:260px;padding:11px;border:1px solid rgba(255,255,255,.85);border-radius:23px;background:#fff;box-shadow:0 8px 24px rgba(31,74,45,.055);overflow:hidden}
+.game-card:hover{transform:translateY(-5px);box-shadow:0 17px 35px rgba(31,74,45,.12);border-color:#cfe6d4}
+.card-art{position:relative;height:142px;border-radius:17px;background:#eef5ef;overflow:hidden}
+.card-art:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgba(18,44,28,.16));pointer-events:none}
+.card-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.game-card:hover .card-art img{transform:scale(1.055)}
+.card-copy{padding:13px 5px 4px}
+.card-copy>b{font-size:18px;line-height:1.08;letter-spacing:-.25px}
+.card-copy small{font-size:10px;color:#7a8c80}
+.play-label{margin-top:13px;padding:8px 11px;border-radius:999px;background:#edf7ef;color:#28784b;font-size:10px}
+.play-label i{font-size:15px}
+.card-number{top:18px;right:17px;z-index:1;display:grid;place-items:center;width:25px;height:25px;border-radius:9px;background:rgba(255,255,255,.9);color:#4b7858;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.card-mint,.card-blue,.card-peach,.card-lilac,.card-yellow{background:#fff}
+.teacher-note{margin-top:30px;padding:18px 22px;background:linear-gradient(100deg,#fff8e6,#fffdf7);box-shadow:0 8px 24px rgba(111,88,35,.055)}
+.teacher-note img{width:82px;height:82px}
+.game-footer{padding-top:24px}
+.game-modal{padding:14px}
+.game-dialog{width:min(680px,100%);padding:24px;border:1px solid rgba(255,255,255,.7);border-radius:30px;box-shadow:0 30px 90px rgba(9,39,23,.32)}
+.dialog-actions{display:flex;align-items:center;gap:9px}
+.sound-toggle{min-height:38px;padding:0 12px;border:1px solid #dcebe0;border-radius:12px;background:#f1f8f2;color:#34764b;font:800 10px 'Nunito',sans-serif;cursor:pointer}
+.close-game{width:40px;height:40px;border-radius:13px;background:#f1f6f1}
+.game-coach{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 14px;border:1px solid #e6efe7;border-radius:17px;background:#f7fbf7}
+.game-coach img{width:58px;height:58px;object-fit:contain;flex:0 0 auto}
+.game-coach p{margin:0;color:#476a52;font-size:12px;font-weight:800;line-height:1.5}
+.game-stage{min-height:270px;padding:14px 5px}
+.question-prompt{margin:10px auto 18px}
+.question-visual{min-height:90px;gap:12px}
+.visual-token-photo{width:68px;height:68px;object-fit:cover;border:4px solid #fff;border-radius:18px;background:#f2f7f2;box-shadow:0 5px 16px rgba(32,75,46,.1)}
+.visual-puzzle .visual-token-photo{width:100px;height:100px;border-radius:22px}
+.letter-tile{display:grid;place-items:center;width:clamp(112px,22vw,154px);height:clamp(112px,22vw,154px);border:5px solid #fff;border-radius:30px;background:linear-gradient(145deg,#ffd56d,#ff966f 58%,#ee729b);box-shadow:0 9px 0 #d86d72,0 15px 26px rgba(183,94,83,.16);color:#fff;font:900 clamp(70px,13vw,96px)/1 'Baloo 2',sans-serif;text-shadow:0 4px 0 rgba(168,76,80,.22)}
+.letter-tile-small{width:76px;height:76px;border:3px solid #fff;border-radius:19px;font-size:48px;box-shadow:0 5px 0 #d86d72,0 8px 15px rgba(183,94,83,.12)}
+.hijaiyah-letter-tile{background:linear-gradient(145deg,#76d5a5,#58bdc5 58%,#6994e5);box-shadow:0 5px 0 #4c9eac,0 8px 15px rgba(57,134,126,.13);font-family:Amiri,"Noto Naskh Arabic",serif}
+.answer-grid{gap:12px}
+.answer-choice{min-height:62px;border:2px solid #e7efe8;border-radius:17px;background:#fbfdfb;box-shadow:0 4px 0 #edf3ee;font-size:17px;transition:transform .15s,border-color .15s,background .15s}
+.answer-choice:active{transform:translateY(2px);box-shadow:0 2px 0 #edf3ee}
+.answer-choice.correct{background:#e4f7e9;border-color:#76c28e;box-shadow:0 4px 0 #c6e8ce}
+.answer-choice.wrong{background:#fff0eb;border-color:#e8a28d;box-shadow:0 4px 0 #f4d8cf}
+.feedback{font-size:14px;min-height:34px}
+.dialog-footer{padding-top:17px}
+.dialog-footer button{min-height:48px;padding:0 21px;border-radius:15px;box-shadow:0 4px 0 #1b613b;font-size:13px}
+.dialog-footer button:active{transform:translateY(2px);box-shadow:0 2px 0 #1b613b}
+.result-stars{font:900 52px 'Baloo 2',sans-serif;color:#f1b83d;text-shadow:0 4px 0 #f7e5b4}
+.puzzle-next,.puzzle-reset{min-height:48px;margin:8px 5px;padding:0 18px;border:0;border-radius:14px;background:#287b4d;color:#fff;font:800 12px 'Nunito',sans-serif;cursor:pointer}
+.puzzle-reset{background:#eef6ef;color:#34764b}
+@media(max-width:900px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-art{height:132px}}
+@media(max-width:600px){
+ .game-topbar{height:60px;padding:0 13px}
+ .game-shell{width:calc(100% - 24px);margin:12px auto 28px}
+ .welcome-hero{padding:22px 18px 7px;border-radius:24px}
+ .hero-copy h1{font-size:36px}
+ .hero-copy>p{font-size:12px;line-height:1.6}
+ .teacher-audio-card{align-items:flex-start;flex-direction:column;gap:8px;padding:10px 12px;margin-top:11px}
+ .teacher-audio-card audio{width:100%;height:34px}
+ .hero-art{min-height:175px}
+ .hero-art img{width:205px;max-height:185px}
+ .game-section{padding-top:31px}
+ .section-intro{gap:9px}
+ .section-intro h2{font-size:25px}
+ .game-grid{gap:10px}
+ .game-card{min-height:218px;padding:8px;border-radius:18px}
+ .card-art{height:116px;border-radius:13px}
+ .card-copy{padding:10px 2px 2px}
+ .card-copy>b{font-size:14px}
+ .card-copy small{font-size:9px}
+ .play-label{margin-top:10px;padding:7px 9px;font-size:9px}
+ .teacher-note{margin-top:20px;padding:12px 13px}
+ .teacher-note img{width:58px;height:58px}
+ .game-footer{width:calc(100% - 24px);flex-wrap:wrap;font-size:9px}
+ .game-footer a{width:100%}
+ .game-dialog{padding:16px 13px;border-radius:22px;max-height:92dvh}
+ .dialog-header h2{font-size:22px}
+ .sound-toggle{font-size:9px;padding:0 9px;min-height:36px}
+ .game-coach{padding:8px 10px;margin-bottom:10px}
+ .game-coach img{width:46px;height:46px}
+ .game-coach p{font-size:10px}
+ .game-stage{min-height:250px;padding:9px 2px}
+ .question-prompt{font-size:22px;margin-bottom:15px}
+ .visual-token-photo{width:58px;height:58px;border-radius:15px}
+ .letter-tile{width:112px;height:112px;border-radius:24px;font-size:70px}
+ .letter-tile-small{width:62px;height:62px;border-radius:15px;font-size:39px}
+ .answer-grid{gap:8px}
+ .answer-choice{min-height:56px;padding:8px 6px;border-radius:14px;font-size:14px}
+ .dialog-footer{font-size:10px}
+ .dialog-footer button{min-height:44px;padding:0 14px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
