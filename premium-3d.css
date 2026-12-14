@@ -132,3 +132,43 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
     height:168px!important;
   }
 }
+
+
+/* FINAL CONTACT CHARACTER SCALE — very large, text always has its own column. */
+body:not(.school-page-body) #kontak .contact-intro-card{
+  min-height:292px!important;
+  padding:22px 326px 22px 24px!important;
+  overflow:visible!important;
+}
+body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+  right:0!important;
+  bottom:0!important;
+  width:300px!important;
+  height:290px!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:230px!important;
+    padding:17px 190px 17px 15px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:0!important;
+    bottom:0!important;
+    width:182px!important;
+    height:220px!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:210px!important;
+    padding:14px 172px 14px 12px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    width:164px!important;
+    height:198px!important;
+  }
+}
