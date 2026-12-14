@@ -203,7 +203,7 @@
       if (section === 'struktur' || section === 'kegiatan' || section === 'galeri') {
         await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
         await loadScript('supabase-config.js');
-        await loadScript('public-gallery.js');
+        await loadScript('public-gallery.js?v=gallery-albums-20261215-01');
       }
     } catch (error) {
       showPageError(error.message || 'Terjadi kendala saat memuat halaman.');
