@@ -11,7 +11,7 @@
     {
       "name": "Galeri Kegiatan",
       "short_name": "Galeri",
-      "url": "/#galeri",
+      "url": "/school-page.html?section=galeri",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -51,7 +51,7 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#164B32",
   "theme_color": "#164B32",
   "icons": [
