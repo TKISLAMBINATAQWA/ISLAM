@@ -281,3 +281,45 @@ body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
   }
 }
 
+
+
+/* MOBILE CONTACT COPY — wider, compact text lines with clear hierarchy. */
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card > .section-kicker,
+  body:not(.school-page-body) #kontak .contact-intro-card > h2,
+  body:not(.school-page-body) #kontak .contact-intro-card > p{
+    width:68%!important;
+    max-width:68%!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    hyphens:none!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > h2{
+    font-size:clamp(18px,5vw,22px)!important;
+    line-height:1.16!important;
+    margin-top:5px!important;
+    margin-bottom:7px!important;
+    letter-spacing:-.35px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > p{
+    font-size:11.5px!important;
+    line-height:1.38!important;
+    margin-top:0!important;
+    max-width:68%!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #kontak .contact-intro-card > .section-kicker,
+  body:not(.school-page-body) #kontak .contact-intro-card > h2,
+  body:not(.school-page-body) #kontak .contact-intro-card > p{
+    width:64%!important;
+    max-width:64%!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > h2{
+    font-size:18px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card > p{
+    font-size:10.8px!important;
+    line-height:1.35!important;
+  }
+}
