@@ -58,3 +58,43 @@
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* CONTACT INTRO — enlarge Bu Guru while keeping every heading line clear. */
+body:not(.school-page-body) #kontak .contact-intro-card{
+  box-sizing:border-box!important;
+  min-height:196px!important;
+  padding:18px 224px 18px 22px!important;
+  overflow:visible!important;
+}
+body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+  right:10px!important;
+  bottom:0!important;
+  width:194px!important;
+  height:196px!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:166px!important;
+    padding:14px 126px 14px 14px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    right:2px!important;
+    bottom:0!important;
+    width:120px!important;
+    height:148px!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #kontak .contact-intro-card{
+    min-height:158px!important;
+    padding-right:112px!important;
+  }
+  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{
+    width:108px!important;
+    height:136px!important;
+  }
+}
