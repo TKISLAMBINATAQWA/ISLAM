@@ -151,3 +151,23 @@ body{background:linear-gradient(180deg,#f3faf4 0%,#f8faf7 48%,#fffaf0 100%)}
  .dialog-footer button{min-height:44px;padding:0 14px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+ 
+/* TEACHER CHARACTER SCALE — larger artwork without escaping mobile cards. */
+.hero-art{overflow:hidden;min-width:0}
+.hero-art img{width:min(100%,390px)!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+.teacher-note{min-width:0}
+.teacher-note img{width:94px!important;height:94px!important;max-width:24%!important;object-fit:contain!important;flex:0 1 94px!important}
+.game-coach{min-width:0;overflow:hidden}
+.game-coach img{width:82px!important;height:82px!important;max-width:24%!important;object-fit:contain!important}
+@media(max-width:600px){
+ .hero-art{min-height:205px!important;max-height:230px}
+ .hero-art img{width:232px!important;max-width:86%!important;max-height:220px!important}
+ .teacher-note{overflow:hidden}
+ .teacher-note img{width:68px!important;height:68px!important;max-width:23%!important;flex-basis:68px!important}
+ .game-coach img{width:66px!important;height:66px!important;max-width:23%!important}
+}
+@media(max-width:380px){
+ .hero-art img{width:214px!important;max-width:82%!important}
+ .teacher-note img,.game-coach img{max-width:21%!important}
+}
