@@ -71,7 +71,13 @@
     img.decoding = 'async';
     img.onerror = () => intro.remove();
     intro.append(eyebrow, caption, img);
+
+    const pageHeading = document.createElement('h1');
+    pageHeading.className = 'school-page-title';
+    pageHeading.textContent = title;
+    pageHeading.id = 'schoolPageTitle';
     main.prepend(intro);
+    main.prepend(pageHeading);
   }
 
   async function render() {
