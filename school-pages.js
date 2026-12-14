@@ -103,29 +103,36 @@
         if (!content) throw new Error('Konten ' + title + ' tidak ditemukan.');
         content = content.cloneNode(true);
         content.querySelectorAll('details').forEach(item => { item.open = true; });
-        if (section === 'struktur') {
-          // Tampilkan bagan langsung: hilangkan tombol judul kedua dan pembungkus disclosure yang tidak diperlukan.
-          const disclosure = content.querySelector('.org-disclosure');
-          if (disclosure) {
-            disclosure.querySelector('summary')?.remove();
-            const panel = disclosure.querySelector('.org-disclosure-panel');
-            if (panel) disclosure.replaceWith(...panel.childNodes);
-          }
-          content.querySelectorAll('.organization-mascot, .category-motif, .organization-category-heading .section-kicker').forEach(item => item.remove());
-          const organizationTitle = content.querySelector('.organization-category-heading h2');
-          if (organizationTitle) organizationTitle.innerHTML = 'Struktur <span>Organisasi Sekolah</span>';
-          organizationTitle.setAttribute('aria-label', 'Struktur Organisasi Sekolah');
-        }
+        // Semua halaman kategori memakai isi langsung, bukan accordion bertingkat.
       }
 
-      // Hilangkan seluruh judul besar/kicker isi halaman; keterangan banner atas tetap dibuat oleh addVisualIntro().
+      // Hilangkan judul/kicker duplikat; judul halaman disajikan satu kali pada banner visual.
       content.querySelectorAll('.section-heading, .school-info-heading, .organization-category-heading').forEach(item => item.remove());
 
-      // Buang maskot SVG besar yang menabrak judul atau isi halaman.
-      // Setiap halaman memakai satu ilustrasi PNG konsisten di banner pengantar.
-      content.querySelectorAll('.category-mascot, .category-motif, .organization-teacher-visual').forEach(item => item.remove());
+      // Hilangkan ornamen kategori yang berulang; satu ilustrasi ringkas berada pada banner.
+      content.querySelectorAll('.category-mascot, .category-motif, .organization-teacher-visual, .organization-mascot').forEach(item => item.remove());
 
-      // Satu section konten langsung di dalam main agar struktur tetap sederhana.
+      // Buka isi setiap panel dan lepaskan pembungkus .org-disclosure-panel yang hanya
+      // membungkus satu konten. Elemen summary juga tidak diperlukan pada halaman detail.
+      content.querySelectorAll('.org-disclosure').forEach(disclosure => {
+        disclosure.querySelector('summary')?.remove();
+        const panel = disclosure.querySelector(':scope > .org-disclosure-panel');
+        if (panel) disclosure.replaceWith(...panel.childNodes);
+        else disclosure.replaceWith(...disclosure.childNodes);
+      });
+
+      // Lepaskan wrapper daftar profil yang tidak menambah fungsi atau tata letak.
+      content.querySelectorAll('.school-info-list').forEach(wrapper => {
+        wrapper.replaceWith(...wrapper.childNodes);
+      });
+
+      // Pastikan elemen konten kategori terbuka dan langsung terbaca.
+      content.querySelectorAll('details').forEach(item => {
+        item.open = true;
+        item.replaceWith(...item.childNodes);
+      });
+
+      // Satu section konten langsung di dalam main agar tidak ada lapisan pembungkus berulang.
       main.replaceChildren(content);
       addVisualIntro();
 
