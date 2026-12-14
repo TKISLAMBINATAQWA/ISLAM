@@ -4826,22 +4826,19 @@ main#main-content{
 }
 
 
-/* Welcome intro card — balanced two-column layout with Aybun beside the text */
+/* Welcome intro card — Aybun anchored neatly at the bottom-right corner */
 .welcome .section-heading{
   position:relative!important;
   isolation:isolate!important;
   box-sizing:border-box!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) clamp(150px,19vw,205px)!important;
-  grid-template-rows:auto auto auto!important;
-  align-items:center!important;
-  justify-items:stretch!important;
-  column-gap:clamp(12px,2vw,26px)!important;
-  row-gap:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
   width:100%!important;
-  min-height:220px!important;
+  min-height:225px!important;
   margin:0 0 24px!important;
-  padding:clamp(24px,3.2vw,36px)!important;
+  padding:clamp(25px,3.2vw,36px) clamp(190px,23vw,255px) clamp(25px,3.2vw,36px) clamp(22px,3vw,34px)!important;
   overflow:hidden!important;
   border:1px solid #d7e8dc!important;
   border-radius:24px!important;
@@ -4852,29 +4849,30 @@ main#main-content{
 .welcome .section-heading::after{
   content:""!important;
   position:absolute!important;
-  right:clamp(18px,3vw,34px)!important;
-  top:50%!important;
-  width:clamp(135px,17vw,185px)!important;
-  height:clamp(135px,17vw,185px)!important;
-  transform:translateY(-50%)!important;
+  right:10px!important;
+  bottom:-42px!important;
+  top:auto!important;
+  width:clamp(155px,19vw,205px)!important;
+  height:clamp(155px,19vw,205px)!important;
+  transform:none!important;
   border-radius:50%!important;
-  background:radial-gradient(circle,rgba(210,235,216,.72) 0%,rgba(226,242,230,.38) 58%,rgba(226,242,230,0) 72%)!important;
+  background:radial-gradient(circle,rgba(210,235,216,.78) 0%,rgba(226,242,230,.42) 58%,rgba(226,242,230,0) 72%)!important;
   z-index:0!important;
   pointer-events:none!important;
 }
 .welcome .section-heading>.section-kicker,
 .welcome .section-heading>h2,
 .welcome .section-heading>p{
-  grid-column:1!important;
   position:relative!important;
   z-index:1!important;
+  width:100%!important;
+  max-width:720px!important;
   min-width:0!important;
 }
 .welcome .section-heading .section-kicker{
-  grid-row:1!important;
-  justify-self:start!important;
   display:inline-flex!important;
   align-items:center!important;
+  width:auto!important;
   margin:0 0 12px!important;
   padding:7px 12px!important;
   border:1px solid #d7eade!important;
@@ -4886,8 +4884,6 @@ main#main-content{
   letter-spacing:1.1px!important;
 }
 .welcome .section-heading h2{
-  grid-row:2!important;
-  max-width:700px!important;
   margin:0 0 12px!important;
   color:#183f2c!important;
   font-size:clamp(27px,3.7vw,42px)!important;
@@ -4896,51 +4892,46 @@ main#main-content{
 }
 .welcome .section-heading h2 span{color:#32865a!important}
 .welcome .section-heading p{
-  grid-row:3!important;
-  max-width:650px!important;
   margin:0!important;
   color:#687b70!important;
   font-size:14px!important;
   line-height:1.75!important;
 }
 .welcome .section-heading .welcome-character{
-  grid-column:2!important;
-  grid-row:1/4!important;
-  position:relative!important;
-  inset:auto!important;
-  justify-self:center!important;
-  align-self:center!important;
+  position:absolute!important;
+  right:clamp(8px,2vw,22px)!important;
+  bottom:0!important;
+  top:auto!important;
+  left:auto!important;
   display:block!important;
-  width:100%!important;
-  max-width:190px!important;
-  height:clamp(150px,19vw,205px)!important;
+  width:clamp(145px,18vw,195px)!important;
+  height:clamp(155px,19vw,205px)!important;
+  max-width:none!important;
   object-fit:contain!important;
   object-position:center bottom!important;
   margin:0!important;
   transform:none!important;
-  z-index:1!important;
+  z-index:2!important;
   filter:drop-shadow(0 9px 12px rgba(35,86,52,.14))!important;
   pointer-events:none!important;
 }
 @media(max-width:700px){
   .welcome .section-heading{
-    grid-template-columns:minmax(0,1fr) 104px!important;
-    grid-template-rows:auto auto auto!important;
-    column-gap:8px!important;
-    min-height:0!important;
+    min-height:190px!important;
     margin-bottom:17px!important;
-    padding:19px 13px!important;
+    padding:19px 105px 20px 16px!important;
     border-radius:19px!important;
   }
   .welcome .section-heading::after{
-    right:7px!important;
-    width:104px!important;height:104px!important;
+    right:-9px!important;
+    bottom:-25px!important;
+    width:120px!important;height:120px!important;
   }
   .welcome .section-heading .section-kicker{
     font-size:8px!important;
-    letter-spacing:.75px!important;
+    letter-spacing:.7px!important;
     padding:6px 8px!important;
-    margin-bottom:8px!important;
+    margin-bottom:9px!important;
   }
   .welcome .section-heading h2{
     font-size:clamp(21px,5.4vw,26px)!important;
@@ -4954,21 +4945,19 @@ main#main-content{
   }
   .welcome .section-heading p br{display:none!important}
   .welcome .section-heading .welcome-character{
-    width:100%!important;
-    max-width:108px!important;
-    height:clamp(112px,31vw,140px)!important;
-    align-self:center!important;
+    right:0!important;
+    bottom:0!important;
+    width:105px!important;
+    height:126px!important;
   }
 }
 @media(max-width:380px){
   .welcome .section-heading{
-    grid-template-columns:minmax(0,1fr) 84px!important;
-    column-gap:5px!important;
-    padding:16px 10px!important;
+    min-height:184px!important;
+    padding:16px 91px 18px 13px!important;
   }
-  .welcome .section-heading::after{width:88px!important;height:88px!important;right:3px!important}
   .welcome .section-heading .section-kicker{font-size:7px!important;padding:5px 6px!important}
   .welcome .section-heading h2{font-size:20px!important}
   .welcome .section-heading p{font-size:9px!important}
-  .welcome .section-heading .welcome-character{max-width:88px!important;height:108px!important}
+  .welcome .section-heading .welcome-character{width:91px!important;height:112px!important}
 }
