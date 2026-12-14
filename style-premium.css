@@ -4704,3 +4704,24 @@ main#main-content{
   .announcement-push-button{min-height:32px!important;padding:7px 8px!important;font-size:8px!important}
   .announcement-panel-content{padding:8px 9px!important}
 }
+
+ 
+/* CATEGORY CHARACTER SCALE — larger school mascots, clipped safely inside their cards. */
+.app-category-heading{position:relative;overflow:hidden}
+.app-category-heading .category-mascot{max-width:44%!important;max-height:100%!important;object-fit:contain!important}
+.app-category-heading .organization-mascot{width:clamp(168px,24vw,255px)!important}
+.app-category-heading .activity-mascot,.app-category-heading .gallery-mascot{width:clamp(162px,23vw,240px)!important}
+.school-app-hub .app-category-heading .organization-mascot{width:clamp(170px,22vw,245px)!important}
+.school-app-hub .app-category-heading .activity-mascot,.school-app-hub .app-category-heading .gallery-mascot{width:clamp(160px,21vw,230px)!important}
+@media(max-width:700px){
+ .app-category-heading .category-mascot{max-width:42%!important;max-height:94%!important}
+ .app-category-heading .organization-mascot{width:136px!important}
+ .app-category-heading .activity-mascot,.app-category-heading .gallery-mascot{width:128px!important}
+ .school-app-hub .app-category-heading .organization-mascot{width:122px!important}
+ .school-app-hub .app-category-heading .activity-mascot,.school-app-hub .app-category-heading .gallery-mascot{width:116px!important}
+}
+@media(max-width:380px){
+ .app-category-heading .category-mascot{max-width:38%!important}
+ .app-category-heading .organization-mascot{width:116px!important}
+ .app-category-heading .activity-mascot,.app-category-heading .gallery-mascot{width:110px!important}
+}
