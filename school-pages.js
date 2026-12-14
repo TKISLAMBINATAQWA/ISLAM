@@ -125,6 +125,8 @@
 
       // Hilangkan judul/kicker duplikat; judul halaman disajikan satu kali pada banner visual.
       content.querySelectorAll('.section-heading, .school-info-heading, .organization-category-heading').forEach(item => item.remove());
+      // Hilangkan label judul yang masih berulang di dalam panel; judul utama sudah tampil pada kartu SVG di bagian atas.
+      content.querySelectorAll('.direction-label').forEach(item => item.remove());
 
       // Hilangkan ornamen kategori yang berulang; satu ilustrasi ringkas berada pada banner.
       content.querySelectorAll('.category-mascot, .category-motif, .organization-teacher-visual, .organization-mascot').forEach(item => item.remove());
