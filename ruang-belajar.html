@@ -225,7 +225,6 @@ function selectVideo(video){
 }
 function renderVideos(){
  const shown=videos.filter(v=>activeFilter==='semua'||v.category===activeFilter);
- count.textContent=shown.length+' dari '+videos.length+' video';
  list.replaceChildren();
  shown.forEach(video=>{
   const card=document.createElement('button');card.type='button';card.className='learning-video-card'+(video.id===selectedId?' is-selected':'');
