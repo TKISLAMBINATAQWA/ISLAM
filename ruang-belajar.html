@@ -129,15 +129,7 @@
 </svg><h1>Ruang Belajar Anak</h1></div>
 <p>Yuk, belajar hal baru bersama! Pilih pelajaran kesukaanmu dan tonton video pembelajaran yang menyenangkan.</p>
 </section>
-<nav class="learning-categories" aria-label="Kategori pembelajaran">
-<a class="learning-category" href="#materi-berhitung" data-category="berhitung"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h2v8M14 8l3 3-3 3M14 16h3"/></svg></span><span><b>Berhitung</b><small>Angka dan jumlah</small></span></a>
-<a class="learning-category" href="#materi-abc" data-category="abc"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h7M15 10h5M17.5 10v9M15 19h5"/></svg></span><span><b>Huruf ABC</b><small>Mengenal abjad</small></span></a>
-<a class="learning-category" href="#materi-hijaiyah" data-category="hijaiyah"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.5A8 8 0 0 1 8.5 4.5 8.5 8.5 0 1 0 19.5 15.5Z"/><path d="m17 4 .8 1.8L20 6.5l-2.2.7L17 9l-.8-1.8L14 6.5l2.2-.7z"/></svg></span><span><b>Hijaiyah</b><small>Huruf Arab</small></span></a>
-<a class="learning-category" href="#materi-warna" data-category="warna"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h.9A4 4 0 0 0 21 10.6C21 6.4 17 3 12 3Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></span><span><b>Warna & Bentuk</b><small>Belajar mengenal</small></span></a>
-<a class="learning-category" href="#materi-hewan" data-category="hewan"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c0-4 3-7 8-7s8 3 8 7v3h-3v3h-3v-4H9v4H6v-4H4z"/><path d="M19 11c2 0 3 2 2 4-1 2-3 2-4 1M9 10h.1M15 10h.1"/></svg></span><span><b>Hewan</b><small>Nama dan suara</small></span></a>
-<a class="learning-category" href="#materi-doa" data-category="doa"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-2 4-2 6 0l3 3 3-3c2-2 4-2 6 0l-7 8h-4z"/><path d="M8 11V6a1.5 1.5 0 0 1 3 0v5M13 11V4a1.5 1.5 0 0 1 3 0v7M17 11V7a1.5 1.5 0 0 1 3 0v5"/></svg></span><span><b>Doa & Adab</b><small>Kebiasaan baik</small></span></a>
-<a class="learning-category" href="#materi-inggris" data-category="inggris"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>Bahasa Inggris</b><small>Kata sederhana</small></span></a>
-</nav>
+
 <section class="learning-watch">
 <div class="learning-panel learning-player-panel">
 <div class="learning-player"><iframe id="learningPlayer" src="https://www.youtube-nocookie.com/embed/UbCWs5xVtaU?rel=0&modestbranding=1&playsinline=1" title="Video pembelajaran anak TK Islam Bina Taqwa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
@@ -191,7 +183,7 @@ function selectVideo(video){
  player.src='https://www.youtube-nocookie.com/embed/'+video.id+'?rel=0&modestbranding=1&playsinline=1';
  now.textContent=video.title;source.textContent=video.channel+' · Video pembelajaran anak';
  renderVideos();
- if(window.matchMedia('(max-width: 700px)').matches){document.querySelector('.learning-player-panel').scrollIntoView({behavior:'smooth',block:'start'});}
+ document.querySelector('.learning-player-panel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderVideos(){
  const shown=videos.filter(v=>activeFilter==='semua'||v.category===activeFilter);
