@@ -5287,3 +5287,40 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
   .app-home #menuSekolah .app-quick-grid-heading{padding:1px 2px 10px!important}
   .app-home #menuSekolah .app-quick-grid-heading h2{font-size:14px!important}
 }
+
+/* Pembungkus tunggal: judul berada di atas grid, bukan sebagai item menu */
+.app-home .app-menu-box{
+  position:relative!important;
+  padding:18px 14px 19px!important;
+  border:1px solid #dcebe0!important;
+  border-radius:25px!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(226,245,230,.9),transparent 42%),
+    linear-gradient(145deg,#ffffff 0%,#f6faf6 100%)!important;
+  box-shadow:0 12px 28px rgba(27,76,46,.075),inset 0 1px 0 #fff!important;
+}
+.app-home .app-menu-box>.app-quick-grid-heading{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 15px!important;
+  padding:0 2px 12px!important;
+  border-bottom:1px solid #dfece2!important;
+}
+.app-home .app-menu-box>.app-quick-grid-heading h2{
+  margin:0!important;
+  color:#285b3b!important;
+  font:900 15px/1.25 'Nunito',sans-serif!important;
+  letter-spacing:.65px!important;
+}
+.app-home #menuSekolah.app-quick-grid{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+@media(max-width:380px){
+  .app-home .app-menu-box{padding:14px 10px 15px!important;border-radius:21px!important}
+  .app-home .app-menu-box>.app-quick-grid-heading{margin-bottom:12px!important;padding:0 2px 10px!important}
+  .app-home .app-menu-box>.app-quick-grid-heading h2{font-size:14px!important}
+}
