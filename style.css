@@ -1675,3 +1675,13 @@ body{background:#f8fbf2;color:var(--garden-ink)}
   box-shadow:0 7px 0 #145b39,0 15px 26px rgba(30,112,65,.25)!important;
 }
 .enroll-content .button span{color:#fff!important}
+
+/* Desktop/laptop: bersihkan area tepat di bawah banner utama. */
+@media (min-width: 981px) {
+  .hero-banner-actions,
+  .hero-flower-garden,
+  .garden-motion::before,
+  .garden-motion::after {
+    display: none !important;
+  }
+}
