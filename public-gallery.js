@@ -214,22 +214,22 @@
     groups.forEach((items, key) => {
       const album = document.createElement('section');
       album.className = 'gallery-album-group';
-      const heading = document.createElement('div');
-      heading.className = 'gallery-album-heading';
-      const label = document.createElement('strong');
-      if (key === 'undated') {
-        label.textContent = target === activityEl ? 'Dokumentasi lainnya' : 'Tanggal belum ditentukan';
-      } else {
-        const [year, month] = key.split('-').map(Number);
-        label.textContent = dateFormatter.format(new Date(year, month - 1, 1));
-      }
-      const count = document.createElement('span');
-      count.textContent = items.length + (items.length === 1 ? ' foto' : ' foto');
-      heading.append(label, count);
       const grid = document.createElement('div');
       grid.className = 'gallery-grid gallery-album-grid';
       items.forEach((item, index) => grid.appendChild(makeCard(item, items, index)));
-      album.append(heading, grid);
+
+      // Kelompok tanpa tanggal tetap menampilkan foto, tanpa judul tanggal atau jumlah foto.
+      if (key !== 'undated') {
+        const heading = document.createElement('div');
+        heading.className = 'gallery-album-heading';
+        const label = document.createElement('strong');
+        const [year, month] = key.split('-').map(Number);
+        label.textContent = dateFormatter.format(new Date(year, month - 1, 1));
+        heading.appendChild(label);
+        album.append(heading, grid);
+      } else {
+        album.appendChild(grid);
+      }
       target.appendChild(album);
     });
   }
