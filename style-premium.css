@@ -4896,3 +4896,72 @@ a.contact-item:hover{
 @media(prefers-reduced-motion:reduce){
   .value-card,.program-card,.gallery-card,.contact-item{transition:none!important}
 }
+
+
+/* WELCOME HEADING — editorial typography and clearer supporting copy */
+#tentang>.section-heading{
+  position:relative!important;
+  padding-top:5px!important;
+  padding-bottom:27px!important;
+}
+#tentang>.section-heading .section-kicker{
+  margin-bottom:16px!important;
+  padding:8px 13px!important;
+  font-size:10px!important;
+  letter-spacing:1.2px!important;
+}
+#tentang>.section-heading h2{
+  max-width:650px!important;
+  margin:0!important;
+  color:#173f2b!important;
+  font-size:clamp(31px,4.1vw,46px)!important;
+  font-weight:850!important;
+  line-height:1.12!important;
+  letter-spacing:-1.45px!important;
+  text-wrap:balance!important;
+}
+#tentang>.section-heading h2 span{
+  display:block!important;
+  margin-top:3px!important;
+  color:#2b8952!important;
+  font-weight:850!important;
+  letter-spacing:-1.35px!important;
+}
+#tentang>.section-heading p{
+  max-width:590px!important;
+  margin:17px 0 0!important;
+  padding:2px 0 2px 15px!important;
+  border-left:3px solid #a9d6b2!important;
+  color:#64786b!important;
+  font-size:15px!important;
+  font-weight:450!important;
+  line-height:1.85!important;
+  letter-spacing:.02px!important;
+}
+@media(max-width:600px){
+  #tentang>.section-heading{
+    padding-top:2px!important;
+    padding-bottom:20px!important;
+  }
+  #tentang>.section-heading .section-kicker{
+    margin-bottom:12px!important;
+    font-size:9px!important;
+  }
+  #tentang>.section-heading h2{
+    max-width:100%!important;
+    font-size:clamp(25px,7vw,32px)!important;
+    line-height:1.13!important;
+    letter-spacing:-.85px!important;
+  }
+  #tentang>.section-heading h2 span{
+    margin-top:4px!important;
+    letter-spacing:-.8px!important;
+  }
+  #tentang>.section-heading p{
+    max-width:100%!important;
+    margin-top:12px!important;
+    padding-left:11px!important;
+    font-size:12px!important;
+    line-height:1.75!important;
+  }
+}
