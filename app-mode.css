@@ -5530,3 +5530,63 @@ body:not(.school-page-body) #announcementPanel .announcement-push-button:disable
   opacity:.72!important;
   cursor:wait!important;
 }
+
+
+/* FINAL FOOTER COMPACT — reduce unused vertical space without removing content. */
+body:not(.school-page-body) .footer{
+  margin-top:10px!important;
+  padding-top:58px!important;
+  padding-bottom:18px!important;
+}
+body:not(.school-page-body) .footer-main{
+  gap:18px!important;
+  padding-bottom:16px!important;
+}
+body:not(.school-page-body) .footer-brand{
+  padding:13px!important;
+  gap:12px!important;
+}
+body:not(.school-page-body) .footer-brand-copy>p{
+  margin-top:5px!important;
+  line-height:1.5!important;
+}
+body:not(.school-page-body) .footer-nav{
+  padding:13px!important;
+  gap:7px!important;
+}
+body:not(.school-page-body) .footer-bottom{
+  margin-top:14px!important;
+  padding-top:11px!important;
+}
+@media(max-width:760px){
+  body:not(.school-page-body) .footer{
+    margin-top:8px!important;
+    padding:54px 14px calc(16px + env(safe-area-inset-bottom,0px))!important;
+    border-radius:20px 20px 0 0!important;
+  }
+  body:not(.school-page-body) .footer:after{
+    height:48px!important;
+    background-size:auto 48px!important;
+  }
+  body:not(.school-page-body) .footer-main{
+    gap:0!important;
+    padding-bottom:0!important;
+  }
+  body:not(.school-page-body) .footer-brand{
+    padding:10px!important;
+    gap:10px!important;
+  }
+  body:not(.school-page-body) .footer-brand>img{
+    width:42px!important;height:42px!important;
+  }
+  body:not(.school-page-body) .footer-brand-copy>p{
+    margin-top:3px!important;
+    font-size:10px!important;
+    line-height:1.45!important;
+  }
+  body:not(.school-page-body) .footer-bottom{
+    margin-top:12px!important;
+    padding-top:9px!important;
+    gap:4px!important;
+  }
+}
