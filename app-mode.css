@@ -4924,3 +4924,17 @@ body:not(.school-page-body) #announcementPanel .announcement-panel-content{
   body:not(.school-page-body) #announcementPanel .announcement-push-optin{margin:8px 10px 3px!important;gap:7px!important}
   body:not(.school-page-body) #announcementPanel .announcement-panel-content{margin:6px 9px 9px!important;padding:8px!important}
 }
+
+
+/* Keep the notification action visible even when this device already has a subscription. */
+body:not(.school-page-body) #announcementPanel .announcement-push-optin,
+body:not(.school-page-body) #announcementPanel .announcement-push-optin.is-enabled{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-button{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
