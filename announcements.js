@@ -174,7 +174,6 @@
 
   // PUSH NOTIFICATION — opt-in yang diminta langsung oleh pengunjung.
   const pushButton = document.getElementById('enablePushNotifications');
-  const disablePushButton = document.getElementById('disablePushNotifications');
   const pushStatus = document.getElementById('pushNotificationStatus');
   const pushPublicKey = window.TK_PUSH_VAPID_PUBLIC_KEY || '';
 
@@ -184,17 +183,17 @@
     pushStatus.classList.toggle('is-error', error);
   }
 
-  function setPushEnabled() {
+  function setPushEnabled(enabled) {
     if (!pushButton) return;
-    pushButton.classList.add('is-enabled');
-    pushButton.closest('.announcement-push-optin')?.classList.add('is-enabled');
-    pushButton.disabled = true;
+    pushButton.dataset.enabled = String(Boolean(enabled));
+    pushButton.classList.toggle('is-enabled', Boolean(enabled));
+    pushButton.closest('.announcement-push-optin')?.classList.toggle('is-enabled', Boolean(enabled));
     pushButton.hidden = false;
-    if (disablePushButton) { disablePushButton.hidden = false; disablePushButton.disabled = false; }
-    pushButton.setAttribute('aria-pressed', 'true');
+    pushButton.disabled = false;
+    pushButton.setAttribute('aria-pressed', String(Boolean(enabled)));
     const label = pushButton.querySelector('span');
-    if (label) label.textContent = 'Notifikasi Aktif';
-    pushButton.setAttribute('aria-label', 'Notifikasi sudah aktif pada perangkat ini');
+    if (label) label.textContent = enabled ? 'Matikan Notifikasi' : 'Aktifkan Notifikasi';
+    pushButton.setAttribute('aria-label', enabled ? 'Matikan notifikasi pada perangkat ini' : 'Aktifkan notifikasi pada perangkat ini');
     pushButton.removeAttribute('aria-busy');
   }
 
@@ -245,6 +244,7 @@
         setPushEnabled();
         pushMessage('Notifikasi sudah aktif pada perangkat ini.', false);
       } else {
+        setPushEnabled(false);
         pushMessage('Izin browser sudah diberikan. Tekan Aktifkan Notifikasi untuk menyelesaikan pendaftaran perangkat.', false);
       }
     } catch (error) {
@@ -300,15 +300,15 @@
     } finally {
       if (pushButton) {
         pushButton.removeAttribute('aria-busy');
-        if (!pushButton.classList.contains('is-enabled')) pushButton.disabled = false;
+        pushButton.disabled = false;
       }
     }
   }
 
   async function disablePushNotifications() {
-    if (!disablePushButton) return;
-    disablePushButton.disabled = true;
-    disablePushButton.setAttribute('aria-busy', 'true');
+    if (!pushButton) return;
+    pushButton.disabled = true;
+    pushButton.setAttribute('aria-busy', 'true');
     pushMessage('Sedang mematikan notifikasi pada perangkat ini...', false);
     try {
       if (!('serviceWorker' in navigator)) throw new Error('Browser ini tidak mendukung pengelolaan notifikasi.');
@@ -318,26 +318,21 @@
         const success = await subscription.unsubscribe();
         if (!success) throw new Error('Notifikasi belum berhasil dimatikan. Silakan coba lagi.');
       }
-      pushButton.classList.remove('is-enabled');
-      pushButton.closest('.announcement-push-optin')?.classList.remove('is-enabled');
-      pushButton.disabled = false;
-      pushButton.setAttribute('aria-pressed', 'false');
-      const label = pushButton.querySelector('span');
-      if (label) label.textContent = 'Aktifkan Notifikasi';
-      pushButton.setAttribute('aria-label', 'Aktifkan notifikasi pada perangkat ini');
-      disablePushButton.hidden = true;
+      setPushEnabled(false);
       pushMessage('Notifikasi berhasil dimatikan pada perangkat ini.', false);
     } catch (error) {
       console.error('Gagal mematikan notifikasi sekolah:', error);
       pushMessage(error?.message || 'Notifikasi belum dapat dimatikan. Coba lagi.', true);
     } finally {
-      disablePushButton.disabled = false;
-      disablePushButton.removeAttribute('aria-busy');
+      pushButton.disabled = false;
+      pushButton.removeAttribute('aria-busy');
     }
   }
 
-  pushButton?.addEventListener('click', enablePushNotifications);
-  disablePushButton?.addEventListener('click', disablePushNotifications);
+  pushButton?.addEventListener('click', () => {
+    if (pushButton.dataset.enabled === 'true') disablePushNotifications();
+    else enablePushNotifications();
+  });
   syncExistingPushSubscription();
 
   if (window.location.hash === '#announcementBell') openPanel();
