@@ -183,3 +183,19 @@ button,a{touch-action:manipulation}
     gap: 10px;
   }
 }
+
+/* KEGIATAN SEKOLAH — match the clean responsive layout of Galeri Kenangan */
+#activityGallery.moments-gallery-grid:not(:empty){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;
+  align-items:start!important;
+  gap:16px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 14px!important;
+}
+@media(max-width:640px){
+  #activityGallery.moments-gallery-grid:not(:empty){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+}
