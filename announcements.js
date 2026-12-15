@@ -174,6 +174,7 @@
 
   // PUSH NOTIFICATION — opt-in yang diminta langsung oleh pengunjung.
   const pushButton = document.getElementById('enablePushNotifications');
+  const disablePushButton = document.getElementById('disablePushNotifications');
   const pushStatus = document.getElementById('pushNotificationStatus');
   const pushPublicKey = window.TK_PUSH_VAPID_PUBLIC_KEY || '';
 
@@ -188,6 +189,8 @@
     pushButton.classList.add('is-enabled');
     pushButton.closest('.announcement-push-optin')?.classList.add('is-enabled');
     pushButton.disabled = true;
+    pushButton.hidden = false;
+    if (disablePushButton) { disablePushButton.hidden = false; disablePushButton.disabled = false; }
     pushButton.setAttribute('aria-pressed', 'true');
     const label = pushButton.querySelector('span');
     if (label) label.textContent = 'Notifikasi Aktif';
@@ -274,7 +277,39 @@
     }
   }
 
+  async function disablePushNotifications() {
+    if (!disablePushButton) return;
+    disablePushButton.disabled = true;
+    disablePushButton.setAttribute('aria-busy', 'true');
+    pushMessage('Sedang mematikan notifikasi pada perangkat ini...', false);
+    try {
+      if (!('serviceWorker' in navigator)) throw new Error('Browser ini tidak mendukung pengelolaan notifikasi.');
+      const registration = await navigator.serviceWorker.getRegistration('/');
+      const subscription = registration ? await registration.pushManager.getSubscription() : null;
+      if (subscription) {
+        const success = await subscription.unsubscribe();
+        if (!success) throw new Error('Notifikasi belum berhasil dimatikan. Silakan coba lagi.');
+      }
+      pushButton.classList.remove('is-enabled');
+      pushButton.closest('.announcement-push-optin')?.classList.remove('is-enabled');
+      pushButton.disabled = false;
+      pushButton.setAttribute('aria-pressed', 'false');
+      const label = pushButton.querySelector('span');
+      if (label) label.textContent = 'Aktifkan Notifikasi';
+      pushButton.setAttribute('aria-label', 'Aktifkan notifikasi pada perangkat ini');
+      disablePushButton.hidden = true;
+      pushMessage('Notifikasi berhasil dimatikan pada perangkat ini.', false);
+    } catch (error) {
+      console.error('Gagal mematikan notifikasi sekolah:', error);
+      pushMessage(error?.message || 'Notifikasi belum dapat dimatikan. Coba lagi.', true);
+    } finally {
+      disablePushButton.disabled = false;
+      disablePushButton.removeAttribute('aria-busy');
+    }
+  }
+
   pushButton?.addEventListener('click', enablePushNotifications);
+  disablePushButton?.addEventListener('click', disablePushNotifications);
   syncExistingPushSubscription();
 
   if (window.location.hash === '#announcementBell') openPanel();
