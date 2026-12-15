@@ -62,6 +62,36 @@
 @media(max-width:820px){.learning-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.learning-page{width:calc(100% - 26px);margin:18px auto 34px}.learning-hero{padding:22px 18px;border-radius:21px}.learning-hero p{font-size:13px}.learning-categories{gap:9px;margin:16px 0 20px}.learning-category{min-height:68px;padding:10px;gap:9px;border-radius:14px}.learning-category .learning-icon{flex-basis:36px;width:36px;height:36px;font-size:19px}.learning-category b{font-size:12px}.learning-category small{font-size:10px}.learning-panel{padding:13px;border-radius:18px}.learning-panel h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.learning-category{transition:none}}
+
+.learning-watch{display:grid;gap:18px}
+.learning-player-panel{padding:14px}
+.learning-player{aspect-ratio:16/9;border-radius:17px;background:#163e2a;box-shadow:0 10px 24px #153d2818}
+.learning-watch-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px 2px}
+.learning-now{margin:0;color:#24583a;font-size:clamp(16px,2.2vw,21px);font-weight:900}
+.learning-source{margin:4px 0 0;color:#7a8d7e;font-size:12px}
+.learning-playing{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:#39734b;font-size:11px;font-weight:800}
+.learning-playing i{width:8px;height:8px;border-radius:50%;background:#56a66b;box-shadow:0 0 0 4px #e4f3e7}
+.learning-library{padding:clamp(15px,2.5vw,24px);border:1px solid #e0ebe2;border-radius:22px;background:#fff;box-shadow:0 7px 22px #1b4c2e0e}
+.learning-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.learning-library h2{margin:0;color:#24583a;font:900 23px/1.2 'Baloo 2',sans-serif}
+.learning-library .learning-muted{margin:4px 0 0}
+.learning-count{padding:7px 11px;border-radius:99px;background:#edf6ef;color:#39734b;font-size:11px;font-weight:900;white-space:nowrap}
+.learning-filter{display:flex;gap:8px;overflow-x:auto;padding:14px 0 16px;scrollbar-width:thin}
+.learning-filter-btn{flex:0 0 auto;padding:9px 13px;border:1px solid #e0ebe2;border-radius:99px;background:#fff;color:#54715b;font:800 12px 'Nunito',sans-serif;cursor:pointer}
+.learning-filter-btn.is-active{border-color:#286342;background:#286342;color:#fff;box-shadow:0 4px 10px #28634228}
+.learning-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.learning-video-card{min-width:0;padding:0;overflow:hidden;border:1px solid #e5eee6;border-radius:15px;background:#fff;text-align:left;cursor:pointer;box-shadow:0 3px 0 #edf2ed;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.learning-video-card:hover{transform:translateY(-3px);border-color:#a6cbae;box-shadow:0 8px 18px #1b4c2e12}
+.learning-video-card.is-selected{border:2px solid #4d9560;box-shadow:0 0 0 3px #e6f4e9}
+.learning-thumb{position:relative;display:block;aspect-ratio:16/9;background:#e8f1e9}
+.learning-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.learning-thumb:after{content:"▶";position:absolute;left:50%;top:50%;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;transform:translate(-50%,-50%);background:#ffffffed;color:#286342;font-size:16px;box-shadow:0 4px 15px #173c2430}
+.learning-video-copy{display:block;padding:11px 12px 13px}
+.learning-video-title{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:38px;color:#315b40;font-size:13px;font-weight:900;line-height:1.45}
+.learning-video-channel{display:block;margin-top:6px;color:#849487;font-size:11px}
+.learning-note{margin-top:16px}
+@media(max-width:800px){.learning-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.learning-watch{gap:13px}.learning-player-panel{padding:9px}.learning-player{border-radius:13px}.learning-watch-meta{align-items:flex-start}.learning-playing{font-size:10px}.learning-library{padding:13px;border-radius:18px}.learning-library h2{font-size:20px}.learning-video-grid{gap:10px}.learning-video-copy{padding:9px}.learning-video-title{font-size:12px;min-height:35px}}
 </style>
 </head>
 <body>
@@ -108,22 +138,24 @@
 <a class="learning-category" href="#materi-doa" data-category="doa"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-2 4-2 6 0l3 3 3-3c2-2 4-2 6 0l-7 8h-4z"/><path d="M8 11V6a1.5 1.5 0 0 1 3 0v5M13 11V4a1.5 1.5 0 0 1 3 0v7M17 11V7a1.5 1.5 0 0 1 3 0v5"/></svg></span><span><b>Doa & Adab</b><small>Kebiasaan baik</small></span></a>
 <a class="learning-category" href="#materi-inggris" data-category="inggris"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>Bahasa Inggris</b><small>Kata sederhana</small></span></a>
 </nav>
-<section class="learning-layout">
-<div class="learning-panel">
-<h2 id="lessonHeading">Video Pembelajaran Pilihan</h2>
-<p class="learning-muted" id="lessonIntro">Materi pilihan untuk anak usia PAUD dan TK.</p>
-<div class="learning-player"><iframe id="learningPlayer" src="https://www.youtube-nocookie.com/embed/UbCWs5xVtaU?rel=0" title="Video belajar huruf dan angka untuk PAUD dari Kastari Sentra" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<p class="learning-now" id="nowTitle">Belajar Huruf dan Angka untuk Anak PAUD</p>
-<p class="learning-source">Sumber: Kastari Sentra · YouTube</p>
-<div class="learning-note">Video diputar melalui pemutar resmi YouTube. Ketersediaan pemutaran dan izin penyematan mengikuti pengaturan pemilik video.</div>
+<section class="learning-watch">
+<div class="learning-panel learning-player-panel">
+<div class="learning-player"><iframe id="learningPlayer" src="https://www.youtube-nocookie.com/embed/UbCWs5xVtaU?rel=0&modestbranding=1&playsinline=1" title="Video pembelajaran anak TK Islam Bina Taqwa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="learning-watch-meta"><div><p class="learning-now" id="nowTitle">Belajar Huruf dan Angka untuk Anak PAUD</p><p class="learning-source" id="nowSource">Kastari Sentra · Video pembelajaran anak</p></div><span class="learning-playing"><i></i> Sedang diputar</span></div>
 </div>
-<aside class="learning-panel">
-<h2>Jelajahi Materi</h2>
-<p class="learning-muted">Pilih kategori untuk mencari video pembelajaran lainnya.</p>
-<div class="learning-list" id="learningList">
-<div class="learning-empty">Pilih salah satu kategori di atas. Kami akan membuka pencarian video sesuai materi dari kanal edukasi anak yang relevan.</div>
+<div class="learning-library">
+<div class="learning-library-head"><div><h2>Temukan Video Belajar</h2><p class="learning-muted">Pilih pelajaran, lalu ketuk video untuk memutarnya di atas.</p></div><span class="learning-count" id="videoCount">7 video</span></div>
+<div class="learning-filter" id="learningFilters" aria-label="Filter kategori video">
+<button class="learning-filter-btn is-active" type="button" data-filter="semua">Semua</button>
+<button class="learning-filter-btn" type="button" data-filter="berhitung">Berhitung</button>
+<button class="learning-filter-btn" type="button" data-filter="abc">Huruf ABC</button>
+<button class="learning-filter-btn" type="button" data-filter="hijaiyah">Hijaiyah</button>
+<button class="learning-filter-btn" type="button" data-filter="warna">Warna & Bentuk</button>
+<button class="learning-filter-btn" type="button" data-filter="hewan">Hewan</button>
 </div>
-</aside>
+<div class="learning-video-grid" id="learningList"></div>
+<p class="learning-note">Video diputar melalui pemutar resmi YouTube yang tertanam di halaman ini. Pemutaran mengikuti izin penyematan dari pemilik video. Anak tetap berada di website TK Islam Bina Taqwa saat memilih video.</p>
+</div>
 </section>
 </main>
 <footer class="footer">
@@ -143,41 +175,44 @@
 </nav>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const catalogs={
-berhitung:{title:'Belajar Berhitung',intro:'Pilih video belajar angka untuk anak PAUD.',items:[['Belajar Huruf dan Angka untuk Anak PAUD','Kastari Sentra','BYNLQTk7Lkg']]},
-abc:{title:'Mengenal Huruf ABC',intro:'Pilih video belajar huruf dan abjad.',items:[['Belajar Huruf dan Angka untuk Anak PAUD','Kastari Sentra','BYNLQTk7Lkg']]},
-hijaiyah:{title:'Mengenal Huruf Hijaiyah',intro:'Belajar membaca dan mengenal huruf hijaiyah.',items:[['Mengenal Huruf Jim, Ha, Kha','Yufid Kids','uoJg2RS6_BI']]},
-warna:{title:'Warna dan Bentuk',intro:'Video pembelajaran warna dan bentuk akan ditambahkan setelah tautan video terverifikasi.',items:[]},
-hewan:{title:'Mengenal Hewan',intro:'Video pembelajaran hewan akan ditambahkan setelah tautan video terverifikasi.',items:[]},
-doa:{title:'Doa dan Adab',intro:'Video doa harian dan adab akan ditambahkan setelah tautan video terverifikasi.',items:[]},
-inggris:{title:'Bahasa Inggris Dasar',intro:'Video kosakata bahasa Inggris akan ditambahkan setelah tautan video terverifikasi.',items:[]}
-};
-const list=document.getElementById('learningList'),player=document.getElementById('learningPlayer'),heading=document.getElementById('lessonHeading'),intro=document.getElementById('lessonIntro'),now=document.getElementById('nowTitle');
-function showCategory(key){
- const data=catalogs[key];if(!data)return;
- heading.textContent=data.title;intro.textContent=data.intro;list.replaceChildren();
- if(!data.items.length){
-  const empty=document.createElement('div');empty.className='learning-empty';
-  const strong=document.createElement('strong');strong.textContent='Materi sedang disiapkan.';
-  empty.append(strong,document.createTextNode(' Video akan ditampilkan di sini setelah tautan dan izin penyematannya diperiksa. Tidak ada tautan yang akan membawa anak keluar dari website.'));
-  list.appendChild(empty);return;
- }
- data.items.forEach(([title,source,id])=>{
-  const b=document.createElement('button');b.type='button';b.className='learning-item';
-  const dot=document.createElement('span');dot.className='play-dot';dot.textContent='▶';
-  const copy=document.createElement('span');copy.textContent=title;
-  const small=document.createElement('small');small.textContent=source+' · Putar di Ruang Belajar';copy.appendChild(small);
-  b.append(dot,copy);
-  b.addEventListener('click',()=>{
-   player.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1';
-   now.textContent=title;
-   list.querySelectorAll('.learning-item').forEach(x=>x.classList.remove('is-selected'));
-   b.classList.add('is-selected');
-  });
-  list.appendChild(b);
+const videos=[
+{title:'Belajar Huruf dan Angka untuk Anak PAUD',channel:'Kastari Sentra',id:'UbCWs5xVtaU',category:'berhitung'},
+{title:'Mengenal Huruf Hijaiyah: Jim, Ha, Kha',channel:'Yufid Kids',id:'uoJg2RS6_BI',category:'hijaiyah'},
+{title:'Belajar Huruf Hijaiyah: Dal dan Dzal',channel:'Yufid Kids',id:'TNPfDxGisr0',category:'hijaiyah'},
+{title:'Belajar Mengenal Warna untuk Anak',channel:'Yufid Kids',id:'XVwrVHruHyE',category:'warna'},
+{title:'Belajar Mengenal Nama Hewan Laut',channel:'Yufid Kids',id:'8Dt33uYPj9Y',category:'hewan'},
+{title:'Belajar Mengenal Bangun Datar dengan Mudah',channel:'Yufid Kids',id:'EB2rOeSnheY',category:'warna'},
+{title:'Belajar Huruf Alfabet dan Menulis Huruf H',channel:'Yufid Kids',id:'2n8OyY4wX7g',category:'abc'}
+];
+const list=document.getElementById('learningList'),player=document.getElementById('learningPlayer'),now=document.getElementById('nowTitle'),source=document.getElementById('nowSource'),count=document.getElementById('videoCount');
+let selectedId='UbCWs5xVtaU',activeFilter='semua';
+function selectVideo(video){
+ selectedId=video.id;
+ player.src='https://www.youtube-nocookie.com/embed/'+video.id+'?rel=0&modestbranding=1&playsinline=1';
+ now.textContent=video.title;source.textContent=video.channel+' · Video pembelajaran anak';
+ renderVideos();
+ if(window.matchMedia('(max-width: 700px)').matches){document.querySelector('.learning-player-panel').scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function renderVideos(){
+ const shown=videos.filter(v=>activeFilter==='semua'||v.category===activeFilter);
+ count.textContent=shown.length+' video';
+ list.replaceChildren();
+ shown.forEach(video=>{
+  const card=document.createElement('button');card.type='button';card.className='learning-video-card'+(video.id===selectedId?' is-selected':'');
+  const thumb=document.createElement('span');thumb.className='learning-thumb';
+  const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+video.id+'/hqdefault.jpg';img.alt='Thumbnail '+video.title;img.loading='lazy';img.onerror=()=>{img.style.display='none';};thumb.appendChild(img);
+  const copy=document.createElement('span');copy.className='learning-video-copy';
+  const title=document.createElement('span');title.className='learning-video-title';title.textContent=video.title;
+  const channel=document.createElement('span');channel.className='learning-video-channel';channel.textContent=video.channel+' · Putar di sini';
+  copy.append(title,channel);card.append(thumb,copy);card.addEventListener('click',()=>selectVideo(video));list.appendChild(card);
  });
 }
-document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('click',()=>showCategory(a.dataset.category)));
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+ activeFilter=button.dataset.filter;
+ document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('is-active',x===button));
+ renderVideos();
+}));
+renderVideos();
 </script>
 <script src="app-shell.js?v=android-status-refresh-20261213-02" defer></script>
 <script src="app-mode.js?v=games-menu-20261212-01" defer></script>
