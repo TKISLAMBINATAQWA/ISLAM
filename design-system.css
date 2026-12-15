@@ -82,24 +82,10 @@ button,a{touch-action:manipulation}
 }
 
 
-/* Judul isi visi, misi, dan tujuan pada halaman Profil Sekolah. */
-.school-info-panel-title {
-  margin: 0 0 16px;
-  color: #18583b;
-  font-family: 'Baloo 2', 'Nunito', sans-serif;
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: .01em;
-}
-
-
-/* Pembungkus visual untuk judul Visi, Misi, dan Tujuan. */
-.school-info-panel-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 58px;
+/* Setiap judul Visi, Misi, dan Tujuan memiliki pembungkus mandiri. */
+.school-info-title-wrap {
+  display: block;
+  width: 100%;
   margin: 0 0 18px;
   padding: 13px 18px;
   border: 1px solid rgba(39, 117, 77, .16);
@@ -107,6 +93,13 @@ button,a{touch-action:manipulation}
   border-radius: 15px;
   background: linear-gradient(110deg, #edf8ef 0%, #f8fcf7 72%, #ffffff 100%);
   box-shadow: 0 5px 16px rgba(27, 83, 53, .07);
+}
+.school-info-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  margin: 0;
   color: #18583b;
   font-family: 'Baloo 2', 'Nunito', sans-serif;
   font-size: clamp(1.15rem, 2.1vw, 1.45rem);
@@ -124,8 +117,7 @@ button,a{touch-action:manipulation}
   box-shadow: 0 0 0 5px rgba(72, 166, 108, .13);
 }
 @media (max-width: 600px) {
-  .school-info-panel-title {
-    min-height: 52px;
+  .school-info-title-wrap {
     margin-bottom: 14px;
     padding: 11px 14px;
     border-radius: 13px;
