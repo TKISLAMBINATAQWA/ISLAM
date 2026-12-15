@@ -4994,3 +4994,9 @@ body:not(.school-page-body) .app-bottom-nav .app-nav-item{
   body:not(.school-page-body) #kontak .contact-icon img{width:32px!important;height:32px!important}
   body:not(.school-page-body) .app-bottom-nav .app-nav-item img{width:26px!important;height:26px!important}
 }
+
+/* Transparent Icons8 PNGs: preserve original colors without white-card blending. */
+body:not(.school-page-body) .app-bottom-nav .app-nav-item img,
+body:not(.school-page-body) #kontak .contact-icon img,
+body:not(.school-page-body) #kontak .social-standalone-card .social-links>a .social-icon img,
+body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transparent!important;mix-blend-mode:normal!important}
