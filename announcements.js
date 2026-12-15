@@ -218,25 +218,30 @@
   }
 
   async function enablePushNotifications() {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-      pushMessage('Browser ini belum mendukung notifikasi push.', true);
-      return;
+    if (pushButton) {
+      pushButton.disabled = true;
+      pushButton.setAttribute('aria-busy', 'true');
     }
-    if (!pushPublicKey || pushPublicKey.includes('GANTI_DENGAN')) {
-      pushMessage('Notifikasi HP sedang menunggu konfigurasi kunci keamanan oleh pengelola sekolah.', true);
-      return;
-    }
-    if (Notification.permission === 'denied') {
-      pushMessage('Izin notifikasi diblokir. Ubah izin situs ini melalui pengaturan browser HP.', true);
-      return;
-    }
-    if (pushButton) pushButton.disabled = true;
+    pushMessage('Sedang mengaktifkan notifikasi...', false);
     try {
+      if (!window.isSecureContext) throw new Error('Notifikasi hanya dapat diaktifkan melalui alamat HTTPS.');
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+        throw new Error('Browser ini belum mendukung notifikasi push. Coba gunakan Chrome terbaru.');
+      }
+      if (!pushPublicKey || pushPublicKey.includes('GANTI_DENGAN')) {
+        throw new Error('Kunci keamanan notifikasi belum dikonfigurasi oleh pengelola sekolah.');
+      }
+      if (Notification.permission === 'denied') {
+        throw new Error('Izin notifikasi diblokir. Buka Pengaturan Situs di Chrome HP, izinkan Notifikasi, lalu coba lagi.');
+      }
       const permission = Notification.permission === 'granted'
         ? 'granted'
         : await Notification.requestPermission();
-      if (permission !== 'granted') throw new Error('Izin notifikasi belum diberikan.');
-      const registration = await navigator.serviceWorker.ready;
+      if (permission !== 'granted') throw new Error('Izin notifikasi belum diberikan. Pilih Izinkan pada permintaan dari browser.');
+      let registration = await navigator.serviceWorker.getRegistration('/');
+      if (!registration) registration = await navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+      await registration.update().catch(() => {});
+      registration = await navigator.serviceWorker.ready;
       let subscription = await registration.pushManager.getSubscription();
       if (!subscription) {
         subscription = await registration.pushManager.subscribe({
@@ -247,11 +252,15 @@
       await savePushSubscription(subscription);
       pushButton?.classList.add('is-enabled');
       pushButton?.closest('.announcement-push-optin')?.classList.add('is-enabled');
-      pushMessage('');
+      pushMessage('Notifikasi berhasil diaktifkan pada perangkat ini.', false);
     } catch (error) {
-      pushMessage(error.message || 'Notifikasi belum dapat diaktifkan. Silakan coba lagi.', true);
+      console.error('Gagal mengaktifkan notifikasi sekolah:', error);
+      pushMessage(error?.message || 'Notifikasi belum dapat diaktifkan. Periksa izin browser dan koneksi internet, lalu coba lagi.', true);
     } finally {
-      if (pushButton) pushButton.disabled = false;
+      if (pushButton) {
+        pushButton.disabled = false;
+        pushButton.removeAttribute('aria-busy');
+      }
     }
   }
 
