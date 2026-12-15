@@ -123,3 +123,63 @@ button,a{touch-action:manipulation}
     border-radius: 13px;
   }
 }
+
+
+/* Galeri momen: judul mandiri, area foto luas tanpa pembungkus bertingkat. */
+.moments-title-wrap {
+  display: block;
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 18px 22px;
+  border: 1px solid rgba(52, 134, 92, .18);
+  border-left: 5px solid #34865c;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #edf8ef 0%, #f8fcf8 68%, #fff 100%);
+  box-shadow: 0 7px 20px rgba(31, 83, 49, .06);
+}
+.moments-title-kicker {
+  display: block;
+  margin-bottom: 7px;
+  color: #43845b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.moments-title-wrap h2 {
+  margin: 0;
+  color: #18583b;
+  font: 800 clamp(1.12rem, 2.2vw, 1.55rem)/1.3 'Baloo 2', 'Nunito', sans-serif;
+  text-wrap: balance;
+}
+.moments-title-wrap p {
+  margin: 7px 0 0;
+  color: #718477;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.moments-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.moments-gallery-grid > * {
+  min-width: 0;
+  width: 100%;
+}
+@media(max-width:640px) {
+  .moments-title-wrap {
+    margin-bottom: 16px;
+    padding: 15px 16px;
+    border-radius: 15px;
+  }
+  .moments-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
