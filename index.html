@@ -80,7 +80,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=character-scale-20261215-01">
-  <link rel="stylesheet" href="app-mode.css?v=touch-learning-strips-20261216-01">
+  <link rel="stylesheet" href="app-mode.css?v=mission-popup-20261216-01">
 
 
 
@@ -240,7 +240,7 @@
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/96/star.png" alt="Visi sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Visi</span>
         </a>
-        <a class="app-quick-tile tone-sky" href="school-page.html?section=misi">
+        <a class="app-quick-tile tone-sky" href="#tkMissionModal" data-open-mission aria-haspopup="dialog" aria-controls="tkMissionModal">
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/96/books.png" alt="Misi sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Misi</span>
         </a>
@@ -286,6 +286,61 @@
     </section>
 
       
+
+<!-- Misi sekolah memakai popup dengan gaya visual yang sama seperti Puisi. -->
+<div class="tk-poem-modal tk-mission-modal" id="tkMissionModal" hidden>
+  <div class="tk-poem-backdrop" data-close-mission></div>
+  <section class="tk-poem-dialog tk-mission-dialog" role="dialog" aria-modal="true" aria-labelledby="tkMissionHeading" tabindex="-1">
+    <header class="tk-poem-modal-head">
+      <div>
+        <span class="tk-poem-modal-kicker">TK ISLAM BINA TAQWA</span>
+        <h2 id="tkMissionHeading">Misi Sekolah</h2>
+        <p>Tumbuh Ceria • Berakhlak Mulia</p>
+      </div>
+      <button class="tk-poem-close" type="button" aria-label="Tutup misi" data-close-mission>×</button>
+    </header>
+    <div class="tk-mission-content">
+      <p class="tk-mission-intro">Misi TK Islam Bina Taqwa dalam mewujudkan visi dilakukan melalui kegiatan bermain-belajar dan pembiasaan baik di rumah maupun di sekolah dalam hal:</p>
+      <ol class="tk-mission-list">
+        <li><span>Menumbuhkan kepedulian pada lingkungan sekitar.</span></li>
+        <li><span>Mengembangkan wawasan anak tentang berbudaya.</span></li>
+        <li><span>Menanamkan sikap sopan, santun.</span></li>
+        <li><span>Menanamkan nilai keislaman yang terpadu.</span></li>
+        <li><span>Mengembangkan layanan pendidikan holistic integrative.</span></li>
+        <li><span>Mengembangkan kemampuan berbahasa Inggris dasar untuk anak usia dini.</span></li>
+      </ol>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const modal = document.getElementById("tkMissionModal");
+  const dialog = modal?.querySelector(".tk-mission-dialog");
+  const opener = document.querySelector("[data-open-mission]");
+  const closeButtons = modal?.querySelectorAll("[data-close-mission]");
+  if (!modal || !dialog || !opener || modal.dataset.initialized === "true") return;
+  modal.dataset.initialized = "true";
+  let previousFocus = null;
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("tk-poem-open");
+    previousFocus?.focus?.();
+  };
+  opener.addEventListener("click", (event) => {
+    event.preventDefault();
+    previousFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("tk-poem-open");
+    dialog.focus();
+    modal.querySelector(".tk-poem-close")?.focus();
+  });
+  closeButtons?.forEach(button => button.addEventListener("click", closeModal));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
+  });
+})();
+</script>
 
 <!-- Puisi sekolah ditampilkan hanya saat menu Puisi dibuka. -->
 <div class="tk-poem-modal" id="tkPoemModal" hidden>
