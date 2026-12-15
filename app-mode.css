@@ -4821,3 +4821,56 @@ body:not(.school-page-body) #kontak>.contact-intro-card{
     border-radius:21px!important;
   }
 }
+
+
+/* ANNOUNCEMENT NOTIFICATION — standalone bell above a single action button. */
+body:not(.school-page-body) #announcementPanel .announcement-push-optin{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  margin:18px 0 20px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-icon{
+  display:block!important;
+  width:38px!important;
+  height:38px!important;
+  fill:none!important;
+  stroke:#27834b!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-height:44px!important;
+  padding:11px 22px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#23834a,#35a765)!important;
+  color:#fff!important;
+  font-weight:800!important;
+  box-shadow:0 5px 14px rgba(35,131,74,.2)!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-status:empty{
+  display:none!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) #announcementPanel .announcement-push-optin{
+    gap:10px!important;
+    margin:15px 0 17px!important;
+  }
+  body:not(.school-page-body) #announcementPanel .announcement-push-icon{
+    width:34px!important;height:34px!important;
+  }
+}
