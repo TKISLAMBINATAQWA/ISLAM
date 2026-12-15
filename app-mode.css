@@ -5627,3 +5627,48 @@ body:not(.school-page-body) #mediaSosial .social-links{
     line-height:1.5!important;
   }
 }
+
+
+/* FINAL FOOTER REFINEMENT — reduce the oversized green footer area. */
+body:not(.school-page-body) .footer{
+  padding-top:38px!important;
+  padding-bottom:12px!important;
+}
+body:not(.school-page-body) .footer-main{
+  padding-bottom:8px!important;
+  gap:14px!important;
+}
+body:not(.school-page-body) .footer-brand,
+body:not(.school-page-body) .footer-nav{
+  padding:10px!important;
+  border-radius:15px!important;
+}
+body:not(.school-page-body) .footer-bottom{
+  margin-top:8px!important;
+  padding-top:8px!important;
+}
+@media(max-width:760px){
+  body:not(.school-page-body) .footer{
+    padding:36px 12px calc(10px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body:not(.school-page-body) .footer:after{
+    height:34px!important;
+    background-size:auto 34px!important;
+  }
+  body:not(.school-page-body) .footer-brand{
+    padding:9px!important;
+    gap:8px!important;
+  }
+  body:not(.school-page-body) .footer-nav{
+    padding:9px!important;
+    gap:5px!important;
+  }
+  body:not(.school-page-body) .footer-main{
+    gap:0!important;
+    padding-bottom:0!important;
+  }
+  body:not(.school-page-body) .footer-bottom{
+    margin-top:8px!important;
+    padding-top:7px!important;
+  }
+}
