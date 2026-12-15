@@ -4938,3 +4938,34 @@ body:not(.school-page-body) #announcementPanel .announcement-push-button{
   visibility:visible!important;
   opacity:1!important;
 }
+
+
+/* Refine notification action: left aligned, compact, with a white bell. */
+body:not(.school-page-body) #announcementPanel .announcement-push-optin{
+  justify-content:flex-start!important;
+  align-items:flex-start!important;
+  margin:8px 0 3px!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-button{
+  justify-content:flex-start!important;
+  min-height:29px!important;
+  padding:6px 10px!important;
+  font-size:9.5px!important;
+  gap:6px!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-button .announcement-push-icon{
+  display:block!important;
+  flex:0 0 15px!important;
+  width:15px!important;
+  height:15px!important;
+  stroke:#fff!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) #announcementPanel .announcement-push-optin{
+    margin:7px 0 2px!important;
+  }
+  body:not(.school-page-body) #announcementPanel .announcement-push-button{
+    min-height:28px!important;
+    padding:5px 9px!important;
+  }
+}
