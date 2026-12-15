@@ -182,10 +182,13 @@
           const key = panel.id.replace('SekolahPanel', '').toLowerCase();
           const panelBody = panel.querySelector('.org-disclosure-panel');
           if (panelBody && panelTitles[key] && !panelBody.querySelector('.school-info-panel-title')) {
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'school-info-title-wrap';
             const heading = document.createElement('h3');
             heading.className = 'school-info-panel-title';
             heading.textContent = panelTitles[key];
-            panelBody.prepend(heading);
+            titleWrap.appendChild(heading);
+            panelBody.prepend(titleWrap);
           }
         });
       }
