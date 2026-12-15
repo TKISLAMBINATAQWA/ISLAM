@@ -209,7 +209,11 @@
         disclosure.querySelector('summary')?.remove();
         const titleWrap = disclosure.querySelector(':scope > .school-info-title-wrap');
         const panel = disclosure.querySelector(':scope > .org-disclosure-panel');
-        if (panel && titleWrap) disclosure.replaceWith(titleWrap, panel);
+        // Area galeri momen dibuat terbuka: judul dan kumpulan foto menjadi elemen terpisah,
+        // tanpa kotak foto tambahan yang mempersempit ruang galeri.
+        if (disclosure.classList.contains('moments-disclosure') && panel) {
+          disclosure.replaceWith(...panel.childNodes);
+        } else if (panel && titleWrap) disclosure.replaceWith(titleWrap, panel);
         else if (panel) disclosure.replaceWith(panel);
         else disclosure.replaceWith(...disclosure.childNodes);
       });
