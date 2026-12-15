@@ -4716,3 +4716,50 @@ body:not(.school-page-body) #tentang.welcome>.section-heading p{
  }
  body:not(.school-page-body) #tentang.welcome>.section-heading{padding:8px 2px!important}
 }
+
+
+/* AYBUN WELCOME CHARACTER — top-left placement, text kept clear. */
+body:not(.school-page-body) #tentang>.section-heading{
+  box-sizing:border-box!important;
+  min-height:174px!important;
+  padding:14px 12px 14px 174px!important;
+}
+body:not(.school-page-body) #tentang>.section-heading .home-section-character{
+  left:8px!important;
+  right:auto!important;
+  top:8px!important;
+  bottom:auto!important;
+  transform:none!important;
+  width:148px!important;
+  height:158px!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center top!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) #tentang>.section-heading{
+    min-height:132px!important;
+    padding:12px 8px 12px 100px!important;
+  }
+  body:not(.school-page-body) #tentang>.section-heading .home-section-character{
+    left:3px!important;
+    right:auto!important;
+    top:6px!important;
+    bottom:auto!important;
+    width:92px!important;
+    height:116px!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #tentang>.section-heading{
+    min-height:124px!important;
+    padding:10px 6px 10px 88px!important;
+  }
+  body:not(.school-page-body) #tentang>.section-heading .home-section-character{
+    left:1px!important;
+    top:5px!important;
+    width:82px!important;
+    height:106px!important;
+  }
+}
