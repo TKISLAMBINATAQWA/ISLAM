@@ -4976,3 +4976,21 @@ body:not(.school-page-body) #kontak .social-standalone-card .social-links>a .soc
   display:block!important;width:100%!important;height:100%!important;
   object-fit:contain!important;border-radius:10px!important;
 }
+
+
+/* Icons8 3D Fluency artwork for the contact area and fixed bottom navigation. */
+body:not(.school-page-body) #kontak .contact-icon img{
+  display:block!important;width:34px!important;height:34px!important;
+  max-width:100%!important;object-fit:contain!important;
+}
+body:not(.school-page-body) .app-bottom-nav .app-nav-item img{
+  display:block!important;width:27px!important;height:27px!important;
+  max-width:100%!important;object-fit:contain!important;
+}
+body:not(.school-page-body) .app-bottom-nav .app-nav-item{
+  gap:3px!important;
+}
+@media(max-width:700px){
+  body:not(.school-page-body) #kontak .contact-icon img{width:32px!important;height:32px!important}
+  body:not(.school-page-body) .app-bottom-nav .app-nav-item img{width:26px!important;height:26px!important}
+}
