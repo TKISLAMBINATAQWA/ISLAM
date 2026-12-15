@@ -181,14 +181,15 @@
         content.querySelectorAll('.school-info-disclosure').forEach(panel => {
           const key = panel.id.replace('SekolahPanel', '').toLowerCase();
           const panelBody = panel.querySelector('.org-disclosure-panel');
-          if (panelBody && panelTitles[key] && !panelBody.querySelector('.school-info-panel-title')) {
+          if (panelBody && panelTitles[key] && !panel.querySelector('.school-info-title-wrap')) {
             const titleWrap = document.createElement('div');
             titleWrap.className = 'school-info-title-wrap';
             const heading = document.createElement('h3');
             heading.className = 'school-info-panel-title';
             heading.textContent = panelTitles[key];
             titleWrap.appendChild(heading);
-            panelBody.prepend(titleWrap);
+            // Judul adalah elemen saudara panel isi, bukan bagian dari kotak isi.
+            panelBody.parentNode.insertBefore(titleWrap, panelBody);
           }
         });
       }
@@ -206,8 +207,10 @@
       // details > summary > panel > wrapper tambahan untuk satu isi yang sama.
       content.querySelectorAll('.org-disclosure').forEach(disclosure => {
         disclosure.querySelector('summary')?.remove();
+        const titleWrap = disclosure.querySelector(':scope > .school-info-title-wrap');
         const panel = disclosure.querySelector(':scope > .org-disclosure-panel');
-        if (panel) disclosure.replaceWith(panel);
+        if (panel && titleWrap) disclosure.replaceWith(titleWrap, panel);
+        else if (panel) disclosure.replaceWith(panel);
         else disclosure.replaceWith(...disclosure.childNodes);
       });
 
