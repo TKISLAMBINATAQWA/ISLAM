@@ -212,7 +212,21 @@
     <section class="app-home app-menu-section" aria-label="Menu sekolah">
       <div class="app-menu-box" id="menuSekolahBox">
         <header class="app-quick-grid-heading">
-          <h2>MENU SEKOLAH</h2>
+          <div class="app-menu-title-row">
+            <svg class="app-menu-title-emblem" viewBox="0 0 100 100" role="img" aria-label="Ikon Menu Sekolah">
+              <defs>
+                <linearGradient id="menuOrb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9e8c4"/><stop offset="1" stop-color="#398253"/></linearGradient>
+                <linearGradient id="menuBook" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcefe1"/></linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="url(#menuOrb)"/>
+              <circle cx="50" cy="50" r="39" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+              <path d="M22 40c10-4 19-2 28 5 9-7 18-9 28-5v31c-10-4-19-2-28 5-9-7-18-9-28-5z" fill="url(#menuBook)" stroke="#27633e" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M50 45v31M29 48c6-2 11-1 16 2M29 56c6-2 11-1 16 2M55 50c5-3 10-4 16-2M55 58c5-3 10-4 16-2" fill="none" stroke="#6ca87b" stroke-width="2" stroke-linecap="round"/>
+              <path d="m50 10 3.2 7.4 8 .7-6.1 5.2 1.8 7.8-6.9-4.1-6.9 4.1 1.8-7.8-6.1-5.2 8-.7z" fill="#fff2b5" stroke="#d7a84c" stroke-width="1.2"/>
+              <circle cx="80" cy="25" r="5" fill="#fff" opacity=".9"/>
+            </svg>
+            <h2>MENU SEKOLAH</h2>
+          </div>
         </header>
         <nav class="app-quick-grid" id="menuSekolah" aria-label="Menu cepat">
         <a class="app-quick-tile tone-green" href="school-page.html?section=profil">
