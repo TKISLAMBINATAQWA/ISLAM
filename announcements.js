@@ -241,7 +241,7 @@
       const subscription = await readyRegistration.pushManager.getSubscription();
       if (subscription) {
         await savePushSubscription(subscription);
-        setPushEnabled();
+        setPushEnabled(true);
         pushMessage('Notifikasi sudah aktif pada perangkat ini.', false);
       } else {
         setPushEnabled(false);
@@ -292,7 +292,7 @@
         });
       }
       await savePushSubscription(subscription);
-      setPushEnabled();
+      setPushEnabled(true);
       pushMessage('Notifikasi berhasil diaktifkan pada perangkat ini.', false);
     } catch (error) {
       console.error('Gagal mengaktifkan notifikasi sekolah:', error);
