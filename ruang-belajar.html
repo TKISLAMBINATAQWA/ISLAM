@@ -132,11 +132,11 @@
 
 <section class="learning-watch">
 <div class="learning-panel learning-player-panel">
-<div class="learning-player"><iframe id="learningPlayer" src="https://www.youtube-nocookie.com/embed/UbCWs5xVtaU?rel=0&modestbranding=1&playsinline=1" title="Video pembelajaran anak TK Islam Bina Taqwa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-<div class="learning-watch-meta"><div><p class="learning-now" id="nowTitle">Belajar Huruf dan Angka untuk Anak PAUD</p><p class="learning-source" id="nowSource">Kastari Sentra · Video pembelajaran anak</p></div><span class="learning-playing"><i></i> Sedang diputar</span></div>
+<div class="learning-player"><iframe id="learningPlayer" src="https://www.youtube-nocookie.com/embed/faLoVpmpAwg?rel=0&modestbranding=1&playsinline=1" title="Video pembelajaran anak TK Islam Bina Taqwa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="learning-watch-meta"><div><p class="learning-now" id="nowTitle">Belajar Berhitung Bersama Diva</p><p class="learning-source" id="nowSource">Kastari Sentra · Video pembelajaran anak</p></div><span class="learning-playing"><i></i> Sedang diputar</span></div>
 </div>
 <div class="learning-library">
-<div class="learning-library-head"><div><h2>Temukan Video Belajar</h2><p class="learning-muted">Pilih pelajaran, lalu ketuk video untuk memutarnya di atas.</p></div><span class="learning-count" id="videoCount">7 video</span></div>
+<div class="learning-library-head"><div><h2>Temukan Video Belajar</h2><p class="learning-muted">Pilih pelajaran, lalu ketuk video untuk memutarnya di atas.</p></div><span class="learning-count" id="videoCount">32 video</span></div>
 <div class="learning-filter" id="learningFilters" aria-label="Filter kategori video">
 <button class="learning-filter-btn is-active" type="button" data-filter="semua">Semua</button>
 <button class="learning-filter-btn" type="button" data-filter="berhitung">Berhitung</button>
@@ -144,6 +144,8 @@
 <button class="learning-filter-btn" type="button" data-filter="hijaiyah">Hijaiyah</button>
 <button class="learning-filter-btn" type="button" data-filter="warna">Warna & Bentuk</button>
 <button class="learning-filter-btn" type="button" data-filter="hewan">Hewan</button>
+<button class="learning-filter-btn" type="button" data-filter="doa">Doa & Adab</button>
+<button class="learning-filter-btn" type="button" data-filter="inggris">Bahasa Inggris</button>
 </div>
 <div class="learning-video-grid" id="learningList"></div>
 <p class="learning-note">Video diputar melalui pemutar resmi YouTube yang tertanam di halaman ini. Pemutaran mengikuti izin penyematan dari pemilik video. Anak tetap berada di website TK Islam Bina Taqwa saat memilih video.</p>
@@ -168,26 +170,51 @@
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const videos=[
-{title:'Belajar Huruf dan Angka untuk Anak PAUD',channel:'Kastari Sentra',id:'UbCWs5xVtaU',category:'berhitung'},
+{title:'Belajar Berhitung Bersama Diva',channel:'Kastari Sentra',id:'faLoVpmpAwg',category:'berhitung'},
+{title:'Belajar Angka Latin 1',channel:'Kastari Sentra',id:'1hXN26lxkv4',category:'berhitung'},
+{title:'Belajar Angka Latin 2',channel:'Kastari Sentra',id:'yqORySdz0Ns',category:'berhitung'},
+{title:'Belajar Angka Latin 3',channel:'Kastari Sentra',id:'Y64g8dyP4pE',category:'berhitung'},
+{title:'Belajar Berhitung Diva HD',channel:'Kastari Sentra',id:'9UJCwtCtDzU',category:'berhitung'},
+{title:'Belajar Huruf ABCDEF',channel:'Kastari Sentra',id:'NNCgwOww9yU',category:'abc'},
+{title:'Belajar Huruf GHIJKL',channel:'Kastari Sentra',id:'46mY76P-mbI',category:'abc'},
+{title:'Belajar Huruf MNOPQR',channel:'Kastari Sentra',id:'YYiyUsMwv7c',category:'abc'},
+{title:'Belajar Huruf Latin Part 1',channel:'Kastari Sentra',id:'taFL0J9X8jg',category:'abc'},
+{title:'Belajar Huruf Latin Part 2',channel:'Kastari Sentra',id:'1dksPCvdUFE',category:'abc'},
+{title:'Belajar Huruf Latin Part 3',channel:'Kastari Sentra',id:'H7nEGA0Er80',category:'abc'},
+{title:'Belajar Huruf Latin Part 4',channel:'Kastari Sentra',id:'IyrilnEe32s',category:'abc'},
+{title:'Belajar Huruf Latin Part 5',channel:'Kastari Sentra',id:'3KNp7TyFB80',category:'abc'},
+{title:'Belajar Huruf Latin Part 6',channel:'Kastari Sentra',id:'sc8gSn9uvW8',category:'abc'},
+{title:'Belajar Huruf Alfabet dan Menulis Huruf B',channel:'Yufid Kids',id:'RPda1w9O5gI',category:'abc'},
 {title:'Mengenal Huruf Hijaiyah: Jim, Ha, Kha',channel:'Yufid Kids',id:'uoJg2RS6_BI',category:'hijaiyah'},
+{title:'Belajar Huruf Hijaiyah: Ain dan Ghain',channel:'Yufid Kids',id:'FKyuMJ8YLL0',category:'hijaiyah'},
 {title:'Belajar Huruf Hijaiyah: Dal dan Dzal',channel:'Yufid Kids',id:'TNPfDxGisr0',category:'hijaiyah'},
+{title:'Belajar Huruf Hijaiyah untuk Anak PAUD',channel:'Kastari Sentra',id:'NsVE12jXO78',category:'hijaiyah'},
+{title:'Belajar Huruf Hijaiyah untuk Anak PAUD',channel:'Kastari Sentra',id:'IcebJg4MS3M',category:'hijaiyah'},
+{title:'Belajar Mencampur Warna Bersama Diva',channel:'Kastari Sentra',id:'SmVi8fWn4RY',category:'warna'},
+{title:'Belajar Bahasa Inggris: Colours',channel:'Kastari Sentra',id:'qN8Kn43qZ94',category:'inggris'},
 {title:'Belajar Mengenal Warna untuk Anak',channel:'Yufid Kids',id:'XVwrVHruHyE',category:'warna'},
+{title:'Belajar Mengenal Bangun Datar',channel:'Yufid Kids',id:'EB2rOeSnheY',category:'warna'},
 {title:'Belajar Mengenal Nama Hewan Laut',channel:'Yufid Kids',id:'8Dt33uYPj9Y',category:'hewan'},
-{title:'Belajar Mengenal Bangun Datar dengan Mudah',channel:'Yufid Kids',id:'EB2rOeSnheY',category:'warna'},
-{title:'Belajar Huruf Alfabet dan Menulis Huruf H',channel:'Yufid Kids',id:'2n8OyY4wX7g',category:'abc'}
+{title:'Doa Sebelum Belajar',channel:'Kastari Sentra',id:'NfMgP9md0DI',category:'doa'},
+{title:'Doa Setelah Minum Susu',channel:'Yufid Kids',id:'1WsKnyfEXfM',category:'doa'},
+{title:'Adab Mandi untuk Anak',channel:'Yufid Kids',id:'Aj2TO5eEFrM',category:'doa'},
+{title:'Belajar Bahasa Inggris: Alphabet',channel:'Kastari Sentra',id:'H5PVZNkwEQ8',category:'inggris'},
+{title:'Belajar Bahasa Inggris: Part of the Body',channel:'Kastari Sentra',id:'NYxdeBQuKCw',category:'inggris'},
+{title:'Belajar Bahasa Inggris: Numbers',channel:'Kastari Sentra',id:'9xUM-M1wmow',category:'inggris'},
+{title:'Belajar Bahasa Inggris: Alphabet LaLaLa',channel:'Kastari Sentra',id:'Ug606CZXn-g',category:'inggris'}
 ];
 const list=document.getElementById('learningList'),player=document.getElementById('learningPlayer'),now=document.getElementById('nowTitle'),source=document.getElementById('nowSource'),count=document.getElementById('videoCount');
-let selectedId='UbCWs5xVtaU',activeFilter='semua';
+let selectedId='faLoVpmpAwg',activeFilter='semua';
 function selectVideo(video){
  selectedId=video.id;
- player.src='https://www.youtube-nocookie.com/embed/'+video.id+'?rel=0&modestbranding=1&playsinline=1';
+ player.src='https://www.youtube-nocookie.com/embed/'+video.id+'?rel=0&modestbranding=1&playsinline=1&autoplay=1';
  now.textContent=video.title;source.textContent=video.channel+' · Video pembelajaran anak';
  renderVideos();
  document.querySelector('.learning-player-panel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderVideos(){
  const shown=videos.filter(v=>activeFilter==='semua'||v.category===activeFilter);
- count.textContent=shown.length+' video';
+ count.textContent=shown.length+' dari '+videos.length+' video';
  list.replaceChildren();
  shown.forEach(video=>{
   const card=document.createElement('button');card.type='button';card.className='learning-video-card'+(video.id===selectedId?' is-selected':'');
