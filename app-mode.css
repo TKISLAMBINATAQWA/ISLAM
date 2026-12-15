@@ -5102,3 +5102,8 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
   .app-home .app-quick-head h2{font-size:18px!important}
   .app-home .app-quick-head span{font-size:9px!important;padding:5px 7px!important}
 }
+
+/* TIGHTER SPACING — bring the school menu box closer to its heading */
+@media(max-width:700px){
+  .app-home .app-quick-head{margin-bottom:-5px!important}
+}
