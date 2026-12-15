@@ -183,6 +183,18 @@
     pushStatus.classList.toggle('is-error', error);
   }
 
+  function setPushEnabled() {
+    if (!pushButton) return;
+    pushButton.classList.add('is-enabled');
+    pushButton.closest('.announcement-push-optin')?.classList.add('is-enabled');
+    pushButton.disabled = true;
+    pushButton.setAttribute('aria-pressed', 'true');
+    const label = pushButton.querySelector('span');
+    if (label) label.textContent = 'Notifikasi Aktif';
+    pushButton.setAttribute('aria-label', 'Notifikasi sudah aktif pada perangkat ini');
+    pushButton.removeAttribute('aria-busy');
+  }
+
   function decodeVapidKey(value) {
     const padding = '='.repeat((4 - value.length % 4) % 4);
     const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -207,10 +219,9 @@
       const registration = await navigator.serviceWorker.ready;
       const subscription = await registration.pushManager.getSubscription();
       if (subscription) await savePushSubscription(subscription);
-      if (subscription && pushButton) {
-        pushButton.classList.add('is-enabled');
-        pushButton.closest('.announcement-push-optin')?.classList.add('is-enabled');
-        pushMessage('');
+      if (subscription) {
+        setPushEnabled();
+        pushMessage('Notifikasi sudah aktif pada perangkat ini.', false);
       }
     } catch (error) {
       console.warn('Sinkronisasi push subscription gagal:', error);
@@ -250,16 +261,15 @@
         });
       }
       await savePushSubscription(subscription);
-      pushButton?.classList.add('is-enabled');
-      pushButton?.closest('.announcement-push-optin')?.classList.add('is-enabled');
+      setPushEnabled();
       pushMessage('Notifikasi berhasil diaktifkan pada perangkat ini.', false);
     } catch (error) {
       console.error('Gagal mengaktifkan notifikasi sekolah:', error);
       pushMessage(error?.message || 'Notifikasi belum dapat diaktifkan. Periksa izin browser dan koneksi internet, lalu coba lagi.', true);
     } finally {
       if (pushButton) {
-        pushButton.disabled = false;
         pushButton.removeAttribute('aria-busy');
+        if (!pushButton.classList.contains('is-enabled')) pushButton.disabled = false;
       }
     }
   }
