@@ -209,8 +209,8 @@
       if (subscription) await savePushSubscription(subscription);
       if (subscription && pushButton) {
         pushButton.classList.add('is-enabled');
-        pushButton.querySelector('span').textContent = 'Notifikasi Aktif';
-        pushMessage('Perangkat ini sudah terdaftar untuk menerima pengumuman sekolah.');
+        pushButton.closest('.announcement-push-optin')?.classList.add('is-enabled');
+        pushMessage('');
       }
     } catch (error) {
       console.warn('Sinkronisasi push subscription gagal:', error);
@@ -246,8 +246,8 @@
       }
       await savePushSubscription(subscription);
       pushButton?.classList.add('is-enabled');
-      if (pushButton) pushButton.querySelector('span').textContent = 'Notifikasi Aktif';
-      pushMessage('Berhasil! Perangkat ini akan menerima pengumuman dari sekolah.');
+      pushButton?.closest('.announcement-push-optin')?.classList.add('is-enabled');
+      pushMessage('');
     } catch (error) {
       pushMessage(error.message || 'Notifikasi belum dapat diaktifkan. Silakan coba lagi.', true);
     } finally {
