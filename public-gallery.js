@@ -218,7 +218,7 @@
       heading.className = 'gallery-album-heading';
       const label = document.createElement('strong');
       if (key === 'undated') {
-        label.textContent = 'Tanggal belum ditentukan';
+        label.textContent = target === activityEl ? 'Dokumentasi lainnya' : 'Tanggal belum ditentukan';
       } else {
         const [year, month] = key.split('-').map(Number);
         label.textContent = dateFormatter.format(new Date(year, month - 1, 1));
