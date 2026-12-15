@@ -80,7 +80,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=sage-app-20261211-01">
   <link rel="stylesheet" href="style-premium.css?v=character-scale-20261215-01">
-  <link rel="stylesheet" href="app-mode.css?v=mission-popup-20261216-01">
+  <link rel="stylesheet" href="app-mode.css?v=school-info-popups-20261216-01">
 
 
 
@@ -236,7 +236,7 @@
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/96/school.png" alt="Profil sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Profil</span>
         </a>
-        <a class="app-quick-tile tone-green" href="school-page.html?section=visi">
+        <a class="app-quick-tile tone-green" href="#tkInfoModal" data-open-school-popup="visi" aria-haspopup="dialog" aria-controls="tkInfoModal">
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/96/star.png" alt="Visi sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Visi</span>
         </a>
@@ -244,11 +244,11 @@
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/96/books.png" alt="Misi sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Misi</span>
         </a>
-        <a class="app-quick-tile tone-gold" href="school-page.html?section=tujuan">
+        <a class="app-quick-tile tone-gold" href="#tkInfoModal" data-open-school-popup="tujuan" aria-haspopup="dialog" aria-controls="tkInfoModal">
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/96/define-location--v1.png" alt="Tujuan sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Tujuan</span>
         </a>
-        <a class="app-quick-tile tone-sky" href="school-page.html?section=struktur">
+        <a class="app-quick-tile tone-sky" href="#tkInfoModal" data-open-school-popup="struktur" aria-haspopup="dialog" aria-controls="tkInfoModal">
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/96/school.png" alt="Struktur organisasi" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Struktur</span>
         </a>
@@ -286,6 +286,93 @@
     </section>
 
       
+
+<!-- Popup Visi, Tujuan, dan Struktur memakai gaya modal Puisi/Misi. -->
+<div class="tk-poem-modal tk-mission-modal tk-school-info-modal" id="tkInfoModal" hidden>
+  <div class="tk-poem-backdrop" data-close-school-popup></div>
+  <section class="tk-poem-dialog tk-school-info-dialog" role="dialog" aria-modal="true" aria-labelledby="tkInfoHeading" tabindex="-1">
+    <header class="tk-poem-modal-head">
+      <div>
+        <span class="tk-poem-modal-kicker">TK ISLAM BINA TAQWA</span>
+        <h2 id="tkInfoHeading">Informasi Sekolah</h2>
+        <p>Tumbuh Ceria • Berakhlak Mulia</p>
+      </div>
+      <button class="tk-poem-close" type="button" aria-label="Tutup informasi" data-close-school-popup>×</button>
+    </header>
+    <div class="tk-school-info-content" id="tkSchoolInfoContent" aria-live="polite">
+      <p class="tk-school-info-loading">Memuat informasi sekolah...</p>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const modal = document.getElementById("tkInfoModal");
+  const dialog = modal?.querySelector(".tk-school-info-dialog");
+  const content = document.getElementById("tkSchoolInfoContent");
+  const heading = document.getElementById("tkInfoHeading");
+  const openers = document.querySelectorAll("[data-open-school-popup]");
+  const closeButtons = modal?.querySelectorAll("[data-close-school-popup]");
+  if (!modal || !dialog || !content || !heading || !openers.length || modal.dataset.initialized === "true") return;
+  modal.dataset.initialized = "true";
+  let previousFocus = null;
+  let sourcePromise = null;
+  const labels = { visi: "Visi Sekolah", tujuan: "Tujuan Sekolah", struktur: "Struktur Organisasi Sekolah" };
+  async function loadSection(section) {
+    content.innerHTML = '<p class="tk-school-info-loading">Memuat informasi sekolah...</p>';
+    try {
+      sourcePromise ||= fetch("school-content.html", { cache: "no-store" }).then(response => {
+        if (!response.ok) throw new Error("Konten sekolah tidak dapat dimuat.");
+        return response.text();
+      });
+      const source = await sourcePromise;
+      const parsed = new DOMParser().parseFromString(source, "text/html");
+      let selected;
+      if (section === "visi" || section === "tujuan") {
+        const profile = parsed.querySelector("#profilSekolah");
+        selected = profile?.querySelector("#" + section + "SekolahPanel")?.querySelector(".org-disclosure-panel");
+        if (!selected) throw new Error("Informasi " + labels[section] + " belum ditemukan.");
+        selected = selected.cloneNode(true);
+        selected.querySelectorAll(".direction-label").forEach(node => node.remove());
+      } else {
+        selected = parsed.querySelector("#struktur");
+        if (!selected) throw new Error("Struktur organisasi belum ditemukan.");
+        selected = selected.cloneNode(true);
+        selected.querySelectorAll(".section-heading, summary").forEach(node => node.remove());
+        selected.querySelectorAll("details").forEach(node => { node.open = true; });
+        selected.querySelectorAll(".category-mascot, .category-motif, .organization-mascot").forEach(node => node.remove());
+        selected.classList.add("tk-popup-organization");
+      }
+      content.replaceChildren(selected);
+    } catch (error) {
+      sourcePromise = null;
+      content.innerHTML = '<p class="tk-school-info-error"></p>';
+      content.querySelector(".tk-school-info-error").textContent = error.message || "Informasi belum dapat ditampilkan.";
+    }
+  }
+  openers.forEach(opener => opener.addEventListener("click", event => {
+    event.preventDefault();
+    const section = opener.dataset.openSchoolPopup;
+    if (!labels[section]) return;
+    previousFocus = document.activeElement;
+    heading.textContent = labels[section];
+    modal.hidden = false;
+    document.body.classList.add("tk-poem-open");
+    dialog.focus();
+    modal.querySelector(".tk-poem-close")?.focus();
+    loadSection(section);
+  }));
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("tk-poem-open");
+    previousFocus?.focus?.();
+  };
+  closeButtons?.forEach(button => button.addEventListener("click", closeModal));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
+  });
+})();
+</script>
 
 <!-- Misi sekolah memakai popup dengan gaya visual yang sama seperti Puisi. -->
 <div class="tk-poem-modal tk-mission-modal" id="tkMissionModal" hidden>
