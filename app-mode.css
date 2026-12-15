@@ -5000,3 +5000,47 @@ body:not(.school-page-body) .app-bottom-nav .app-nav-item img,
 body:not(.school-page-body) #kontak .contact-icon img,
 body:not(.school-page-body) #kontak .social-standalone-card .social-links>a .social-icon img,
 body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transparent!important;mix-blend-mode:normal!important}
+
+
+/* Compact touch learning strips: manual swipe, no automatic marquee. */
+.abc-learning .learning-scroll,
+.number-learning .learning-scroll{
+  overflow-x:auto!important;overflow-y:hidden!important;width:100%!important;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;
+  mask-image:none!important;
+}
+.abc-learning .learning-scroll::-webkit-scrollbar,
+.number-learning .learning-scroll::-webkit-scrollbar{display:none}
+.abc-learning .learning-track,
+.number-learning .learning-track{
+  display:flex!important;width:max-content!important;animation:none!important;
+  transform:none!important;will-change:auto!important;
+}
+.abc-learning .learning-group,
+.number-learning .learning-group{
+  display:flex!important;flex:none!important;align-items:center;
+  gap:8px!important;padding:0 12px!important;
+}
+.learning-choice{
+  appearance:none;-webkit-appearance:none;display:grid;place-items:center;
+  flex:0 0 auto;min-width:38px;height:40px;padding:0 7px;
+  border:1px solid rgba(49,105,68,.13);border-radius:11px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 3px 0 #d5e8d8,0 5px 9px rgba(36,83,51,.08);
+  font:900 20px/1 'Nunito',sans-serif;color:#28784b;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.learning-choice:nth-child(4n+2){color:#397fbd}
+.learning-choice:nth-child(4n+3){color:#d28b2e}
+.learning-choice:nth-child(4n){color:#c76570}
+.learning-choice:active{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 #d5e8d8}
+.learning-choice:focus-visible{
+  outline:3px solid rgba(44,139,83,.35);outline-offset:2px;
+  background:#e4f6e8;box-shadow:0 0 0 2px #fff,0 3px 0 #a9d2b2;
+}
+@media(max-width:420px){
+ .abc-learning .learning-group,.number-learning .learning-group{gap:7px!important;padding:0 10px!important}
+ .learning-choice{min-width:36px;height:38px;font-size:19px;border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){.learning-choice{transition:none}}
