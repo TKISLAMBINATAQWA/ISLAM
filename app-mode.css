@@ -4515,3 +4515,57 @@ body:not(.school-page-body) .app-greeting-mascot{width:72px!important;height:72p
     right:4px!important;
   }
 }
+
+
+/* Final tidy heading for the school menu: title and hint stack neatly */
+body:not(.school-page-body) .app-quick-head{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:2px!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:112px!important;
+  padding:12px 150px 12px 8px!important;
+  text-align:left!important;
+}
+body:not(.school-page-body) .app-quick-head h2{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0!important;
+  font-size:clamp(21px,2.5vw,29px)!important;
+  line-height:1.12!important;
+  letter-spacing:-.35px!important;
+  white-space:normal!important;
+  text-wrap:balance!important;
+}
+body:not(.school-page-body) .app-quick-head>span:not(.home-section-character){
+  display:block!important;
+  width:auto!important;
+  margin:0!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+  text-align:left!important;
+}
+body:not(.school-page-body) .app-quick-head .home-section-character{
+  right:8px!important;
+  bottom:0!important;
+  width:112px!important;
+  height:112px!important;
+  object-fit:contain!important;
+}
+@media(max-width:600px){
+  body:not(.school-page-body) .app-quick-head{
+    min-height:88px!important;
+    padding:8px 98px 8px 5px!important;
+    gap:1px!important;
+  }
+  body:not(.school-page-body) .app-quick-head h2{font-size:22px!important;line-height:1.12!important}
+  body:not(.school-page-body) .app-quick-head>span:not(.home-section-character){font-size:11px!important}
+  body:not(.school-page-body) .app-quick-head .home-section-character{
+    right:0!important;width:88px!important;height:96px!important;
+  }
+}
