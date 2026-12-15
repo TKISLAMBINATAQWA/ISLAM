@@ -80,3 +80,15 @@ button,a{touch-action:manipulation}
     color:#7b8b7d!important;
   }
 }
+
+
+/* Judul isi visi, misi, dan tujuan pada halaman Profil Sekolah. */
+.school-info-panel-title {
+  margin: 0 0 16px;
+  color: #18583b;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
