@@ -261,7 +261,7 @@
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/1200/image-gallery.jpg" alt="Galeri sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Galeri</span>
         </a>
-        <a class="app-quick-tile tone-gold" href="#tkMusicPlayer" data-play-poem>
+        <a class="app-quick-tile tone-gold" href="#tkPoemModal" data-play-poem aria-haspopup="dialog" aria-controls="tkPoemModal">
           <span class="app-quick-icon"><img src="https://img.icons8.com/3d-fluency/1200/music.jpg" alt="Puisi sekolah" loading="lazy" decoding="async" width="64" height="64"></span>
           <span>Puisi</span>
         </a>
@@ -294,8 +294,19 @@
         </div>
       </section>
 
-<!-- Pemutar puisi sekolah: panel tetap, tidak bergerak dan tidak menutupi konten -->
-<section class="tk-music-section" aria-label="Puisi sekolah">
+<!-- Puisi sekolah ditampilkan hanya saat menu Puisi dibuka. -->
+<div class="tk-poem-modal" id="tkPoemModal" hidden>
+  <div class="tk-poem-backdrop" data-close-poem></div>
+  <section class="tk-poem-dialog" role="dialog" aria-modal="true" aria-labelledby="tkPoemHeading" tabindex="-1">
+    <header class="tk-poem-modal-head">
+      <div>
+        <span class="tk-poem-modal-kicker">TK ISLAM BINA TAQWA</span>
+        <h2 id="tkPoemHeading">Puisi Sekolah</h2>
+        <p>Tumbuh Ceria • Berakhlak Mulia</p>
+      </div>
+      <button class="tk-poem-close" type="button" aria-label="Tutup puisi" data-close-poem>×</button>
+    </header>
+    <section class="tk-music-section" aria-label="Puisi sekolah">
   <div class="tk-music-card" id="tkMusicPlayer">
     <div class="tk-music-art" aria-hidden="true">
       <img src="logo.png" alt="" width="44" height="44">
@@ -317,6 +328,8 @@
     </audio>
   </div>
 </section>
+  </section>
+</div>
 <script>
 (() => {
   const audio = document.getElementById("tkSchoolMusic");
@@ -350,6 +363,38 @@
   });
   audio.addEventListener("error", () => {
     status.textContent = "File audio puisi tidak ditemukan. Periksa file audio puisi.";
+  });
+})();
+</script>
+<script>
+(() => {
+  const modal = document.getElementById("tkPoemModal");
+  const dialog = modal?.querySelector(".tk-poem-dialog");
+  const opener = document.querySelector("[data-play-poem]");
+  const closeButtons = modal?.querySelectorAll("[data-close-poem]");
+  const audio = document.getElementById("tkSchoolMusic");
+  if (!modal || !dialog || !opener || modal.dataset.initialized === "true") return;
+  modal.dataset.initialized = "true";
+  let previousFocus = null;
+  const openModal = (event) => {
+    event.preventDefault();
+    previousFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("tk-poem-open");
+    dialog.focus();
+    modal.querySelector(".tk-poem-close")?.focus();
+  };
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("tk-poem-open");
+    if (audio && !audio.paused) audio.pause();
+    previousFocus?.focus?.();
+  };
+  opener.addEventListener("click", openModal);
+  closeButtons?.forEach((button) => button.addEventListener("click", closeModal));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
   });
 })();
 </script>
