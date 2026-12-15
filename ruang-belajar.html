@@ -15,6 +15,24 @@
 <link rel="stylesheet" href="premium-3d.css?v=preserve-original-palette-20261214-02">
 <link rel="stylesheet" href="design-system.css?v=shared-design-20261215-01">
 <style>
+/* Premium 3D learning experience */
+.learning-page{perspective:1200px}
+.learning-hero{isolation:isolate;transform-style:preserve-3d}
+.learning-hero:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-55px;top:-95px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 5%,#b8e3c2 6% 35%,#72b889 68%,#3e8658 100%);opacity:.28;filter:blur(.2px);box-shadow:0 24px 55px #4e966c33}
+.learning-hero:after{content:"";position:absolute;z-index:-1;width:120px;height:120px;right:13%;bottom:-70px;border-radius:32px;transform:rotate(35deg);background:linear-gradient(145deg,#fff,#cce8d2);box-shadow:12px 16px 30px #386d4820}
+.learning-title-row{display:flex;align-items:center;gap:15px}
+.learning-title-emblem{width:76px;height:76px;flex:0 0 76px;filter:drop-shadow(0 9px 10px #326d4430)}
+.learning-hero h1{margin-top:0}
+.learning-category{transform-style:preserve-3d;box-shadow:0 5px 0 #e0ebe2,0 11px 22px #1b4c2e0d}
+.learning-category:active{transform:translateY(3px) scale(.99);box-shadow:0 2px 0 #e0ebe2,0 5px 10px #1b4c2e0d}
+.learning-category .learning-icon{box-shadow:inset 0 2px 4px #fff,0 4px 8px #2c6a3b13}
+.learning-icon svg{width:25px;height:25px;stroke:#2d7145;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.learning-item{box-shadow:0 3px 0 #e7eee8;transition:transform .16s ease,background .16s ease}
+.learning-item:active{transform:translateY(2px);box-shadow:0 1px 0 #e7eee8}
+.learning-item.is-selected{border-color:#72ad80;background:#edf7ef}
+.learning-item.is-selected .play-dot{background:#286342;color:#fff}
+.learning-empty strong{color:#2e6841}
+@media(max-width:600px){.learning-title-emblem{width:58px;height:58px;flex-basis:58px}.learning-title-row{gap:10px}}
 .learning-page{width:min(1160px,calc(100% - 36px));margin:34px auto 58px;font-family:'Nunito',sans-serif;color:#244b34}
 .learning-hero{position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);border:1px solid #dcebe0;border-radius:26px;background:linear-gradient(120deg,#f3faf4,#e5f3e8 65%,#f8fcf8);box-shadow:0 8px 24px rgba(27,76,46,.07)}
 .learning-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#dcefe1;color:#286342;font-size:11px;font-weight:900;letter-spacing:.8px}
@@ -70,17 +88,25 @@
 <a class="learning-back" href="index.html"><span aria-hidden="true">←</span> Kembali ke Beranda</a>
 <section class="learning-hero">
 <span class="learning-eyebrow">✦ BELAJAR SAMBIL BERMAIN</span>
-<h1>Ruang Belajar Anak</h1>
+<div class="learning-title-row">
+<svg class="learning-title-emblem" viewBox="0 0 100 100" role="img" aria-label="Logo Ruang Belajar TK Islam Bina Taqwa">
+<defs><linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9e8c4"/><stop offset="1" stop-color="#398253"/></linearGradient><linearGradient id="book" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcefe1"/></linearGradient></defs>
+<circle cx="50" cy="50" r="44" fill="url(#orb)"/><circle cx="50" cy="50" r="37" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+<path d="M22 40c10-4 19-2 28 5 9-7 18-9 28-5v31c-10-4-19-2-28 5-9-7-18-9-28-5z" fill="url(#book)" stroke="#27633e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M50 45v31M29 48c6-2 11-1 16 2M29 56c6-2 11-1 16 2M55 50c5-3 10-4 16-2M55 58c5-3 10-4 16-2" fill="none" stroke="#6ca87b" stroke-width="2" stroke-linecap="round"/>
+<path d="M50 12l3.2 7.4 8 .7-6.1 5.2 1.8 7.8-6.9-4.1-6.9 4.1 1.8-7.8-6.1-5.2 8-.7z" fill="#fff2b5" stroke="#d7a84c" stroke-width="1.2"/>
+<circle cx="79" cy="24" r="5" fill="#fff" opacity=".85"/><circle cx="18" cy="67" r="4" fill="#fff" opacity=".8"/>
+</svg><h1>Ruang Belajar Anak</h1></div>
 <p>Yuk, belajar hal baru bersama! Pilih pelajaran kesukaanmu dan tonton video pembelajaran yang menyenangkan.</p>
 </section>
 <nav class="learning-categories" aria-label="Kategori pembelajaran">
-<a class="learning-category" href="#materi-berhitung" data-category="berhitung"><span class="learning-icon">🔢</span><span><b>Berhitung</b><small>Angka dan jumlah</small></span></a>
-<a class="learning-category" href="#materi-abc" data-category="abc"><span class="learning-icon">🔤</span><span><b>Huruf ABC</b><small>Mengenal abjad</small></span></a>
-<a class="learning-category" href="#materi-hijaiyah" data-category="hijaiyah"><span class="learning-icon">🌙</span><span><b>Hijaiyah</b><small>Huruf Arab</small></span></a>
-<a class="learning-category" href="#materi-warna" data-category="warna"><span class="learning-icon">🎨</span><span><b>Warna & Bentuk</b><small>Belajar mengenal</small></span></a>
-<a class="learning-category" href="#materi-hewan" data-category="hewan"><span class="learning-icon">🐘</span><span><b>Hewan</b><small>Nama dan suara</small></span></a>
-<a class="learning-category" href="#materi-doa" data-category="doa"><span class="learning-icon">🤲</span><span><b>Doa & Adab</b><small>Kebiasaan baik</small></span></a>
-<a class="learning-category" href="#materi-inggris" data-category="inggris"><span class="learning-icon">🌍</span><span><b>Bahasa Inggris</b><small>Kata sederhana</small></span></a>
+<a class="learning-category" href="#materi-berhitung" data-category="berhitung"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h2v8M14 8l3 3-3 3M14 16h3"/></svg></span><span><b>Berhitung</b><small>Angka dan jumlah</small></span></a>
+<a class="learning-category" href="#materi-abc" data-category="abc"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h7M15 10h5M17.5 10v9M15 19h5"/></svg></span><span><b>Huruf ABC</b><small>Mengenal abjad</small></span></a>
+<a class="learning-category" href="#materi-hijaiyah" data-category="hijaiyah"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 15.5A8 8 0 0 1 8.5 4.5 8.5 8.5 0 1 0 19.5 15.5Z"/><path d="m17 4 .8 1.8L20 6.5l-2.2.7L17 9l-.8-1.8L14 6.5l2.2-.7z"/></svg></span><span><b>Hijaiyah</b><small>Huruf Arab</small></span></a>
+<a class="learning-category" href="#materi-warna" data-category="warna"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h.9A4 4 0 0 0 21 10.6C21 6.4 17 3 12 3Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg></span><span><b>Warna & Bentuk</b><small>Belajar mengenal</small></span></a>
+<a class="learning-category" href="#materi-hewan" data-category="hewan"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c0-4 3-7 8-7s8 3 8 7v3h-3v3h-3v-4H9v4H6v-4H4z"/><path d="M19 11c2 0 3 2 2 4-1 2-3 2-4 1M9 10h.1M15 10h.1"/></svg></span><span><b>Hewan</b><small>Nama dan suara</small></span></a>
+<a class="learning-category" href="#materi-doa" data-category="doa"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-2 4-2 6 0l3 3 3-3c2-2 4-2 6 0l-7 8h-4z"/><path d="M8 11V6a1.5 1.5 0 0 1 3 0v5M13 11V4a1.5 1.5 0 0 1 3 0v7M17 11V7a1.5 1.5 0 0 1 3 0v5"/></svg></span><span><b>Doa & Adab</b><small>Kebiasaan baik</small></span></a>
+<a class="learning-category" href="#materi-inggris" data-category="inggris"><span class="learning-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>Bahasa Inggris</b><small>Kata sederhana</small></span></a>
 </nav>
 <section class="learning-layout">
 <div class="learning-panel">
@@ -118,16 +144,39 @@
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const catalogs={
-berhitung:{title:'Belajar Berhitung',intro:'Mengenal angka, jumlah, dan berhitung sederhana.',items:[['Belajar huruf dan angka untuk PAUD','Kastari Sentra','UbCWs5xVtaU'],['Belajar mengenal angka menggunakan jari','Yufid Kids',null],['Mengenal angka 1 sampai 5','Yufid Kids',null]]},
-abc:{title:'Mengenal Huruf ABC',intro:'Belajar mengenal huruf dan bunyi abjad.',items:[['Belajar huruf dan angka untuk PAUD','Kastari Sentra','UbCWs5xVtaU'],['Belajar huruf alfabet untuk PAUD','Yufid Kids',null],['Belajar huruf latin bersama Lala dan Ciko','Kastari Sentra',null]]},
-hijaiyah:{title:'Mengenal Huruf Hijaiyah',intro:'Belajar huruf Arab secara bertahap.',items:[['Belajar huruf hijaiyah','Yufid Kids',null],['Belajar huruf hijaiyah untuk PAUD','Kastari Sentra',null],['Alif Ba Ta - huruf hijaiyah','Yufid Kids',null]]},
-warna:{title:'Warna dan Bentuk',intro:'Mengenal warna dasar dan bentuk di sekitar kita.',items:[['Belajar mengenal warna','Yufid Kids',null],['Belajar mengenal bangun datar','Yufid Kids',null],['Belajar mencampur warna','Kastari Sentra',null]]},
-hewan:{title:'Mengenal Hewan',intro:'Mengenal nama hewan, lingkungan, dan suaranya.',items:[['Nama-nama hewan ternak dan suaranya','Yufid Kids',null],['Mengenal hewan laut','Yufid Kids',null],['Belajar bahasa Inggris nama hewan','Kastari Sentra',null]]},
-doa:{title:'Doa dan Adab',intro:'Mengenal doa harian dan kebiasaan baik.',items:[['Doa sebelum belajar','Kastari Sentra',null],['Belajar doa harian untuk anak','Yufid Kids',null],['Belajar wudhu yang benar','Yufid Kids',null]]},
-inggris:{title:'Bahasa Inggris Dasar',intro:'Belajar kosakata sederhana dengan cara menyenangkan.',items:[['Belajar bahasa Inggris - Alphabet','Kastari Sentra',null],['Belajar bahasa Inggris - Numbers','Kastari Sentra',null],['Belajar bahasa Inggris - Colours','Kastari Sentra',null]]}
+berhitung:{title:'Belajar Berhitung',intro:'Pilih video belajar angka untuk anak PAUD.',items:[['Belajar Huruf dan Angka untuk Anak PAUD','Kastari Sentra','BYNLQTk7Lkg']]},
+abc:{title:'Mengenal Huruf ABC',intro:'Pilih video belajar huruf dan abjad.',items:[['Belajar Huruf dan Angka untuk Anak PAUD','Kastari Sentra','BYNLQTk7Lkg']]},
+hijaiyah:{title:'Mengenal Huruf Hijaiyah',intro:'Belajar membaca dan mengenal huruf hijaiyah.',items:[['Mengenal Huruf Jim, Ha, Kha','Yufid Kids','uoJg2RS6_BI']]},
+warna:{title:'Warna dan Bentuk',intro:'Video pembelajaran warna dan bentuk akan ditambahkan setelah tautan video terverifikasi.',items:[]},
+hewan:{title:'Mengenal Hewan',intro:'Video pembelajaran hewan akan ditambahkan setelah tautan video terverifikasi.',items:[]},
+doa:{title:'Doa dan Adab',intro:'Video doa harian dan adab akan ditambahkan setelah tautan video terverifikasi.',items:[]},
+inggris:{title:'Bahasa Inggris Dasar',intro:'Video kosakata bahasa Inggris akan ditambahkan setelah tautan video terverifikasi.',items:[]}
 };
 const list=document.getElementById('learningList'),player=document.getElementById('learningPlayer'),heading=document.getElementById('lessonHeading'),intro=document.getElementById('lessonIntro'),now=document.getElementById('nowTitle');
-function showCategory(key){const data=catalogs[key];if(!data)return;heading.textContent=data.title;intro.textContent=data.intro;list.replaceChildren();data.items.forEach(([title,source,id])=>{const b=document.createElement('button');b.type='button';b.className='learning-item';const dot=document.createElement('span');dot.className='play-dot';dot.textContent='▶';const copy=document.createElement('span');copy.textContent=title;const small=document.createElement('small');small.textContent=source+' · YouTube';copy.appendChild(small);b.append(dot,copy);b.addEventListener('click',()=>{if(id){player.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';now.textContent=title;}else{const q=encodeURIComponent(title+' '+source+' video anak PAUD');window.open('https://www.youtube.com/results?search_query='+q,'_blank','noopener');}});list.appendChild(b);});}
+function showCategory(key){
+ const data=catalogs[key];if(!data)return;
+ heading.textContent=data.title;intro.textContent=data.intro;list.replaceChildren();
+ if(!data.items.length){
+  const empty=document.createElement('div');empty.className='learning-empty';
+  const strong=document.createElement('strong');strong.textContent='Materi sedang disiapkan.';
+  empty.append(strong,document.createTextNode(' Video akan ditampilkan di sini setelah tautan dan izin penyematannya diperiksa. Tidak ada tautan yang akan membawa anak keluar dari website.'));
+  list.appendChild(empty);return;
+ }
+ data.items.forEach(([title,source,id])=>{
+  const b=document.createElement('button');b.type='button';b.className='learning-item';
+  const dot=document.createElement('span');dot.className='play-dot';dot.textContent='▶';
+  const copy=document.createElement('span');copy.textContent=title;
+  const small=document.createElement('small');small.textContent=source+' · Putar di Ruang Belajar';copy.appendChild(small);
+  b.append(dot,copy);
+  b.addEventListener('click',()=>{
+   player.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&playsinline=1';
+   now.textContent=title;
+   list.querySelectorAll('.learning-item').forEach(x=>x.classList.remove('is-selected'));
+   b.classList.add('is-selected');
+  });
+  list.appendChild(b);
+ });
+}
 document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('click',()=>showCategory(a.dataset.category)));
 </script>
 <script src="app-shell.js?v=android-status-refresh-20261213-02" defer></script>
