@@ -5509,3 +5509,24 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
 body:not(.school-page-body) #mediaSosial .home-section-character{
   display:none!important;
 }
+
+
+/* Status tombol notifikasi: hijau saat belum aktif, redup saat sudah aktif. */
+body:not(.school-page-body) #announcementPanel .announcement-push-button.is-enabled,
+body:not(.school-page-body) #announcementPanel .announcement-push-button.is-enabled:disabled{
+  background:#e7ece8!important;
+  background-image:none!important;
+  color:#64736a!important;
+  border:1px solid #d5ded7!important;
+  box-shadow:none!important;
+  opacity:1!important;
+  cursor:default!important;
+  filter:saturate(.25)!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-button.is-enabled .announcement-push-icon{
+  stroke:#64736a!important;
+}
+body:not(.school-page-body) #announcementPanel .announcement-push-button:disabled:not(.is-enabled){
+  opacity:.72!important;
+  cursor:wait!important;
+}
