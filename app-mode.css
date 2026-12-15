@@ -5324,3 +5324,39 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
   .app-home .app-menu-box>.app-quick-grid-heading{margin-bottom:12px!important;padding:0 2px 10px!important}
   .app-home .app-menu-box>.app-quick-grid-heading h2{font-size:14px!important}
 }
+
+
+/* MENU SEKOLAH — custom inline SVG icons and individual app-style wrappers */
+.app-home #menuSekolah .app-quick-tile{
+  min-height:104px!important;
+  padding:11px 6px 12px!important;
+  gap:8px!important;
+  border:1px solid #e0ece2!important;
+  border-radius:18px!important;
+  background:linear-gradient(155deg,#ffffff 0%,#f5faf6 100%)!important;
+  box-shadow:0 4px 0 #e0ebe2,0 7px 14px rgba(32,85,51,.055),inset 0 1px 0 #fff!important;
+}
+.app-home #menuSekolah .app-quick-icon{
+  width:54px!important;height:54px!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:17px!important;
+  box-shadow:0 4px 0 rgba(37,102,58,.10),0 7px 12px rgba(37,91,54,.10),inset 0 1px 0 #fff!important;
+}
+.app-home #menuSekolah .app-quick-icon svg{
+  display:block!important;width:29px!important;height:29px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.app-home #menuSekolah .app-quick-tile>span:last-child{
+  color:#285b3b!important;font:850 11px/1.25 'Nunito',sans-serif!important;
+}
+@media(max-width:700px){
+  .app-home #menuSekolah .app-quick-tile{min-height:88px!important;padding:8px 3px 9px!important;border-radius:15px!important;gap:7px!important}
+  .app-home #menuSekolah .app-quick-icon{width:47px!important;height:47px!important;border-radius:14px!important}
+  .app-home #menuSekolah .app-quick-icon svg{width:25px!important;height:25px!important}
+}
+@media(max-width:380px){
+  .app-home #menuSekolah .app-quick-tile{min-height:82px!important;padding:7px 2px 8px!important}
+  .app-home #menuSekolah .app-quick-icon{width:43px!important;height:43px!important}
+  .app-home #menuSekolah .app-quick-icon svg{width:23px!important;height:23px!important}
+}
