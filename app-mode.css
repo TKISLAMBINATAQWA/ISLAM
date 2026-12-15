@@ -5360,3 +5360,18 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
   .app-home #menuSekolah .app-quick-icon{width:43px!important;height:43px!important}
   .app-home #menuSekolah .app-quick-icon svg{width:23px!important;height:23px!important}
 }
+
+
+/* MENU SEKOLAH — restore original Icons8 3D Fluency PNG artwork */
+.app-home #menuSekolah .app-quick-icon img{
+  display:block!important;
+  width:46px!important;height:46px!important;
+  max-width:100%!important;object-fit:contain!important;
+  background:transparent!important;mix-blend-mode:normal!important;
+}
+@media(max-width:700px){
+  .app-home #menuSekolah .app-quick-icon img{width:40px!important;height:40px!important}
+}
+@media(max-width:380px){
+  .app-home #menuSekolah .app-quick-icon img{width:36px!important;height:36px!important}
+}
