@@ -69,7 +69,7 @@ button,a{touch-action:manipulation}
 :root{
   --tk-section-canvas:linear-gradient(120deg,#f3faf4 0%,#e5f3e8 65%,#f8fcf8 100%);
 }
-body:not(.admin-body) main section:not(.hero){
+main section:not(.hero){
   display:flow-root;
   box-sizing:border-box;
   min-width:0;
@@ -80,11 +80,11 @@ body:not(.admin-body) main section:not(.hero){
   background:var(--tk-section-canvas) !important;
   box-shadow:0 8px 24px rgba(39,91,54,.045);
 }
-body:not(.admin-body) main section.hero{
+main section.hero{
   margin-bottom:18px !important;
 }
 @media(max-width:600px){
-  body:not(.admin-body) main section:not(.hero){
+  main section:not(.hero){
     margin-block:13px !important;
     padding-block:20px !important;
     border-radius:18px;
