@@ -5264,3 +5264,26 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
  .tk-school-info-content .letter-list{gap:7px!important}
  .tk-school-info-content .letter-list li{gap:9px!important;padding:10px!important;font-size:11px!important}
 }
+
+
+/* Judul Menu Sekolah berada rapi di dalam pembungkus menu */
+.app-home #menuSekolah .app-quick-grid-heading{
+  grid-column:1/-1!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-width:0!important;
+  padding:2px 3px 12px!important;
+  margin:0 0 1px!important;
+  border-bottom:1px solid #e3eee5!important;
+}
+.app-home #menuSekolah .app-quick-grid-heading h2{
+  margin:0!important;
+  color:#285b3b!important;
+  font:900 15px/1.25 'Nunito',sans-serif!important;
+  letter-spacing:.65px!important;
+}
+@media(max-width:380px){
+  .app-home #menuSekolah .app-quick-grid-heading{padding:1px 2px 10px!important}
+  .app-home #menuSekolah .app-quick-grid-heading h2{font-size:14px!important}
+}
