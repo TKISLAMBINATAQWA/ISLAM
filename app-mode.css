@@ -4874,3 +4874,9 @@ body:not(.school-page-body) #announcementPanel .announcement-push-status:empty{
     width:34px!important;height:34px!important;
   }
 }
+
+
+/* Hide the notification bell and action after this device is subscribed. */
+body:not(.school-page-body) #announcementPanel .announcement-push-optin.is-enabled{
+  display:none!important;
+}
