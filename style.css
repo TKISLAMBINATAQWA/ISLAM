@@ -1676,12 +1676,11 @@ body{background:#f8fbf2;color:var(--garden-ink)}
 }
 .enroll-content .button span{color:#fff!important}
 
-/* Desktop/laptop: bersihkan area tepat di bawah banner utama. */
-@media (min-width: 981px) {
-  .hero-banner-actions,
-  .hero-flower-garden,
-  .garden-motion::before,
-  .garden-motion::after {
-    display: none !important;
-  }
+/* Hilangkan tombol cepat, hiasan bunga, dan rumput dekoratif di semua ukuran layar. */
+.hero-banner-actions,
+.hero-flower-garden,
+.garden-motion::before,
+.garden-motion::after {
+  display: none !important;
+  content: none !important;
 }
