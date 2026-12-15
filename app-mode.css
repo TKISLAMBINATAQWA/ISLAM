@@ -5241,3 +5241,26 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
  .tk-mission-list{gap:8px!important}
  .tk-mission-list li{gap:10px!important;padding:10px!important;border-radius:13px!important;font-size:11px!important}
 }
+
+
+/* SCHOOL INFORMATION POPUPS — preserve original content and match the poem modal */
+.tk-school-info-dialog{width:min(100%,620px)!important}
+.tk-school-info-content{min-width:0;color:#536b5a}
+.tk-school-info-content .org-disclosure-panel{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.tk-school-info-content .direction-block{margin:0!important}
+.tk-school-info-content .direction-block h3{margin:0!important;color:#28583d!important;font:900 clamp(17px,4vw,22px)/1.65 'Nunito',sans-serif!important}
+.tk-school-info-content .letter-list{display:grid!important;gap:9px!important;margin:0!important;padding:0!important;list-style:none!important;counter-reset:school-goal}
+.tk-school-info-content .letter-list li{counter-increment:school-goal;display:flex!important;align-items:flex-start!important;gap:11px!important;padding:11px 12px!important;border:1px solid #e0ece2!important;border-radius:14px!important;background:linear-gradient(115deg,#fff,#f4faf5)!important;color:#365b41!important;font:800 12px/1.7 'Nunito',sans-serif!important}
+.tk-school-info-content .letter-list li:before{content:counter(school-goal,decimal-leading-zero)!important;flex:0 0 28px!important;width:28px!important;height:28px!important;display:grid!important;place-items:center!important;border-radius:9px!important;background:#e4f2e6!important;color:#287247!important;font:900 10px/1 'Nunito',sans-serif!important}
+.tk-school-info-loading,.tk-school-info-error{margin:0!important;padding:20px 10px!important;color:#718476!important;text-align:center!important;font:700 12px/1.7 'Nunito',sans-serif!important}
+.tk-school-info-error{color:#a44b45!important}
+.tk-school-info-dialog:has(.tk-popup-organization){width:min(100%,960px)!important}
+.tk-school-info-content .tk-popup-organization{margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+.tk-school-info-content .tk-popup-organization .organization-section{margin:0!important;padding:0!important}
+.tk-school-info-content .tk-popup-organization .org-chart{width:100%!important;max-width:100%!important}
+@media(max-width:600px){
+ .tk-school-info-dialog:has(.tk-popup-organization){width:100%!important}
+ .tk-school-info-content .direction-block h3{font-size:16px!important}
+ .tk-school-info-content .letter-list{gap:7px!important}
+ .tk-school-info-content .letter-list li{gap:9px!important;padding:10px!important;font-size:11px!important}
+}
