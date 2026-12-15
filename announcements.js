@@ -215,19 +215,41 @@
     if (error) throw error;
   }
 
+  const OFFICIAL_ORIGIN = 'https://tkislambinataqwa123.vercel.app';
+
   async function syncExistingPushSubscription() {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !pushPublicKey || pushPublicKey.includes('GANTI_DENGAN')) return;
-    if (Notification.permission !== 'granted') return;
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window) || !pushPublicKey || pushPublicKey.includes('GANTI_DENGAN')) return;
+    if (location.origin !== OFFICIAL_ORIGIN) {
+      pushMessage('Untuk notifikasi, buka alamat resmi sekolah: ' + OFFICIAL_ORIGIN, true);
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      pushMessage('Izin notifikasi untuk ' + location.hostname + ' sedang diblokir oleh browser. Buka izin situs pada alamat ini, lalu muat ulang halaman.', true);
+      return;
+    }
+    if (Notification.permission !== 'granted') {
+      pushMessage('Notifikasi belum diaktifkan pada perangkat ini. Tekan Aktifkan Notifikasi untuk memberikan izin.', false);
+      return;
+    }
     try {
-      const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.getSubscription();
-      if (subscription) await savePushSubscription(subscription);
+      const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+      await registration.update().catch(() => {});
+      const readyRegistration = await navigator.serviceWorker.ready;
+      const scope = new URL(readyRegistration.scope);
+      if (scope.origin !== location.origin || scope.pathname !== '/') {
+        throw new Error('Service Worker belum menggunakan cakupan utama alamat resmi sekolah. Muat ulang halaman dan coba lagi.');
+      }
+      const subscription = await readyRegistration.pushManager.getSubscription();
       if (subscription) {
+        await savePushSubscription(subscription);
         setPushEnabled();
         pushMessage('Notifikasi sudah aktif pada perangkat ini.', false);
+      } else {
+        pushMessage('Izin browser sudah diberikan. Tekan Aktifkan Notifikasi untuk menyelesaikan pendaftaran perangkat.', false);
       }
     } catch (error) {
       console.warn('Sinkronisasi push subscription gagal:', error);
+      pushMessage('Status notifikasi belum dapat diperiksa: ' + (error?.message || 'silakan muat ulang halaman.'), true);
     }
   }
 
@@ -238,6 +260,9 @@
     }
     pushMessage('Sedang mengaktifkan notifikasi...', false);
     try {
+      if (location.origin !== OFFICIAL_ORIGIN) {
+        throw new Error('Gunakan alamat resmi sekolah untuk mengaktifkan notifikasi: ' + OFFICIAL_ORIGIN);
+      }
       if (!window.isSecureContext) throw new Error('Notifikasi hanya dapat diaktifkan melalui alamat HTTPS.');
       if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
         throw new Error('Browser ini belum mendukung notifikasi push. Coba gunakan Chrome terbaru.');
@@ -246,16 +271,19 @@
         throw new Error('Kunci keamanan notifikasi belum dikonfigurasi oleh pengelola sekolah.');
       }
       if (Notification.permission === 'denied') {
-        throw new Error('Izin notifikasi diblokir. Buka Pengaturan Situs di Chrome HP, izinkan Notifikasi, lalu coba lagi.');
+        throw new Error('Izin notifikasi untuk ' + location.hostname + ' diblokir oleh browser. Di Chrome HP, buka alamat situs resmi ini, ketuk ikon pengaturan di kiri alamat, pilih Izin > Notifikasi > Izinkan, lalu muat ulang halaman. Jika situs berada di daftar Diblokir, ubah menjadi Izinkan.');
       }
       const permission = Notification.permission === 'granted'
         ? 'granted'
         : await Notification.requestPermission();
       if (permission !== 'granted') throw new Error('Izin notifikasi belum diberikan. Pilih Izinkan pada permintaan dari browser.');
-      let registration = await navigator.serviceWorker.getRegistration('/');
-      if (!registration) registration = await navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+      let registration = await navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
       await registration.update().catch(() => {});
       registration = await navigator.serviceWorker.ready;
+      const serviceWorkerScope = new URL(registration.scope);
+      if (serviceWorkerScope.origin !== location.origin || serviceWorkerScope.pathname !== '/') {
+        throw new Error('Service Worker belum aktif pada alamat utama sekolah. Tutup tab lama, buka kembali alamat resmi, lalu coba lagi.');
+      }
       let subscription = await registration.pushManager.getSubscription();
       if (!subscription) {
         subscription = await registration.pushManager.subscribe({
