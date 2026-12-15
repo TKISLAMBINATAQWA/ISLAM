@@ -5148,3 +5148,24 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
   .app-home .app-quick-head .app-quick-head-icon svg{width:21px!important;height:21px!important}
   .app-home .app-quick-head h2{font-size:15px!important}
 }
+
+
+/* FIX — keep the learning icon and MENU SEKOLAH title on one centered row */
+.app-home .app-quick-head{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+}
+.app-home .app-quick-head .app-quick-head-icon,
+.app-home .app-quick-head .app-quick-title-copy{
+  align-self:center!important;
+}
+.app-home .app-quick-head .app-quick-title-copy{
+  flex:0 1 auto!important;
+  flex-direction:row!important;
+}
+.app-home .app-quick-head h2{
+  display:block!important;
+  margin:0!important;
+}
