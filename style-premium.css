@@ -4826,3 +4826,73 @@ main#main-content{
 }
 
 
+
+
+/* FINAL VISUAL REFINEMENT — calmer hierarchy, consistent spacing, no functional changes */
+:root{
+  --tk-polish-ink:#214a33;
+  --tk-polish-muted:#718276;
+  --tk-polish-line:#e2ece4;
+  --tk-polish-shadow:0 10px 28px rgba(27,76,45,.065);
+}
+html{scroll-behavior:smooth}
+body{color:var(--tk-polish-ink)}
+main#main-content{isolation:isolate}
+.section-heading h2,.daily-copy h2,.enroll-content h2{
+  text-wrap:balance;
+  line-height:1.16!important;
+}
+.section-heading p,.daily-copy p,.enroll-content p{
+  max-width:66ch;
+  line-height:1.8!important;
+}
+.value-card,.program-card,.direction-block,.photo-room,.gallery-card,
+.contact-item,.social-section,.enroll-card{
+  border-color:var(--tk-polish-line)!important;
+  box-shadow:var(--tk-polish-shadow)!important;
+}
+.value-card,.program-card,.direction-block,.contact-item,.gallery-card{
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.value-card:hover,.program-card:hover,.gallery-card:hover,
+a.contact-item:hover{
+  transform:translateY(-3px);
+  border-color:#c8dfce!important;
+  box-shadow:0 15px 32px rgba(27,76,45,.105)!important;
+}
+.contact-item{
+  min-width:0;
+  align-items:flex-start;
+  border-radius:18px!important;
+}
+.contact-item p{overflow-wrap:anywhere;line-height:1.65!important}
+.social-section{
+  border-radius:24px!important;
+  background:linear-gradient(145deg,#f5faf3 0%,#fffdf7 100%)!important;
+}
+.social-links a{
+  min-width:0;
+  border-color:#e4ede5!important;
+  border-radius:16px!important;
+  box-shadow:0 4px 14px rgba(27,76,45,.035);
+}
+.enroll-card{overflow:hidden}
+.footer{
+  box-shadow:0 -10px 28px rgba(23,67,40,.055);
+}
+:where(a,button):focus-visible{
+  outline:3px solid #d6a53c!important;
+  outline-offset:3px!important;
+}
+@media(max-width:700px){
+  .section-heading h2,.daily-copy h2,.enroll-content h2{
+    line-height:1.18!important;
+    letter-spacing:-.45px!important;
+  }
+  .contact-item{padding:15px!important;gap:12px!important}
+  .social-section{border-radius:19px!important}
+  .social-links{gap:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .value-card,.program-card,.gallery-card,.contact-item{transition:none!important}
+}
