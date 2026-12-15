@@ -92,3 +92,42 @@ button,a{touch-action:manipulation}
   line-height: 1.2;
   letter-spacing: .01em;
 }
+
+
+/* Pembungkus visual untuk judul Visi, Misi, dan Tujuan. */
+.school-info-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  margin: 0 0 18px;
+  padding: 13px 18px;
+  border: 1px solid rgba(39, 117, 77, .16);
+  border-left: 5px solid #32865a;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #edf8ef 0%, #f8fcf7 72%, #ffffff 100%);
+  box-shadow: 0 5px 16px rgba(27, 83, 53, .07);
+  color: #18583b;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: .01em;
+}
+.school-info-panel-title::before {
+  content: '';
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #48a66c;
+  box-shadow: 0 0 0 5px rgba(72, 166, 108, .13);
+}
+@media (max-width: 600px) {
+  .school-info-panel-title {
+    min-height: 52px;
+    margin-bottom: 14px;
+    padding: 11px 14px;
+    border-radius: 13px;
+  }
+}
