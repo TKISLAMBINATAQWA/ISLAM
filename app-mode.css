@@ -4969,3 +4969,10 @@ body:not(.school-page-body) #announcementPanel .announcement-push-button .announ
     padding:5px 9px!important;
   }
 }
+
+
+/* Social media icons use the same 3D Fluency icon family as Menu Sekolah. */
+body:not(.school-page-body) #kontak .social-standalone-card .social-links>a .social-icon img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:10px!important;
+}
