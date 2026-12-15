@@ -4678,8 +4678,8 @@ body:not(.school-page-body) #tentang.welcome:before{
   position:absolute!important;
   z-index:-1!important;
   width:260px!important;height:260px!important;
-  right:-55px!important;top:-95px!important;
-  inset:auto -55px auto auto!important;
+  left:-55px!important;top:-95px!important;
+  right:auto!important;inset:-95px auto auto -55px!important;
   border:0!important;border-radius:50%!important;
   background:radial-gradient(circle at 35% 30%,#fff 0 5%,#b8e3c2 6% 35%,#72b889 68%,#3e8658 100%)!important;
   opacity:.24!important;filter:blur(.2px)!important;
@@ -4712,7 +4712,7 @@ body:not(.school-page-body) #tentang.welcome>.section-heading p{
   padding:22px 17px!important;border-radius:21px!important;
  }
  body:not(.school-page-body) #tentang.welcome:before{
-  width:180px!important;height:180px!important;right:-70px!important;top:-75px!important;
+  width:180px!important;height:180px!important;left:-70px!important;right:auto!important;top:-75px!important;
  }
  body:not(.school-page-body) #tentang.welcome>.section-heading{padding:8px 2px!important}
 }
