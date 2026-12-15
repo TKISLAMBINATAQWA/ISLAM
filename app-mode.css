@@ -5672,3 +5672,115 @@ body:not(.school-page-body) .footer-bottom{
     padding-top:7px!important;
   }
 }
+
+
+/* MISSION & GOALS POPUPS — matching individual cards with a clean school-green finish. */
+.tk-mission-dialog .tk-mission-content,
+.tk-school-info-dialog .tk-school-info-content{
+  padding:15px!important;
+  border:1px solid #dcebe0!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,#f5faf5 0%,#edf6ef 100%)!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+.tk-mission-dialog .tk-mission-intro{
+  margin:0 0 13px!important;
+  padding:11px 13px!important;
+  border:1px solid #dcebe0!important;
+  border-left:4px solid #6eaa78!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  color:#58715e!important;
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+.tk-mission-dialog .tk-mission-list,
+.tk-school-info-dialog .letter-list{
+  gap:9px!important;
+}
+.tk-mission-dialog .tk-mission-list li,
+.tk-school-info-dialog .letter-list li{
+  position:relative!important;
+  align-items:center!important;
+  min-height:58px!important;
+  padding:11px 13px!important;
+  border:1px solid #dce9dd!important;
+  border-radius:14px!important;
+  background:linear-gradient(110deg,#fff 0%,#f9fcf8 100%)!important;
+  box-shadow:0 4px 11px rgba(30,82,49,.055),inset 0 1px 0 #fff!important;
+  color:#315b3e!important;
+  font-size:12px!important;
+  line-height:1.65!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.tk-mission-dialog .tk-mission-list li:before,
+.tk-school-info-dialog .letter-list li:before{
+  align-self:flex-start!important;
+  margin-top:1px!important;
+  flex:0 0 31px!important;
+  width:31px!important;height:31px!important;
+  border:1px solid #d4e8d6!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,#eaf6e9,#dcefe0)!important;
+  color:#267348!important;
+  font-size:10px!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+.tk-mission-dialog .tk-mission-list li:nth-child(2n),
+.tk-school-info-dialog .letter-list li:nth-child(2n){
+  background:linear-gradient(110deg,#f4faf5 0%,#fff 100%)!important;
+}
+.tk-school-info-dialog .direction-block{
+  padding:0!important;
+}
+.tk-school-info-dialog .direction-label{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0 0 12px!important;
+  padding:7px 11px!important;
+  border:1px solid #dcebe0!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#36784c!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  letter-spacing:.8px!important;
+}
+.tk-school-info-dialog .direction-block h3{
+  padding:15px!important;
+  border:1px solid #dce9dd!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 4px 11px rgba(30,82,49,.05)!important;
+}
+@media(max-width:600px){
+  .tk-mission-dialog .tk-mission-content,
+  .tk-school-info-dialog .tk-school-info-content{
+    padding:11px!important;
+    border-radius:16px!important;
+  }
+  .tk-mission-dialog .tk-mission-intro{
+    padding:10px 11px!important;
+    font-size:11px!important;
+  }
+  .tk-mission-dialog .tk-mission-list,
+  .tk-school-info-dialog .letter-list{gap:7px!important}
+  .tk-mission-dialog .tk-mission-list li,
+  .tk-school-info-dialog .letter-list li{
+    min-height:54px!important;
+    padding:9px 10px!important;
+    gap:9px!important;
+    border-radius:12px!important;
+    font-size:11px!important;
+    line-height:1.6!important;
+  }
+  .tk-mission-dialog .tk-mission-list li:before,
+  .tk-school-info-dialog .letter-list li:before{
+    flex-basis:29px!important;width:29px!important;height:29px!important;
+  }
+  .tk-school-info-dialog .direction-block h3{
+    padding:12px!important;
+    line-height:1.55!important;
+  }
+}
