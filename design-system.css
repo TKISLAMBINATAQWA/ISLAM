@@ -62,3 +62,49 @@ button,a{touch-action:manipulation}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* SHARED SOFT GREEN CANVAS — inspired by the Ruang Belajar Anak hero */
+:root{
+  --tk-soft-canvas:linear-gradient(120deg,#f3faf4 0%,#e5f3e8 65%,#f8fcf8 100%);
+}
+body{
+  background:linear-gradient(180deg,#f3faf4 0%,#f7fbf7 48%,#f8fcf8 100%) !important;
+}
+/* Shared content cards use the same gentle green gradient.
+   Image elements, dark feature banners, navigation and action buttons stay untouched. */
+:is(
+  .app-quick-grid,
+  .value-card,
+  .program-card,
+  .direction-block,
+  .photo-room,
+  .gallery-card,
+  .contact-item,
+  .enroll-card,
+  .social-section,
+  .school-visual-card,
+  .school-visual-panel,
+  .school-info-card,
+  .school-content-card,
+  .admin-panel,
+  .admin-structure-manager,
+  .admin-announcement-manager,
+  .admin-auth-panel,
+  .learning-hero,
+  .learning-panel,
+  .learning-library,
+  .learning-category,
+  .learning-video-card,
+  .learning-note,
+  .learning-empty,
+  .game-card
+){
+  background:var(--tk-soft-canvas) !important;
+}
+/* Keep photo thumbnails and their original crop unchanged. */
+.gallery-card img,
+.learning-thumb img,
+.game-card .card-art img{
+  background:transparent;
+}
