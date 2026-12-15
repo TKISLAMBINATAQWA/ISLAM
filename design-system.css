@@ -64,76 +64,10 @@ button,a{touch-action:manipulation}
 }
 
 
-/* SHARED SOFT GREEN CANVAS — inspired by the Ruang Belajar Anak hero */
+/* HOMEPAGE SECTION BACKGROUNDS ONLY — keep cards, tiles and inner divs unchanged */
 :root{
-  --tk-soft-canvas:linear-gradient(120deg,#f3faf4 0%,#e5f3e8 65%,#f8fcf8 100%);
+  --tk-section-canvas:linear-gradient(120deg,#f3faf4 0%,#e5f3e8 65%,#f8fcf8 100%);
 }
-body{
-  background:linear-gradient(180deg,#f3faf4 0%,#f7fbf7 48%,#f8fcf8 100%) !important;
+body:not(.school-page-body):not(.admin-body) main#main-content section:not(.hero){
+  background:var(--tk-section-canvas) !important;
 }
-/* Shared content cards use the same gentle green gradient.
-   Image elements, dark feature banners, navigation and action buttons stay untouched. */
-:is(
-  .app-quick-grid,
-  .value-card,
-  .program-card,
-  .direction-block,
-  .photo-room,
-  .gallery-card,
-  .contact-item,
-  .enroll-card,
-  .social-section,
-  .school-visual-card,
-  .school-visual-panel,
-  .school-info-card,
-  .school-content-card,
-  .admin-panel,
-  .admin-structure-manager,
-  .admin-announcement-manager,
-  .admin-auth-panel,
-  .learning-hero,
-  .learning-panel,
-  .learning-library,
-  .learning-category,
-  .learning-video-card,
-  .learning-note,
-  .learning-empty,
-  .game-card
-){
-  background:var(--tk-soft-canvas) !important;
-}
-/* Keep photo thumbnails and their original crop unchanged. */
-.gallery-card img,
-.learning-thumb img,
-.game-card .card-art img{
-  background:transparent;
-}
-
-
-/* GLOBAL APPLICATION: reuse the exact soft green canvas from the learning hero */
-:root{--tk-learning-canvas:linear-gradient(120deg,#f3faf4 0%,#e5f3e8 65%,#f8fcf8 100%)}
-html,body,body.app-body,body.school-page-body,body.admin-body,.app-home,.school-page-main,.learning-page{
-  background:linear-gradient(180deg,#f3faf4 0%,#f7fbf7 52%,#f8fcf8 100%) !important;
-}
-/* All common card surfaces across the homepage, school pages, learning pages and admin */
-:is(
-  .app-quick-tile,.announcement-panel,.tk-music-card,
-  .value-card,.card-peach,.card-mint,.card-lilac,
-  .enroll-card,.contact-heading-card,.contact-intro-card,
-  .social-app-card,.social-standalone-card,.social-section,
-  .photo-room,.gallery-card,.program-card,.direction-block,
-  .school-visual-intro,.school-visual-card,.school-visual-panel,
-  .school-info-disclosure,.school-info-list,.org-disclosure-panel,
-  .school-page-error,.school-content-card,.school-info-card,
-  .learning-hero,.learning-panel,.learning-player-panel,
-  .learning-library,.learning-category,.learning-item,
-  .learning-video-card,.learning-note,.learning-empty,
-  .game-card,.admin-panel,.admin-structure-manager,
-  .admin-announcement-manager,.admin-auth-panel
-), main [class*="-card"], main [class*="-panel"]{
-  background:var(--tk-learning-canvas) !important;
-}
-/* Keep media and dark video surfaces intact while cards receive the shared canvas */
-:is(.gallery-card,.learning-video-card,.game-card) img,
-.learning-player iframe,.learning-player video,
-.game-card .card-art{background:transparent}
