@@ -4427,3 +4427,91 @@ body:not(.school-page-body) .app-greeting-mascot{width:72px!important;height:72p
  body:not(.school-page-body) .home-section-character{max-width:36%!important;max-height:88%!important}
  body:not(.school-page-body) #kontak .contact-intro-card .home-section-character{width:138px!important;height:178px!important;max-width:36%!important}
 }
+
+
+/* HOMEPAGE MOBILE COMPOSITION — full-width welcome copy with a reserved mascot zone */
+@media(max-width:700px){
+  body:not(.school-page-body) #tentang.welcome>.section-heading{
+    position:relative!important;
+    display:block!important;
+    min-height:0!important;
+    margin:0 0 16px!important;
+    padding:20px 17px 116px!important;
+    text-align:left!important;
+    border-radius:19px!important;
+  }
+  body:not(.school-page-body) #tentang.welcome>.section-heading .section-kicker{
+    margin:0 0 13px!important;
+    max-width:100%!important;
+    font-size:9px!important;
+    letter-spacing:.85px!important;
+  }
+  body:not(.school-page-body) #tentang.welcome>.section-heading h2{
+    max-width:100%!important;
+    margin:0!important;
+    font-size:clamp(27px,7.2vw,34px)!important;
+    line-height:1.13!important;
+    letter-spacing:-.8px!important;
+    text-align:left!important;
+    text-wrap:balance!important;
+  }
+  body:not(.school-page-body) #tentang.welcome>.section-heading h2 span{
+    display:block!important;
+    margin-top:2px!important;
+    letter-spacing:-.8px!important;
+  }
+  body:not(.school-page-body) #tentang.welcome>.section-heading p{
+    width:100%!important;
+    max-width:100%!important;
+    margin:13px 0 0!important;
+    padding:0!important;
+    border:0!important;
+    font-size:14px!important;
+    line-height:1.72!important;
+    text-align:left!important;
+    text-wrap:pretty!important;
+  }
+  body:not(.school-page-body) #tentang.welcome>.section-heading .home-section-character{
+    right:8px!important;
+    bottom:0!important;
+    width:108px!important;
+    height:112px!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:contain!important;
+  }
+  body:not(.school-page-body) #tentang.welcome .value-grid{
+    gap:13px!important;
+  }
+  body:not(.school-page-body) #tentang.welcome .value-card{
+    padding:12px!important;
+    border-radius:18px!important;
+    box-shadow:0 4px 14px rgba(27,76,46,.055),inset 0 1px 0 #fff!important;
+  }
+  body:not(.school-page-body) #tentang.welcome .value-video-frame{
+    margin:0 0 13px!important;
+    border-radius:14px!important;
+    box-shadow:0 3px 10px rgba(27,76,46,.08)!important;
+  }
+  body:not(.school-page-body) #tentang.welcome .value-card h3{
+    margin:0 0 7px!important;
+    font-size:17px!important;
+    line-height:1.3!important;
+    text-align:left!important;
+  }
+  body:not(.school-page-body) #tentang.welcome .value-card p{
+    font-size:13px!important;
+    line-height:1.65!important;
+    text-align:left!important;
+  }
+}
+@media(max-width:380px){
+  body:not(.school-page-body) #tentang.welcome>.section-heading{
+    padding:18px 14px 108px!important;
+  }
+  body:not(.school-page-body) #tentang.welcome>.section-heading .home-section-character{
+    width:100px!important;
+    height:106px!important;
+    right:4px!important;
+  }
+}
