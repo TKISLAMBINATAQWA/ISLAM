@@ -5375,3 +5375,47 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
 @media(max-width:380px){
   .app-home #menuSekolah .app-quick-icon img{width:36px!important;height:36px!important}
 }
+
+
+/* MENU SEKOLAH — title wrapper and emblem inspired by Ruang Belajar Anak */
+.app-home .app-menu-box>.app-quick-grid-heading{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 15px!important;
+  padding:0 0 13px!important;
+  border:0!important;
+}
+.app-home .app-menu-title-row{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:66px!important;
+  box-sizing:border-box!important;
+  padding:10px 14px!important;
+  border:1px solid #dcebe0!important;
+  border-radius:18px!important;
+  background:linear-gradient(110deg,#edf8ef 0%,#fff 72%,#f4faf5 100%)!important;
+  box-shadow:0 5px 16px rgba(27,83,53,.07),inset 0 1px 0 #fff!important;
+}
+.app-home .app-menu-title-emblem{
+  display:block!important;
+  flex:0 0 54px!important;
+  width:54px!important;height:54px!important;
+  overflow:visible!important;
+}
+.app-home .app-menu-title-row h2{
+  display:block!important;
+  margin:0!important;padding:0!important;
+  color:#18583b!important;
+  font:900 clamp(16px,2.2vw,20px)/1.2 'Nunito',sans-serif!important;
+  letter-spacing:.45px!important;
+}
+.app-home .app-menu-title-row h2:before{display:none!important;content:none!important}
+@media(max-width:600px){
+  .app-home .app-menu-box>.app-quick-grid-heading{margin-bottom:12px!important;padding-bottom:11px!important}
+  .app-home .app-menu-title-row{min-height:58px!important;padding:8px 11px!important;gap:10px!important;border-radius:15px!important}
+  .app-home .app-menu-title-emblem{flex-basis:48px!important;width:48px!important;height:48px!important}
+  .app-home .app-menu-title-row h2{font-size:16px!important}
+}
