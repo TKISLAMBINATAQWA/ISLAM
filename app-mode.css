@@ -5503,3 +5503,9 @@ body:not(.school-page-body) #menuSekolah .app-quick-icon img{background:transpar
   .tk-mission-modal .tk-poem-modal-head p{font-size:11px!important}
   .tk-mission-modal .tk-poem-close{flex-basis:38px!important;width:38px!important;height:38px!important;border-radius:12px!important}
 }
+
+
+/* MEDIA SOSIAL — hilangkan karakter anak hanya pada bagian ini. */
+body:not(.school-page-body) #mediaSosial .home-section-character{
+  display:none!important;
+}
