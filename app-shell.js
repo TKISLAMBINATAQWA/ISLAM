@@ -27,19 +27,28 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 })();
 
 
-/* Install the app when the browser supports native PWA installation. */
+/* Install control: hide permanently after the app is installed. */
 (() => {
  const button = document.getElementById('appInstallButton');
  if (!button) return;
+ const installedKey = 'tkIslamBinaTaqwaInstalled';
 
- const isInstalled = () =>
+ const inStandaloneMode = () =>
   window.matchMedia('(display-mode: standalone)').matches ||
   window.matchMedia('(display-mode: fullscreen)').matches ||
   window.navigator.standalone === true;
 
+ const isInstalled = () => {
+  const standalone = inStandaloneMode();
+  if (standalone) {
+   try { localStorage.setItem(installedKey, '1'); } catch (_) {}
+  }
+  try { return standalone || localStorage.getItem(installedKey) === '1'; }
+  catch (_) { return standalone; }
+ };
+
  const syncButton = () => {
-  const installed = isInstalled();
-  button.hidden = installed || !window.__tkInstallPrompt;
+  button.hidden = isInstalled() || !window.__tkInstallPrompt;
   button.disabled = false;
  };
 
@@ -49,19 +58,15 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
    return;
   }
   const promptEvent = window.__tkInstallPrompt;
-  if (!promptEvent) {
-   const note = document.createElement('div');
-   note.className = 'app-install-toast';
-   note.setAttribute('role', 'status');
-   note.textContent = 'Instalasi belum tersedia di browser ini. Buka situs melalui Chrome dan coba lagi.';
-   document.body.appendChild(note);
-   window.setTimeout(() => note.remove(), 4200);
-   return;
-  }
+  if (!promptEvent) return;
   button.disabled = true;
   try {
    await promptEvent.prompt();
-   await promptEvent.userChoice;
+   const choice = await promptEvent.userChoice;
+   if (choice && choice.outcome === 'accepted') {
+    try { localStorage.setItem(installedKey, '1'); } catch (_) {}
+    button.hidden = true;
+   }
   } catch (error) {
    console.warn('PWA install prompt was not completed:', error);
   } finally {
@@ -74,6 +79,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  window.addEventListener('tk-install-ready', syncButton);
  window.addEventListener('appinstalled', () => {
   window.__tkInstallPrompt = null;
+  try { localStorage.setItem(installedKey, '1'); } catch (_) {}
   button.hidden = true;
   button.disabled = false;
  });
