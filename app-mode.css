@@ -5808,3 +5808,7 @@ body:not(.school-page-body) .footer-bottom{
   }
   .site-header .nav-links .nav-install-button svg{width:20px;height:20px}
 }
+
+
+/* Ensure the install control stays hidden even when mobile navbar styles use !important. */
+.site-header .nav-links .nav-install-button[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
