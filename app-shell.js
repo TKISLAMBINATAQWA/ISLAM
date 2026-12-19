@@ -31,7 +31,23 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 (() => {
  const button = document.getElementById('appInstallButton');
  if (!button) return;
+
+ const isInstalled = () =>
+  window.matchMedia('(display-mode: standalone)').matches ||
+  window.matchMedia('(display-mode: fullscreen)').matches ||
+  window.navigator.standalone === true;
+
+ const syncButton = () => {
+  const installed = isInstalled();
+  button.hidden = installed || !window.__tkInstallPrompt;
+  button.disabled = false;
+ };
+
  const promptInstall = async () => {
+  if (isInstalled()) {
+   button.hidden = true;
+   return;
+  }
   const promptEvent = window.__tkInstallPrompt;
   if (!promptEvent) {
    const note = document.createElement('div');
@@ -50,19 +66,19 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
    console.warn('PWA install prompt was not completed:', error);
   } finally {
    window.__tkInstallPrompt = null;
-   button.disabled = false;
+   syncButton();
   }
  };
+
  button.addEventListener('click', promptInstall);
- const updateButton = () => {
-  if (window.__tkInstallPrompt) {
-   button.hidden = false;
-   button.disabled = false;
-  }
- };
- window.addEventListener('tk-install-ready', updateButton);
- if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+ window.addEventListener('tk-install-ready', syncButton);
+ window.addEventListener('appinstalled', () => {
+  window.__tkInstallPrompt = null;
   button.hidden = true;
- }
- updateButton();
+  button.disabled = false;
+ });
+ const standaloneQuery = window.matchMedia('(display-mode: standalone)');
+ if (standaloneQuery.addEventListener) standaloneQuery.addEventListener('change', syncButton);
+ else if (standaloneQuery.addListener) standaloneQuery.addListener(syncButton);
+ syncButton();
 })();
