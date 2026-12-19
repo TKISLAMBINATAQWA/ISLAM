@@ -5784,3 +5784,27 @@ body:not(.school-page-body) .footer-bottom{
     line-height:1.55!important;
   }
 }
+
+
+/* Install action now lives in the main navbar, not the fixed bottom navigation. */
+.site-header .nav-links .nav-install-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:38px;padding:8px 12px;border:1px solid #cfe3d4;border-radius:12px;
+  background:#e8f4eb;color:#216b42;font:800 12px/1.2 'Nunito',sans-serif;
+  white-space:nowrap;cursor:pointer;transition:background .18s ease,transform .18s ease;
+}
+.site-header .nav-links .nav-install-button svg{
+  width:17px;height:17px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+}
+.site-header .nav-links .nav-install-button:hover{background:#dcefe1;transform:translateY(-1px)}
+@media(max-width:700px){
+  .site-header .nav-links .nav-install-button{
+    display:flex!important;justify-content:flex-start!important;width:100%;
+    min-height:50px!important;margin:5px 0 0!important;padding:0 16px!important;
+    border:1px solid #d5e9da!important;border-radius:14px!important;
+    background:#e8f4eb!important;color:#216b42!important;
+    font:800 14px/1.2 'Nunito',sans-serif!important;
+  }
+  .site-header .nav-links .nav-install-button svg{width:20px;height:20px}
+}
